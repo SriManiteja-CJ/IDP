@@ -1,0 +1,41 @@
+{
+ "case_id": "RTN-01",
+ "title": "Reserve trade name - available name -> recommended approval",
+ "service_id": "ECO-RTN",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "ECO-RTN-R01",
+   "ECO-RTN-R02",
+   "ECO-RTN-R04"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-RTN-01",
+  "service_id": "ECO-RTN",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1995-6789012-6",
+   "name_en": "Sara Ibrahim Al Hosani",
+   "name_ar": "سارة إبراهيم الحوسني",
+   "date_of_birth": "1995-11-02",
+   "nationality": "Jordan",
+   "mobile": "0526789012"
+  },
+  "application_data": {
+   "legal_type": "Sole Proprietorship",
+   "business_activity": "Handicrafts",
+   "trade_name_en": "Sara Al Hosani Crafts",
+   "trade_name_ar": "سارة الحوسني للحرف",
+   "booking_period_months": "6"
+  },
+  "attachments": []
+ }
+}

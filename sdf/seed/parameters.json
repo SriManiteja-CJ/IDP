@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "source": "BRD - IDP for Digital Umm Al Quwain v0.4 (Review Draft).docx",
+  "brd_version": "0.4",
+  "sdf_version": "0.4.0"
+ },
+ "items": [
+  {
+   "param_id": "P01",
+   "name": "CONF_CLASSIFICATION",
+   "value": 0.85,
+   "raw_default": "0.85",
+   "description": "Minimum classification confidence for a document type decision",
+   "source": "BRD FR-002"
+  },
+  {
+   "param_id": "P02",
+   "name": "CONF_EXTRACTION",
+   "value": 0.85,
+   "raw_default": "0.85",
+   "description": "Minimum confidence for each mandatory extracted field",
+   "source": "BRD FR-003 (HITL threshold)"
+  },
+  {
+   "param_id": "P03",
+   "name": "CONF_AUTHENTICITY",
+   "value": 0.85,
+   "raw_default": "0.85",
+   "description": "Minimum confidence for QR, stamp, signature and forensics results",
+   "source": "BRD FR-003 (HITL threshold)"
+  },
+  {
+   "param_id": "P04",
+   "name": "NAME_MATCH_MIN",
+   "value": 0.9,
+   "raw_default": "0.90",
+   "description": "Minimum bilingual / transliteration-aware similarity for names to be treated as matching",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P05",
+   "name": "NAME_MATCH_GREY",
+   "value": 0.75,
+   "raw_default": "0.75",
+   "description": "Similarity between P05 and P04 returns UNCERTAIN (REFER); below P05 is a mismatch",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P06",
+   "name": "MIN_REMAINING_VALIDITY_DAYS",
+   "value": 0,
+   "raw_default": "0",
+   "description": "Days a document must remain valid after the submission date (0 = valid on submission date)",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P07",
+   "name": "SITE_PLAN_MAX_AGE_DAYS",
+   "value": 365,
+   "raw_default": "365",
+   "description": "Maximum age of a site plan / land map that has no printed expiry",
+   "source": "Proposed - TBC (R3 says 'valid land map')"
+  },
+  {
+   "param_id": "P08",
+   "name": "NOC_MAX_AGE_DAYS",
+   "value": 90,
+   "raw_default": "90",
+   "description": "Maximum age of an NOC or approval letter that has no printed expiry",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P09",
+   "name": "LETTER_MAX_AGE_DAYS",
+   "value": 90,
+   "raw_default": "90",
+   "description": "Maximum age of applicant-produced letters, undertakings and statements",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P10",
+   "name": "LAB_REPORT_MAX_AGE_DAYS",
+   "value": 90,
+   "raw_default": "90",
+   "description": "Maximum age of laboratory and inspection reports",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P11",
+   "name": "LABOUR_LIST_MAX_AGE_DAYS",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Maximum age of MOHRE labour lists and ICP passport statements",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P12",
+   "name": "PHOTO_MAX_AGE_DAYS",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Maximum age of site, waste and grid photographs (from EXIF or capture date)",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P13",
+   "name": "MAX_FILE_SIZE_MB",
+   "value": 10,
+   "raw_default": "10",
+   "description": "Maximum size per attachment",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P14",
+   "name": "ALLOWED_FORMATS",
+   "value": [
+    "PDF",
+    "JPG",
+    "JPEG",
+    "PNG",
+    "DOC",
+    "DOCX"
+   ],
+   "raw_default": "PDF, JPG, JPEG, PNG, DOC, DOCX",
+   "description": "Accepted formats for required attachments; DWG accepted only as an optional supporting attachment (not machine-checked)",
+   "source": "SRS data rule 'Pdf, jpg and word docs only'; SRS optional attachments 'Images, PDF, Dwg'"
+  },
+  {
+   "param_id": "P15",
+   "name": "MIN_SCAN_DPI",
+   "value": 200,
+   "raw_default": "200",
+   "description": "Minimum effective resolution for scanned / photographed documents",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P16",
+   "name": "TAMPER_REJECT_SCORE",
+   "value": 0.8,
+   "raw_default": "0.80",
+   "description": "Forensics score at or above which tampering is treated as FAIL (REJECT recommendation)",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P17",
+   "name": "TAMPER_REFER_SCORE",
+   "value": 0.5,
+   "raw_default": "0.50",
+   "description": "Forensics score from P17 up to P16 is treated as UNCERTAIN (REFER)",
+   "source": "Proposed - TBC"
+  },
+  {
+   "param_id": "P18",
+   "name": "AUTO_REJECT_ENABLED",
+   "value": false,
+   "raw_default": "false",
+   "description": "When false, every REJECT is a recommendation that an officer must confirm",
+   "source": "BRD FR-003 (sensitive actions)"
+  },
+  {
+   "param_id": "P19",
+   "name": "BP02_MAX_AREA_M2",
+   "value": 100,
+   "raw_default": "100",
+   "description": "Maximum built-up area for service BP02",
+   "source": "R3 (service name)"
+  },
+  {
+   "param_id": "P20",
+   "name": "STRUCT_INSPECTION_COUNT",
+   "value": 2,
+   "raw_default": "2",
+   "description": "Number of latest structural inspections required for change of consultant / contractor",
+   "source": "R3 ('last 2 Structural Inspection')"
+  },
+  {
+   "param_id": "P21",
+   "name": "MOHRE_LETTER_MAX_AGE_DAYS",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Maximum age of MOHRE experience / To-Whom-It-May-Concern letters",
+   "source": "Document ('This letter is valid for one month from its issue date')"
+  },
+  {
+   "param_id": "P22",
+   "name": "LAND_LEVEL_DIFF_FLAG_M",
+   "value": 1.0,
+   "raw_default": "1.0",
+   "description": "Level difference (m) between plot, neighbour and external gate level that must be flagged to the engineer",
+   "source": "checklist (Survey Report)"
+  },
+  {
+   "param_id": "P23",
+   "name": "MIN_BUA_PCT_OF_PLOT",
+   "value": 10,
+   "raw_default": "10",
+   "description": "Minimum built-up area as % of total plot area",
+   "source": "checklist (Architecture Drawings - Site Plan)"
+  },
+  {
+   "param_id": "P24",
+   "name": "IBDAA_MIN_AGE",
+   "value": 21,
+   "raw_default": "21",
+   "description": "Minimum applicant age for an Ibdaa licence",
+   "source": "SRS (Ibdaa licence)"
+  },
+  {
+   "param_id": "P25",
+   "name": "IBDAA_RENEW_GRACE_DAYS",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Maximum days after expiry within which an Ibdaa licence can still be renewed",
+   "source": "SRS (Ibdaa licence)"
+  },
+  {
+   "param_id": "P26",
+   "name": "TRADE_NAME_MAX_RESERVATION_MONTHS",
+   "value": 12,
+   "raw_default": "12",
+   "description": "Maximum cumulative reservation period of a trade name, including renewals",
+   "source": "SRS (Reserve Trade Name)"
+  },
+  {
+   "param_id": "P27",
+   "name": "CANCELLED_NAME_LOCK_MONTHS",
+   "value": 12,
+   "raw_default": "12",
+   "description": "Months a cancelled licence's trade name stays unavailable",
+   "source": "SRS (Reserve Trade Name)"
+  },
+  {
+   "param_id": "P28",
+   "name": "SHIPMENT_WEIGHT_TOLERANCE_PCT",
+   "value": 2,
+   "raw_default": "2",
+   "description": "Tolerance for weight comparison between customs declaration and bill of lading",
+   "source": "proposed"
+  },
+  {
+   "param_id": "P29",
+   "name": "LICENSE_RENTAL_MIN_MONTHS_NEW",
+   "value": 6,
+   "raw_default": "6",
+   "description": "Minimum remaining validity (months) of the rental contract for a new licence",
+   "source": "SRS (Issue new licence)"
+  },
+  {
+   "param_id": "P30",
+   "name": "LICENSE_RENTAL_MIN_MONTHS_RENEW",
+   "value": 2,
+   "raw_default": "2",
+   "description": "Minimum remaining validity (months) of the rental contract for licence renewal",
+   "source": "SRS (Renew licence)"
+  },
+  {
+   "param_id": "P31",
+   "name": "LICENSE_RENEW_WINDOW_DAYS",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Renewal allowed from 30 days before expiry; 1-month grace after expiry; then AED 200 / month fine, max AED 4,000",
+   "source": "SRS (Renew licence)"
+  },
+  {
+   "param_id": "P32",
+   "name": "AMEND_MIN_DAYS_TO_EXPIRY",
+   "value": 30,
+   "raw_default": "30",
+   "description": "Amendment not allowed when the licence expires in fewer than 30 days",
+   "source": "SRS (Amend licence)"
+  },
+  {
+   "param_id": "P33",
+   "name": "ADMIN_CANCEL_EXPIRED_MONTHS",
+   "value": 12,
+   "raw_default": "12",
+   "description": "Administrative cancellation available when the licence has been expired for 12 months or more",
+   "source": "SRS (Cancel licence)"
+  },
+  {
+   "param_id": "P34",
+   "name": "PARTNER_ABROAD_MIN_MONTHS",
+   "value": 6,
+   "raw_default": "6",
+   "description": "Foreign partner outside the UAE for more than 6 months (administrative cancellation basis)",
+   "source": "SRS (Cancel licence)"
+  },
+  {
+   "param_id": "P35",
+   "name": "INITIAL_APPROVAL_PERIOD_MONTHS",
+   "value": 3,
+   "raw_default": "3",
+   "description": "Initial approval booking period (SRS: 3 months; a sample shows 6 months - confirm Q-32)",
+   "source": "SRS (Initial approval)"
+  },
+  {
+   "param_id": "P36",
+   "name": "OWNER_RESPONSE_DAYS",
+   "value": 7,
+   "raw_default": "7",
+   "description": "Days for all owners / partners to approve an amendment / cancellation request before it is auto-cancelled",
+   "source": "SRS (Amend / Cancel licence)"
+  },
+  {
+   "param_id": "P37",
+   "name": "TAD_MIN_LEAD_DAYS",
+   "value": 14,
+   "raw_default": "14",
+   "description": "Minimum days between submission and the start of an event or activity permit (TBC with TAD, Q-37)",
+   "source": "Proposed"
+  },
+  {
+   "param_id": "P38",
+   "name": "TAD_EXTRA_HOURS_MAX",
+   "value": 1,
+   "raw_default": "1",
+   "description": "Additional operating hours allowed by the 'extra hour' permit for tourist restaurants",
+   "source": "Proposed (service name)"
+  }
+ ]
+}

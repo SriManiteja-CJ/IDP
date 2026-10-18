@@ -1,0 +1,15 @@
+.venv/
+.run/
+__pycache__/
+*.pyc
+.env
+models/
+frontend/node_modules/
+frontend/dist/
+deploy/certs/*.key
+deploy/certs/*.crt
+deploy/certs/*.srl
+.pytest_cache/
+.claude/settings.local.json
+frontend/*.tsbuildinfo
+.DS_Store

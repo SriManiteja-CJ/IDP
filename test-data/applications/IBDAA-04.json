@@ -1,0 +1,55 @@
+{
+ "case_id": "IBDAA-04",
+ "title": "Ibdaa licence - trade name with blocked word -> RETURN",
+ "service_id": "ECO-IBDAA",
+ "tags": [
+  "TC-007",
+  "TC-033"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "fail": [
+   "ECO-IBDAA-R04"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-IBDAA-04",
+  "service_id": "ECO-IBDAA",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1995-6789012-6",
+   "name_en": "Sara Ibrahim Al Hosani",
+   "name_ar": "سارة إبراهيم الحوسني",
+   "date_of_birth": "1995-11-02",
+   "nationality": "Jordan",
+   "mobile": "0526789012"
+  },
+  "application_data": {
+   "trade_name_keywords": "handmade gifts",
+   "main_activity": "Home-based handicrafts",
+   "trade_name": "Lucky Casino Crafts",
+   "activities": "Home-based handicrafts",
+   "license_email": "sara@example.ae",
+   "social_media_site": "instagram.com/sarahandmade",
+   "region": "Al Salamah",
+   "address": "Villa 12, Street 4",
+   "map_address": "Al Salamah, UAQ",
+   "map_location": "25.52,55.60",
+   "terms_accepted": "yes"
+  },
+  "attachments": [
+   {
+    "attachment_id": "IBDAA-04-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39554,
+    "sha256": "4697568161350ba62279f9b2c271c279c5d8efac50c8e85f711c7cc4e2d6c239",
+    "file": "documents/IBDAA-04/emirates_id.pdf"
+   }
+  ]
+ }
+}

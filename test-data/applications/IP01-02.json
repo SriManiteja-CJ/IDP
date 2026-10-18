@@ -1,0 +1,48 @@
+{
+ "case_id": "IP01-02",
+ "title": "Interlock permit (external public area) -> REFER",
+ "service_id": "IP01",
+ "tags": [
+  "TC-022"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REFER",
+  "fail": [
+   "IP01-R05"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-IP01-02",
+  "service_id": "IP01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "parcel_id": "410-22-0087",
+   "building_permit_no": "BP-2025-001234",
+   "location": "external",
+   "area_m2": 120,
+   "contractor_tl_no": "UAQ-TL-300512"
+  },
+  "attachments": [
+   {
+    "attachment_id": "IP01-02-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43208,
+    "sha256": "0d05ffbeb9d51726f11a23b140962a53ae4579d40141deb3d4128c64c338604c",
+    "file": "documents/IP01-02/contractor_license.pdf"
+   }
+  ]
+ }
+}

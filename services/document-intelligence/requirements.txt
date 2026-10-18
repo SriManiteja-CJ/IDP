@@ -1,0 +1,7 @@
+pypdf>=4.2
+pypdfium2>=4.30
+pillow>=10.3
+numpy>=1.26
+opencv-python-headless>=4.9
+pytesseract>=0.3.10
+minio>=7.2

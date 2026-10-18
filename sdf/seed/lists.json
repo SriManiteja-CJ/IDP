@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "source": "BRD - IDP for Digital Umm Al Quwain v0.4 (Review Draft).docx",
+  "brd_version": "0.4",
+  "sdf_version": "0.4.0"
+ },
+ "items": [
+  {
+   "list_id": "L01",
+   "name": "ADVERTISING_ACTIVITIES",
+   "values": [
+    "Advertising",
+    "Advertising agency",
+    "Outdoor advertising",
+    "Billboard installation"
+   ],
+   "values_ar": [
+    "دعاية وإعلان",
+    "وكالة إعلان",
+    "إعلانات خارجية",
+    "تركيب لوحات إعلانية"
+   ],
+   "description": "Advertising; Advertising agency; Outdoor advertising; Billboard installation | دعاية وإعلان؛ وكالة إعلان؛ إعلانات خارجية; تركيب لوحات إعلانية",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L02",
+   "name": "BUILDING_CONTRACTING",
+   "values": [
+    "Building contracting",
+    "General contracting",
+    "Steel structure contracting",
+    "Building construction"
+   ],
+   "values_ar": [
+    "مقاولات مباني",
+    "مقاولات عامة",
+    "مقاولات هياكل حديدية"
+   ],
+   "description": "Building contracting; General contracting; Steel structure contracting; Building construction | مقاولات مباني؛ مقاولات عامة؛ مقاولات هياكل حديدية",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L03",
+   "name": "DEMOLITION_ACTIVITIES",
+   "values": [
+    "Demolition contracting",
+    "Building demolition"
+   ],
+   "values_ar": [
+    "مقاولات هدم المباني"
+   ],
+   "description": "Demolition contracting; Building demolition | مقاولات هدم المباني",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L04",
+   "name": "ENG_CONSULTANCY",
+   "values": [
+    "Engineering consultancy",
+    "Architectural consultancy",
+    "Structural consultancy"
+   ],
+   "values_ar": [
+    "استشارات هندسية",
+    "استشارات معمارية",
+    "استشارات إنشائية"
+   ],
+   "description": "Engineering consultancy; Architectural consultancy; Structural consultancy | استشارات هندسية؛ استشارات معمارية؛ استشارات إنشائية",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L05",
+   "name": "WASTE_TRANSPORT",
+   "values": [
+    "Waste collection & transport",
+    "Solid waste transport",
+    "Liquid waste transport"
+   ],
+   "values_ar": [
+    "جمع ونقل النفايات"
+   ],
+   "description": "Waste collection & transport; Solid waste transport; Liquid waste transport | جمع ونقل النفايات",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L06",
+   "name": "WELL_DRILLING",
+   "values": [
+    "Water-well drilling",
+    "Well maintenance & cleaning"
+   ],
+   "values_ar": [
+    "حفر آبار المياه",
+    "صيانة وتنظيف الآبار"
+   ],
+   "description": "Water-well drilling; Well maintenance & cleaning | حفر آبار المياه؛ صيانة وتنظيف الآبار",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L07",
+   "name": "DECORATION",
+   "values": [
+    "Decoration works",
+    "Interior decoration",
+    "Fit-out contracting"
+   ],
+   "values_ar": [
+    "أعمال الديكور",
+    "مقاولات التشطيبات"
+   ],
+   "description": "Decoration works; Interior decoration; Fit-out contracting | أعمال الديكور؛ مقاولات التشطيبات",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L08",
+   "name": "INTERLOCK_LANDSCAPE",
+   "values": [
+    "Interlock & paving works",
+    "Landscaping",
+    "Building contracting"
+   ],
+   "values_ar": [
+    "أعمال الإنترلوك والرصف",
+    "تنسيق الحدائق"
+   ],
+   "description": "Interlock & paving works; Landscaping; Building contracting | أعمال الإنترلوك والرصف؛ تنسيق الحدائق",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L09",
+   "name": "POOL_CONTRACTING",
+   "values": [
+    "Swimming-pool construction & maintenance",
+    "Building contracting"
+   ],
+   "values_ar": [
+    "إنشاء وصيانة برك السباحة"
+   ],
+   "description": "Swimming-pool construction & maintenance; Building contracting | إنشاء وصيانة برك السباحة",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L10",
+   "name": "INFRA_CONTRACTING",
+   "values": [
+    "Roads contracting",
+    "Infrastructure works",
+    "Utilities networks contracting"
+   ],
+   "values_ar": [
+    "مقاولات الطرق",
+    "أعمال البنية التحتية"
+   ],
+   "description": "Roads contracting; Infrastructure works; Utilities networks contracting | مقاولات الطرق؛ أعمال البنية التحتية",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L11",
+   "name": "MAINTENANCE_CONTRACTING",
+   "values": [
+    "Building maintenance",
+    "General maintenance contracting",
+    "Building contracting"
+   ],
+   "values_ar": [
+    "صيانة المباني",
+    "مقاولات الصيانة العامة"
+   ],
+   "description": "Building maintenance; General maintenance contracting; Building contracting | صيانة المباني؛ مقاولات الصيانة العامة",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L12",
+   "name": "UAQ_PORTS",
+   "values": [
+    "Ports of entry inside Umm Al Quwain (for example Ahmed Bin Rashid Port and UAQ Free Trade Zone port) - list to be confirmed by UAQ"
+   ],
+   "values_ar": [],
+   "description": "Ports of entry inside Umm Al Quwain (for example Ahmed Bin Rashid Port and UAQ Free Trade Zone port) - list to be confirmed by UAQ",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L13",
+   "name": "HALAL_CATEGORIES",
+   "values": [
+    "Product categories requiring a Halal certificate: meat, poultry, and products or derivatives containing them",
+    "gelatin",
+    "animal fats"
+   ],
+   "values_ar": [],
+   "description": "Product categories requiring a Halal certificate: meat, poultry, and products or derivatives containing them; gelatin; animal fats",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L14",
+   "name": "TRUCK_TYPES",
+   "values": [
+    "Vehicle types accepted as trucks / heavy vehicles: heavy truck",
+    "trailer",
+    "tipper",
+    "tanker",
+    "pick-up (for individuals, SRV_01-1 only)"
+   ],
+   "values_ar": [],
+   "description": "Vehicle types accepted as trucks / heavy vehicles: heavy truck; trailer; tipper; tanker; pick-up (for individuals, SRV_01-1 only)",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L15",
+   "name": "RESTRICTED_CHEMICALS",
+   "values": [
+    "Substances restricted or banned under UAE law and the Rotterdam / Stockholm conventions - list maintained by MOCCAE"
+   ],
+   "values_ar": [],
+   "description": "Substances restricted or banned under UAE law and the Rotterdam / Stockholm conventions - list maintained by MOCCAE",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L16",
+   "name": "ARAB_NATIONALITIES",
+   "values": [
+    "Nationalities of the 22 Arab League member states (Ibdaa eligibility for residents) - list to be confirmed by UAQ DED"
+   ],
+   "values_ar": [],
+   "description": "Nationalities of the 22 Arab League member states (Ibdaa eligibility for residents) - list to be confirmed by UAQ DED",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L17",
+   "name": "TRADE_NAME_BLOCKLISTS",
+   "values": [
+    "UAQ DED lists of prohibited, profanity, unfriendly and special words (maintained in the DED system)"
+   ],
+   "values_ar": [],
+   "description": "UAQ DED lists of prohibited, profanity, unfriendly and special words (maintained in the DED system)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L18",
+   "name": "ARCH_REQUIRED_SHEETS",
+   "values": [
+    "Cover page",
+    "3D views",
+    "legends",
+    "site plan",
+    "floor plans for every level (basement, ground, mezzanine, typical/first, penthouse, roof as applicable)",
+    "elevations (all sides)",
+    "sections",
+    "details (detailed sections / staircase)",
+    "windows & doors schedule",
+    "boundary wall"
+   ],
+   "values_ar": [],
+   "description": "Cover page; 3D views; legends; site plan; floor plans for every level (basement, ground, mezzanine, typical/first, penthouse, roof as applicable); elevations (all sides); sections; details (detailed sections / staircase); windows & doors schedule; boundary wall",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L19",
+   "name": "CENTRAL_LAB_ISSUERS",
+   "values": [
+    "Soil-report issuer accepted for BP01: 'Central Lab' (exact legal name and licence number to be confirmed - Q-27)"
+   ],
+   "values_ar": [],
+   "description": "Soil-report issuer accepted for BP01: 'Central Lab' (exact legal name and licence number to be confirmed - Q-27)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L20",
+   "name": "DED_SECURITY_COMPANIES",
+   "values": [
+    "DED-approved companies for security (CCTV) systems - for example ICAM Security Systems, Q1S, Technology City Security Solutions, Computer Plaza, Smart World Technologies, International Company for Protection & Fire Systems, Future Vision, Eurosec, Gigga, Systems & Computer Centre, Online Computer, Saber Electronics, Al Saad Technology, Zoom Security Systems (full list in the DED SRS)"
+   ],
+   "values_ar": [],
+   "description": "DED-approved companies for security (CCTV) systems - for example ICAM Security Systems, Q1S, Technology City Security Solutions, Computer Plaza, Smart World Technologies, International Company for Protection & Fire Systems, Future Vision, Eurosec, Gigga, Systems & Computer Centre, Online Computer, Saber Electronics, Al Saad Technology, Zoom Security Systems (full list in the DED SRS)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L21",
+   "name": "GCC_NATIONALITIES",
+   "values": [
+    "UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, Oman"
+   ],
+   "values_ar": [],
+   "description": "UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, Oman",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L22",
+   "name": "ACTIVITY_EXTERNAL_APPROVALS",
+   "values": [
+    "DED activity configuration: per business activity, the external entities that must approve (NOC attachment, or seamless / workspace integration with Civil Defence, UAQ Police, Municipality, Land Department, TAD, Chamber of Commerce)"
+   ],
+   "values_ar": [],
+   "description": "DED activity configuration: per business activity, the external entities that must approve (NOC attachment, or seamless / workspace integration with Civil Defence, UAQ Police, Municipality, Land Department, TAD, Chamber of Commerce)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L23",
+   "name": "LEGAL_FORM_CONTRACTS",
+   "values": [
+    "DED legal-form configuration: contracts required per legal form (MOA, partnership contract, civil-company contract, service-agent contract), capital requirement, licence types allowed"
+   ],
+   "values_ar": [],
+   "description": "DED legal-form configuration: contracts required per legal form (MOA, partnership contract, civil-company contract, service-agent contract), capital requirement, licence types allowed",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L24",
+   "name": "TAD_ELIGIBLE_ACTIVITIES",
+   "values": [
+    "Per TAD service: trade licence activities that may apply (event organisation, entertainment, exhibitions and conferences, tourist restaurants / cafes, tourist camps, desert safari / tour operation, festival exhibitors) - to be supplied by TAD (Q-36)"
+   ],
+   "values_ar": [],
+   "description": "Per TAD service: trade licence activities that may apply (event organisation, entertainment, exhibitions and conferences, tourist restaurants / cafes, tourist camps, desert safari / tour operation, festival exhibitors) - to be supplied by TAD (Q-36)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L25",
+   "name": "TAD_EVENT_SCALES",
+   "values": [
+    "International / Regional / Local - criteria for each scale (participant origin, expected attendance, venue) to be supplied by TAD (Q-37)"
+   ],
+   "values_ar": [],
+   "description": "International / Regional / Local - criteria for each scale (participant origin, expected attendance, venue) to be supplied by TAD (Q-37)",
+   "status": "pending_confirmation"
+  },
+  {
+   "list_id": "L26",
+   "name": "TAD_SECURITY_PROVIDERS",
+   "values": [
+    "Security guarding and CCTV companies accepted by TAD / UAQ Police for events (TBC whether the DED list L20 applies, Q-38)"
+   ],
+   "values_ar": [],
+   "description": "Security guarding and CCTV companies accepted by TAD / UAQ Police for events (TBC whether the DED list L20 applies, Q-38)",
+   "status": "proposed"
+  },
+  {
+   "list_id": "L27",
+   "name": "TAD_PERMITTED_AREAS",
+   "values": [
+    "Areas where tourist camps and overland safaris are allowed (map layers from TAD / Municipality, Q-39)"
+   ],
+   "values_ar": [],
+   "description": "Areas where tourist camps and overland safaris are allowed (map layers from TAD / Municipality, Q-39)",
+   "status": "proposed"
+  }
+ ]
+}

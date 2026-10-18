@@ -1,0 +1,64 @@
+{
+ "case_id": "SRV19-01",
+ "title": "Water transfer permit - STP approve",
+ "service_id": "SRV_19-1",
+ "tags": [
+  "TC-031",
+  "TC-027",
+  "TC-015"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto",
+  "pass": [
+   "SRV_19-1-R01",
+   "SRV_19-1-R02",
+   "SRV_19-1-R03",
+   "SRV_19-1-R04",
+   "G16"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV19-01",
+  "service_id": "SRV_19-1",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-500611",
+   "establishment_name": "Sea Breeze Water Supply Est.",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 77120",
+   "request_type": "issue",
+   "tank_capacity_gallons": 5000,
+   "existing_permit_no": "N/A"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV19-01-A1",
+    "slot_role": "TANK_CAPACITY_LETTER",
+    "file_name": "tank_letter.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33694,
+    "sha256": "68c7d8149b586dcee7666e5048fe2c0973ea015a53a279cb839f74ce8cf070b9",
+    "file": "documents/SRV19-01/tank_letter.pdf"
+   },
+   {
+    "attachment_id": "SRV19-01-A2",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41329,
+    "sha256": "99a2508cbd76d46204a1c57e47e62ca0e72861fda9886355c979896912bdf7ae",
+    "file": "documents/SRV19-01/mulkiya.pdf"
+   }
+  ]
+ }
+}

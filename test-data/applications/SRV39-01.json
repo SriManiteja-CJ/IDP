@@ -1,0 +1,47 @@
+{
+ "case_id": "SRV39-01",
+ "title": "Automated work permit - equipment eligible - STP approve",
+ "service_id": "SRV_39",
+ "tags": [
+  "TC-031"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto"
+ },
+ "application": {
+  "request_id": "DUAQ-SRV39-01",
+  "service_id": "SRV_39",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "equipment_plate_or_serial": "UAQ 55001",
+   "equipment_type": "Mobile crane",
+   "origin": "inside",
+   "work_location": "UAQ Free Zone",
+   "work_period": "2 weeks"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV39-01-A1",
+    "slot_role": "EQUIPMENT_OWNERSHIP",
+    "file_name": "equipment.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41328,
+    "sha256": "046a0f56dacc660ed20a6514e183e2111dbef4eae83ab5f12835ffb7e2c64a8c",
+    "file": "documents/SRV39-01/equipment.pdf"
+   }
+  ]
+ }
+}

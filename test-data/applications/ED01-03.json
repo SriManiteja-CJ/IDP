@@ -1,0 +1,56 @@
+{
+ "case_id": "ED01-03",
+ "title": "Applicant is not the plot owner -> REJECT recommended (R02)",
+ "service_id": "ED01",
+ "tags": [
+  "TC-022",
+  "TC-031"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REJECT",
+  "decision_mode": "recommended",
+  "fail": [
+   "ED01-R02"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-03",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1990-3456789-3",
+   "name_en": "Ahmed Yousef Khan",
+   "name_ar": "أحمد يوسف خان",
+   "date_of_birth": "1990-09-21",
+   "nationality": "Pakistan",
+   "mobile": "0553456789"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2025-001234",
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-03-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39328,
+    "sha256": "2a2fcd9873dc338c34cf0c6d4efa5d6d4bdacb2ffdc0f26cb9731c9c0b56c951",
+    "file": "documents/ED01-03/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-03-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "d3cd5f367d15ed5abe67deb61d40841fa01e4d7de0ed840f42147b650bf06834",
+    "file": "documents/ED01-03/site_plan.pdf"
+   }
+  ]
+ }
+}

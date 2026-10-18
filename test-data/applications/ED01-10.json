@@ -1,0 +1,53 @@
+{
+ "case_id": "ED01-10",
+ "title": "Missing mandatory application field -> RETURN (G32)",
+ "service_id": "ED01",
+ "tags": [
+  "TC-013"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "fail": [
+   "G32"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-10",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-10-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39574,
+    "sha256": "59d4dd41c1bb272ed135b7801d8683e0f96619866d8e817b8dd9c180797a4dd4",
+    "file": "documents/ED01-10/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-10-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "06eadc197e9f952687189347a0132041e8744df2f51bca908570c2b67ce14276",
+    "file": "documents/ED01-10/site_plan.pdf"
+   }
+  ]
+ }
+}

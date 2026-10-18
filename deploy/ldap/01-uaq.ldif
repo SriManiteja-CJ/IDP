@@ -1,0 +1,42 @@
+# Test directory for enterprise sign-in (docker compose --profile ldap). Passwords: Passw0rd!
+dn: dc=uaq,dc=gov,dc=ae
+objectClass: dcObject
+objectClass: organization
+dc: uaq
+o: Government of Umm Al Quwain
+
+dn: ou=people,dc=uaq,dc=gov,dc=ae
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=uaq,dc=gov,dc=ae
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=mariam.approver,ou=people,dc=uaq,dc=gov,dc=ae
+objectClass: inetOrgPerson
+uid: mariam.approver
+cn: Mariam Al Ali
+sn: Al Ali
+displayName: Mariam Al Ali
+mail: mariam.approver@uaq.gov.ae
+userPassword: Passw0rd!
+
+dn: uid=hamad.reviewer,ou=people,dc=uaq,dc=gov,dc=ae
+objectClass: inetOrgPerson
+uid: hamad.reviewer
+cn: Hamad Al Marri
+sn: Al Marri
+displayName: Hamad Al Marri
+mail: hamad.reviewer@uaq.gov.ae
+userPassword: Passw0rd!
+
+dn: cn=idp-approvers,ou=groups,dc=uaq,dc=gov,dc=ae
+objectClass: groupOfNames
+cn: idp-approvers
+member: uid=mariam.approver,ou=people,dc=uaq,dc=gov,dc=ae
+
+dn: cn=idp-reviewers,ou=groups,dc=uaq,dc=gov,dc=ae
+objectClass: groupOfNames
+cn: idp-reviewers
+member: uid=hamad.reviewer,ou=people,dc=uaq,dc=gov,dc=ae

@@ -1,0 +1,56 @@
+{
+ "case_id": "ED01-09",
+ "title": "Documents uploaded in swapped slots -> re-mapped, APPROVE",
+ "service_id": "ED01",
+ "tags": [
+  "TC-004",
+  "FR-005"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "pass": [
+   "G08",
+   "G05"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-09",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2025-001234",
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-09-A1",
+    "slot_role": "SITE_PLAN",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39574,
+    "sha256": "2e25d94f68bb8aeb874568d40588ea48a37d25c97abeef27a1e18f37741185be",
+    "file": "documents/ED01-09/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-09-A2",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "6a77c88e6abe743df7afb898458f65b61c4b81bbe74eb8099167677318d9231f",
+    "file": "documents/ED01-09/site_plan.pdf"
+   }
+  ]
+ }
+}

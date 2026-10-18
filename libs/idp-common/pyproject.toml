@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idp-common"
+version = "1.0.0"
+description = "Shared platform library for the UAQ IDP micro-services (config, db, OAuth2, tracing, agent runtime, rule DSL)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "pydantic>=2.6",
+  "pydantic-settings>=2.2",
+  "sqlalchemy[asyncio]>=2.0.29",
+  "asyncpg>=0.29",
+  "httpx>=0.27",
+  "pyjwt[crypto]>=2.8",
+  "cryptography>=42",
+  "python-multipart>=0.0.9",
+  "prometheus-client>=0.20",
+  "orjson>=3.9",
+]
+
+[project.optional-dependencies]
+s3 = ["minio>=7.2"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["idp_common*"]
+
+[tool.setuptools.package-data]
+idp_common = ["py.typed"]

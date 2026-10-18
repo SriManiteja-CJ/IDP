@@ -1,0 +1,47 @@
+{
+ "case_id": "SRV02-08",
+ "title": "Unsupported file format -> RETURN (G01)",
+ "service_id": "SRV_02",
+ "tags": [
+  "TC-001"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "fail": [
+   "G01"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV02-08",
+  "service_id": "SRV_02",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 41235",
+   "parking_area": 2,
+   "reservation_period": "6 months"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV02-08-A1",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.gif",
+    "mime_type": "image/gif",
+    "size_bytes": 43,
+    "sha256": "e4c8efe0cd4a34ef45c313760fe5bd92c0d0d61cf444ca99d53519d9d3657608",
+    "file": "documents/SRV02-08/mulkiya.gif"
+   }
+  ]
+ }
+}

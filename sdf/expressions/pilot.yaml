@@ -1,0 +1,122 @@
+# Hand-authored, executable rule expressions (BRD 10.5 language) for the pilot services.
+#
+# The seed generated from the BRD carries every rule's plain-language condition. Rules
+# without an expression are evaluated by the LLM rule-judge agent (evaluation: llm), and
+# their result is REFER whenever the judge is not confident. Expressions authored here
+# make a rule deterministic (evaluation: dsl). The sdf-registry merges this file over the
+# seed on first start; SDF authors maintain further expressions in the dashboard, and the
+# rule-compiler agent proposes them.
+#
+# Status: "proposed" - to be validated with the approving departments (BRD Q-09).
+
+lists:
+  L16:
+    status: proposed
+    values: [UAE, United Arab Emirates, Emirati, Saudi Arabia, Saudi, Kuwait, Kuwaiti, Qatar, Qatari, Bahrain, Bahraini, Oman, Omani,
+             Egypt, Egyptian, Jordan, Jordanian, Lebanon, Lebanese, Syria, Syrian, Iraq, Iraqi, Yemen, Yemeni, Palestine, Palestinian,
+             Sudan, Sudanese, Libya, Libyan, Tunisia, Tunisian, Algeria, Algerian, Morocco, Moroccan, Mauritania, Mauritanian,
+             Somalia, Somali, Djibouti, Djiboutian, Comoros, Comorian]
+  L17:
+    status: proposed
+    values: [casino, gambling, alcohol, bar, nightclub, sex, adult, xxx, drugs, weapon, israel, terror, damn, hell, قمار, خمر, كازينو]
+  L24:
+    status: proposed
+    values: [event organisation, event organization, events management, entertainment, entertainment events, exhibitions organisation,
+             conferences organisation, exhibitions and conferences, tourist restaurant, tourist cafe, tourist camp, desert safari,
+             tour operator, festival exhibitor, tourism services]
+
+services:
+  SRV_02:
+    rules:
+      SRV_02-R01: "doc('VEHICLE_OWNERSHIP').vehicle_type IN L14"
+      SRV_02-R02: "owner_matches(doc('VEHICLE_OWNERSHIP'), app.applicant)"
+      SRV_02-R03: "doc('VEHICLE_OWNERSHIP').plate_no == app.vehicle_plate"
+
+  BP02:
+    rules:
+      BP02-R01: "max(doc('PROJECT_LETTER').area_m2, doc('ARCH_DRAWINGS').built_up_area_m2, coalesce(doc('PROPOSED_SKETCH').area_m2, 0), app.built_up_area_m2) <= P19"
+      BP02-R02: "within_pct(doc('PROJECT_LETTER').area_m2, app.built_up_area_m2, 1) AND within_pct(doc('ARCH_DRAWINGS').built_up_area_m2, app.built_up_area_m2, 1)"
+      BP02-R03: "doc('NOC_CIVIL_DEFENCE').decision IN ['no_objection', 'no objection', 'approved']"
+      BP02-R04: "stamped(doc('ARCH_DRAWINGS')) AND register('consultants', app.consultant_tl_no).status == 'active'"
+      BP02-R05: "compatible(doc('SITE_PLAN').land_use, app.building_usage)"
+
+  ED01:
+    rules:
+      ED01-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == app.parcel_id"
+      ED01-R02: "name_match(doc('SITE_PLAN').owner_name, doc('APPLICANT_EID'))"
+      ED01-R03: "doc('SITE_PLAN').parcel_id == app.parcel_id AND (exists(app.plot_no) -> doc('SITE_PLAN').plot_no == app.plot_no)"
+
+  IP01:
+    rules:
+      IP01-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == app.parcel_id"
+      IP01-R02: "contains_any(doc('TL_CONTRACTOR').activities, L08)"
+      IP01-R03: "register('contractors', doc('TL_CONTRACTOR').license_no).status == 'active'"
+      IP01-R04: "register('land', app.parcel_id).owner_eid == app.applicant.emirates_id"
+      IP01-R05: "app.location == 'internal'"
+
+  TC01:
+    rules:
+      TC01-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == app.parcel_id"
+      TC01-R02: "name_match(doc('SITE_PLAN').owner_name, app.applicant)"
+      TC01-R03: "doc('SITE_PLAN').parcel_id == app.parcel_id"
+      TC01-R04: "name_match(app.owner_name, doc('SITE_PLAN').owner_name) AND doc('SITE_PLAN').land_use == app.land_use AND name_match(app.sector_name, doc('SITE_PLAN').sector_name)"
+
+  SRV_39:
+    rules:
+      SRV_39-R01: "owner_matches(doc('EQUIPMENT_OWNERSHIP'), app.applicant)"
+      SRV_39-R02: "doc('EQUIPMENT_OWNERSHIP').plate_no == app.equipment_plate_or_serial"
+      SRV_39-R03: "contains_any(doc('EQUIPMENT_OWNERSHIP').vehicle_type, ['crane', 'excavator', 'loader', 'bulldozer', 'forklift', 'concrete mixer', 'concrete pump', 'road roller', 'grader', 'heavy truck', 'trailer', 'tipper', 'tanker'])"
+
+  SRV_19-1:
+    rules:
+      SRV_19-1-R01: "doc('TANK_CAPACITY_LETTER').vehicle_plate == doc('VEHICLE_OWNERSHIP').plate_no AND doc('VEHICLE_OWNERSHIP').plate_no == app.vehicle_plate"
+      SRV_19-1-R02: "contains(doc('VEHICLE_OWNERSHIP').vehicle_type, 'tank')"
+      SRV_19-1-R03: "within_pct(doc('TANK_CAPACITY_LETTER').tank_capacity_gallons, app.tank_capacity_gallons, 0.5)"
+      SRV_19-1-R04: "owner_matches(doc('VEHICLE_OWNERSHIP'), app.applicant)"
+
+  SRV_42:
+    rules:
+      SRV_42-R01: "id_exact(doc('ID_DOCUMENT'), app.applicant)"
+      SRV_42-R02: "app.request_type == 'renew' -> register('health_cards', app.existing_health_card_no).id_number == app.applicant.emirates_id"
+
+  BD01:
+    rules:
+      BD01-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == app.parcel_id"
+      BD01-R02: "contains_any(doc('TL_DEMOLITION_CONTRACTOR').activities, L03)"
+      BD01-R03: "register('contractors', doc('TL_DEMOLITION_CONTRACTOR').license_no).status == 'active'"
+      BD01-R04: "doc('NOC_CIVIL_DEFENCE').decision IN ['no_objection', 'no objection'] AND doc('NOC_ETISALAT').decision IN ['no_objection', 'no objection'] AND doc('NOC_UTILITIES').decision IN ['no_objection', 'no objection']"
+      BD01-R05: "doc('NOC_UTILITIES').disconnection_confirmed == true"
+      BD01-R06: "name_match(doc('SITE_PLAN').owner_name, app.applicant)"
+
+  ECO-IBDAA:
+    rules:
+      ECO-IBDAA-R01: "coalesce(doc('APPLICANT_EID').nationality, app.applicant.nationality) IN L16"
+      ECO-IBDAA-R02: "age(coalesce(doc('APPLICANT_EID').date_of_birth, app.applicant.date_of_birth)) >= P24"
+      ECO-IBDAA-R03: "register('ibdaa_activities', app.main_activity).ibdaa_eligible == true"
+      ECO-IBDAA-R04: "NOT register_exists('trade_names', app.trade_name) AND NOT has_blocked_word(app.trade_name, L17)"
+      ECO-IBDAA-R05: "coalesce(app.request_type, 'issue') == 'renew' -> days_since(register('licences', app.license_no).expiry_date) <= P25"
+      ECO-IBDAA-R06: "exists(doc('RESIDENTIAL_TENANCY')) -> name_match(doc('RESIDENTIAL_TENANCY').lessee_name, app.applicant) AND doc('RESIDENTIAL_TENANCY').expiry_date >= submission_date"
+      ECO-IBDAA-R07: "exists(doc('IBDAA_LOGO')) -> vlm_content_screen(doc('IBDAA_LOGO'))"
+
+  ECO-RTN:
+    rules:
+      ECO-RTN-R01: "NOT register_exists('trade_names', app.trade_name_en) AND NOT register_exists('trade_names', app.trade_name_ar)"
+      ECO-RTN-R02: "NOT has_blocked_word(app.trade_name_en, L17) AND NOT has_blocked_word(app.trade_name_ar, L17)"
+      ECO-RTN-R03: "register('trade_name_similarity', app.trade_name_en).max_similarity < 0.85"
+      ECO-RTN-R04: "number(app.booking_period_months) IN [3, 6, 9, 12]"
+      ECO-RTN-R05: "coalesce(app.branch_outside_uaq, false) == true -> contains(app.trade_name_en, 'Umm Al Quwain Branch')"
+      ECO-RTN-R06: "name_sim(app.trade_name_en, app.trade_name_ar) >= 0.5"
+
+  ECO-LIC-INQ:
+    rules:
+      ECO-LIC-INQ-R01: "register_exists('licences', app.license_no)"
+      ECO-LIC-INQ-R02: "app.detail_level == 'public' OR name_match(register('licences', app.license_no).members, app.applicant)"
+
+  SR_TAD_1:
+    rules:
+      SR_TAD_1-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_1-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_1-R03: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_1-R04: "name_match(doc('VENUE_RENTAL_AGREEMENT').lessee_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('VENUE_RENTAL_AGREEMENT').venue_location, app.venue_location) AND covers(doc('VENUE_RENTAL_AGREEMENT').start_date, doc('VENUE_RENTAL_AGREEMENT').end_date, app.start_date, app.end_date)"
+      SR_TAD_1-R05: "name_match(doc('CAMERA_SETUP_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_SETUP_CONTRACT').location, app.venue_location)"
+      SR_TAD_1-R06: "name_match(doc('INSURANCE_DOCUMENT').insured_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND covers(doc('INSURANCE_DOCUMENT').start_date, doc('INSURANCE_DOCUMENT').expiry_date, app.start_date, app.end_date)"

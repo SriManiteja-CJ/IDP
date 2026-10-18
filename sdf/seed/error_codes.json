@@ -1,0 +1,817 @@
+{
+ "meta": {
+  "source": "BRD - IDP for Digital Umm Al Quwain v0.4 (Review Draft).docx",
+  "brd_version": "0.4",
+  "sdf_version": "0.4.0"
+ },
+ "items": [
+  {
+   "error_code": "E-C0-001",
+   "title": "Unsupported file format",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The file '{document}' is not in an accepted format. Please upload PDF, JPG or PNG.",
+   "message_ar": "صيغة الملف '{document}' غير مقبولة. يرجى رفع الملف بصيغة PDF أو JPG أو PNG."
+  },
+  {
+   "error_code": "E-C0-002",
+   "title": "File too large",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The file '{document}' exceeds the maximum size of {limit} MB.",
+   "message_ar": "حجم الملف '{document}' يتجاوز الحد الأقصى المسموح به ({limit} ميجابايت)."
+  },
+  {
+   "error_code": "E-C0-003",
+   "title": "Malware detected",
+   "default_outcome": "REFER",
+   "audience": "Applicant + Security",
+   "message_en": "The file '{document}' could not be accepted for security reasons. Please upload a clean copy.",
+   "message_ar": "تعذّر قبول الملف '{document}' لأسباب أمنية. يرجى رفع نسخة سليمة."
+  },
+  {
+   "error_code": "E-C0-004",
+   "title": "Corrupt or protected file",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The file '{document}' cannot be opened. It may be damaged or password-protected.",
+   "message_ar": "تعذّر فتح الملف '{document}'، قد يكون تالفاً أو محمياً بكلمة مرور."
+  },
+  {
+   "error_code": "E-C1-001",
+   "title": "Mandatory document missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The required document '{document}' is missing.",
+   "message_ar": "المستند المطلوب '{document}' غير مرفق."
+  },
+  {
+   "error_code": "E-C1-002",
+   "title": "Conditional document missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' is required because {condition}.",
+   "message_ar": "المستند '{document}' مطلوب لأن {condition}."
+  },
+  {
+   "error_code": "E-C1-003",
+   "title": "Incomplete document",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' is incomplete (missing side or pages).",
+   "message_ar": "المستند '{document}' غير مكتمل (وجه أو صفحات ناقصة)."
+  },
+  {
+   "error_code": "E-C2-001",
+   "title": "Wrong document uploaded",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The file uploaded as '{document}' appears to be a '{detected}'. Please upload the correct document.",
+   "message_ar": "يبدو أن الملف المرفوع كـ '{document}' هو '{detected}'. يرجى رفع المستند الصحيح."
+  },
+  {
+   "error_code": "E-C2-002",
+   "title": "Document type uncertain",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Document type could not be confirmed automatically; referred for officer review.",
+   "message_ar": "تعذّر التحقق آلياً من نوع المستند؛ تمت الإحالة إلى الموظف المختص."
+  },
+  {
+   "error_code": "E-C3-001",
+   "title": "Illegible document",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' is not clear enough to read. Please upload a clear, complete scan.",
+   "message_ar": "المستند '{document}' غير واضح. يرجى رفع نسخة ممسوحة واضحة وكاملة."
+  },
+  {
+   "error_code": "E-C3-002",
+   "title": "Low-confidence extraction",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "One or more mandatory fields on '{document}' could not be read with sufficient confidence; referred for review.",
+   "message_ar": "تعذّرت قراءة بعض الحقول الإلزامية في '{document}' بدقة كافية؛ تمت الإحالة للمراجعة."
+  },
+  {
+   "error_code": "E-C3-003",
+   "title": "Unsupported language",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' must be in Arabic or English or include a legal translation.",
+   "message_ar": "يجب أن يكون المستند '{document}' باللغة العربية أو الإنجليزية أو مرفقاً بترجمة قانونية."
+  },
+  {
+   "error_code": "E-C4-001",
+   "title": "QR / barcode mismatch",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The verification code on '{document}' does not match its contents.",
+   "message_ar": "رمز التحقق في '{document}' لا يطابق محتواه."
+  },
+  {
+   "error_code": "E-C4-002",
+   "title": "QR / barcode missing or unreadable",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The verification code on '{document}' is missing or unreadable; referred for review.",
+   "message_ar": "رمز التحقق في '{document}' مفقود أو غير مقروء؛ تمت الإحالة للمراجعة."
+  },
+  {
+   "error_code": "E-C4-003",
+   "title": "Stamp missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' must carry the official stamp of the issuer.",
+   "message_ar": "يجب أن يحمل المستند '{document}' الختم الرسمي للجهة المصدرة."
+  },
+  {
+   "error_code": "E-C4-004",
+   "title": "Signature missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' must be signed by {signatory}.",
+   "message_ar": "يجب توقيع المستند '{document}' من قبل {signatory}."
+  },
+  {
+   "error_code": "E-C4-005",
+   "title": "Suspected forgery / tampering",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The document '{document}' failed integrity verification.",
+   "message_ar": "لم يجتز المستند '{document}' التحقق من السلامة."
+  },
+  {
+   "error_code": "E-C4-006",
+   "title": "Possible tampering",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Integrity of '{document}' requires officer verification.",
+   "message_ar": "تتطلب سلامة المستند '{document}' تحققاً من الموظف المختص."
+  },
+  {
+   "error_code": "E-C4-007",
+   "title": "Issuer not accepted",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The document '{document}' must be issued by {issuer}.",
+   "message_ar": "يجب أن يكون المستند '{document}' صادراً عن {issuer}."
+  },
+  {
+   "error_code": "E-C4-008",
+   "title": "Document reused",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The document '{document}' is already linked to another applicant's application.",
+   "message_ar": "المستند '{document}' مرتبط بطلب لمتعامل آخر."
+  },
+  {
+   "error_code": "E-C5-001",
+   "title": "Document expired",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' expired on {expiry_date}. Please upload a valid document.",
+   "message_ar": "انتهت صلاحية المستند '{document}' بتاريخ {expiry_date}. يرجى رفع مستند ساري المفعول."
+  },
+  {
+   "error_code": "E-C5-002",
+   "title": "Future issue date",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The issue date on '{document}' is after the submission date.",
+   "message_ar": "تاريخ إصدار المستند '{document}' لاحق لتاريخ تقديم الطلب."
+  },
+  {
+   "error_code": "E-C5-003",
+   "title": "Document too old",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The document '{document}' was issued more than {max_age} days ago. Please upload a recent copy.",
+   "message_ar": "صدر المستند '{document}' منذ أكثر من {max_age} يوماً. يرجى رفع نسخة حديثة."
+  },
+  {
+   "error_code": "E-C5-004",
+   "title": "Expiry date not found",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Validity of '{document}' could not be confirmed; referred for review.",
+   "message_ar": "تعذّر التحقق من صلاحية '{document}'؛ تمت الإحالة للمراجعة."
+  },
+  {
+   "error_code": "E-C6-001",
+   "title": "Applicant details mismatch",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Applicant details on '{document}' do not match the application.",
+   "message_ar": "بيانات المتعامل في '{document}' لا تطابق بيانات الطلب."
+  },
+  {
+   "error_code": "E-C6-002",
+   "title": "Uncertain name match",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Name match between documents is uncertain; referred for review.",
+   "message_ar": "تطابق الاسم بين المستندات غير مؤكد؛ تمت الإحالة للمراجعة."
+  },
+  {
+   "error_code": "E-C6-003",
+   "title": "Establishment details mismatch",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Trade licence details on '{document}' do not match the application.",
+   "message_ar": "بيانات الرخصة التجارية في '{document}' لا تطابق بيانات الطلب."
+  },
+  {
+   "error_code": "E-C6-004",
+   "title": "Plot / location mismatch",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Plot or location details on '{document}' do not match the site plan / application.",
+   "message_ar": "بيانات قطعة الأرض أو الموقع في '{document}' لا تطابق خارطة الأرض / الطلب."
+  },
+  {
+   "error_code": "E-C6-005",
+   "title": "Reference number mismatch",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The reference number on '{document}' does not match {reference}.",
+   "message_ar": "الرقم المرجعي في '{document}' لا يطابق {reference}."
+  },
+  {
+   "error_code": "E-C7-001",
+   "title": "Licensed activity not permitted",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The trade licence of the {party} does not include an activity permitted for this service.",
+   "message_ar": "لا تتضمن الرخصة التجارية لـ {party} نشاطاً مسموحاً به لهذه الخدمة."
+  },
+  {
+   "error_code": "E-C7-002",
+   "title": "Contractor not classified / grade insufficient",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The contractor is not classified by UAQ Municipality for this category or value of work.",
+   "message_ar": "المقاول غير مصنف لدى بلدية أم القيوين لهذه الفئة أو قيمة الأعمال."
+  },
+  {
+   "error_code": "E-C7-003",
+   "title": "Consultant not classified",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The consultant is not classified / registered with UAQ Municipality.",
+   "message_ar": "الاستشاري غير مصنف / غير مسجل لدى بلدية أم القيوين."
+  },
+  {
+   "error_code": "E-C7-004",
+   "title": "Engineer not accredited",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The engineer does not hold a valid UAQ Municipality accreditation.",
+   "message_ar": "المهندس لا يحمل اعتماداً سارياً من بلدية أم القيوين."
+  },
+  {
+   "error_code": "E-C7-005",
+   "title": "Service limit exceeded",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The requested {attribute} ({value}) exceeds the limit for this service ({limit}).",
+   "message_ar": "قيمة {attribute} المطلوبة ({value}) تتجاوز الحد المسموح لهذه الخدمة ({limit})."
+  },
+  {
+   "error_code": "E-C7-006",
+   "title": "Land use not compatible",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The land use on the site plan does not permit the requested works.",
+   "message_ar": "استخدام الأرض في الخارطة لا يسمح بالأعمال المطلوبة."
+  },
+  {
+   "error_code": "E-C7-007",
+   "title": "Referenced permit not active",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The referenced permit / certificate {reference} is not active.",
+   "message_ar": "التصريح / الشهادة المرجعية {reference} غير سارية."
+  },
+  {
+   "error_code": "E-C7-008",
+   "title": "NOC / approval conditional or negative",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The {authority} NOC / approval contains an objection or unmet condition.",
+   "message_ar": "شهادة عدم الممانعة / الموافقة من {authority} تتضمن اعتراضاً أو شرطاً غير مستوفى."
+  },
+  {
+   "error_code": "E-C7-009",
+   "title": "Work progress not stated",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The consultant letter must state the work completion percentage.",
+   "message_ar": "يجب أن تتضمن رسالة الاستشاري نسبة الإنجاز."
+  },
+  {
+   "error_code": "E-C7-010",
+   "title": "Waiver / termination invalid",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The waiver or termination letter must be signed and stamped by the previous {party}.",
+   "message_ar": "يجب أن تكون رسالة التنازل أو الفسخ موقعة ومختومة من {party} السابق."
+  },
+  {
+   "error_code": "E-C7-011",
+   "title": "Labour / staffing requirement not met",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The labour list does not meet the staffing requirement: {requirement}.",
+   "message_ar": "كشف العمالة لا يستوفي متطلبات التوظيف: {requirement}."
+  },
+  {
+   "error_code": "E-C7-012",
+   "title": "Nationality requirement not met",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "This service requires a UAE national engineer.",
+   "message_ar": "تتطلب هذه الخدمة مهندساً مواطناً من دولة الإمارات."
+  },
+  {
+   "error_code": "E-C7-013",
+   "title": "Vehicle not eligible",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The vehicle type / capacity is not eligible for this permit.",
+   "message_ar": "نوع / سعة المركبة غير مؤهلة لهذا التصريح."
+  },
+  {
+   "error_code": "E-C7-014",
+   "title": "Shipment documents inconsistent",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Shipment details ({field}) differ between {doc_a} and {doc_b}.",
+   "message_ar": "بيانات الشحنة ({field}) مختلفة بين {doc_a} و {doc_b}."
+  },
+  {
+   "error_code": "E-C7-015",
+   "title": "Laboratory result non-conforming",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The laboratory report shows a non-conforming result: {parameter}.",
+   "message_ar": "تقرير المختبر يُظهر نتيجة غير مطابقة: {parameter}."
+  },
+  {
+   "error_code": "E-C7-016",
+   "title": "Halal / quarantine certificate not accepted",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The Halal / quarantine certificate is not from an accepted certification body.",
+   "message_ar": "شهادة الحلال / الحجر الصحي ليست صادرة عن جهة اعتماد مقبولة."
+  },
+  {
+   "error_code": "E-C7-017",
+   "title": "Label non-compliant",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The food label design is missing mandatory information: {element}.",
+   "message_ar": "تصميم بطاقة البيان الغذائية يفتقد معلومات إلزامية: {element}."
+  },
+  {
+   "error_code": "E-C7-018",
+   "title": "Invalid IBAN / account holder",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The IBAN is invalid or the account holder differs from the depositor.",
+   "message_ar": "رقم الآيبان غير صحيح أو صاحب الحساب مختلف عن المودِع."
+  },
+  {
+   "error_code": "E-C7-019",
+   "title": "Deposit not refundable",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The security deposit cannot be found, is already refunded, or its obligation is still open.",
+   "message_ar": "مبلغ التأمين غير موجود أو تم استرداده أو أن الالتزام المرتبط به ما زال قائماً."
+  },
+  {
+   "error_code": "E-C7-020",
+   "title": "Outstanding obligations",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "There are open projects, permits or financial obligations linked to this licence.",
+   "message_ar": "توجد مشاريع أو تصاريح أو التزامات مالية قائمة مرتبطة بهذه الرخصة."
+  },
+  {
+   "error_code": "E-C7-021",
+   "title": "Content review required",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The advertisement content requires officer review.",
+   "message_ar": "يتطلب محتوى الإعلان مراجعة الموظف المختص."
+  },
+  {
+   "error_code": "E-C7-022",
+   "title": "Photo does not match declaration",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The photograph does not show the declared {subject}.",
+   "message_ar": "الصورة لا تُظهر {subject} المصرح عنه."
+  },
+  {
+   "error_code": "E-C7-023",
+   "title": "Inspection sequence not satisfied",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The previous inspection stage ({stage}) has not been passed.",
+   "message_ar": "لم يتم اجتياز مرحلة التدقيق السابقة ({stage})."
+  },
+  {
+   "error_code": "E-C7-024",
+   "title": "Technical report not accepted",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The {report} is not from an accredited laboratory / body or lacks the required recommendation.",
+   "message_ar": "{report} ليس صادراً عن مختبر / جهة معتمدة أو يفتقد التوصية المطلوبة."
+  },
+  {
+   "error_code": "E-C7-025",
+   "title": "Insurance coverage insufficient",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The insurance does not cover the site / works for the required period.",
+   "message_ar": "التأمين لا يغطي الموقع / الأعمال للفترة المطلوبة."
+  },
+  {
+   "error_code": "E-C7-026",
+   "title": "Agreement not executed",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The {agreement} must be signed by both parties.",
+   "message_ar": "يجب توقيع {agreement} من الطرفين."
+  },
+  {
+   "error_code": "E-C7-027",
+   "title": "Scope exceeds parent permit",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The subcontract scope / period exceeds the main permit.",
+   "message_ar": "نطاق / مدة عقد الباطن تتجاوز التصريح الرئيسي."
+  },
+  {
+   "error_code": "E-C7-028",
+   "title": "Owner approval missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Approval of the registered owner is missing or not signed.",
+   "message_ar": "موافقة المالك المسجل غير مرفقة أو غير موقعة."
+  },
+  {
+   "error_code": "E-C7-029",
+   "title": "Accident report not applicable",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The accident report does not relate to the declared vehicle or to public property in Umm Al Quwain.",
+   "message_ar": "تقرير الحادث لا يتعلق بالمركبة المصرح عنها أو بممتلكات عامة في أم القيوين."
+  },
+  {
+   "error_code": "E-C7-030",
+   "title": "Port / jurisdiction mismatch",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The port of entry does not match the selected service (inside / outside Umm Al Quwain).",
+   "message_ar": "ميناء الدخول لا يطابق الخدمة المختارة (داخل / خارج أم القيوين)."
+  },
+  {
+   "error_code": "E-C7-031",
+   "title": "MSDS incomplete",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The Safety Data Sheet must contain all 16 GHS sections for the declared product.",
+   "message_ar": "يجب أن تتضمن صحيفة بيانات السلامة جميع الأقسام الستة عشر وفق النظام المنسق (GHS) للمنتج المصرح عنه."
+  },
+  {
+   "error_code": "E-C7-032",
+   "title": "Hazardous / restricted chemical",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The declared chemical is restricted and requires additional approval.",
+   "message_ar": "المادة الكيميائية المصرح عنها مقيدة وتتطلب موافقة إضافية."
+  },
+  {
+   "error_code": "E-C7-033",
+   "title": "Qualification not attested",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The degree / experience certificate must be attested by the competent ministry.",
+   "message_ar": "يجب تصديق الشهادة الجامعية / شهادة الخبرة من الوزارة المختصة."
+  },
+  {
+   "error_code": "E-C7-034",
+   "title": "Classification resources insufficient",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Engineers, equipment or labour do not meet the requested classification grade.",
+   "message_ar": "المهندسون أو المعدات أو العمالة لا تستوفي فئة التصنيف المطلوبة."
+  },
+  {
+   "error_code": "E-C7-035",
+   "title": "Undertaking incomplete",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The undertaking / pledge must state {element} and be signed.",
+   "message_ar": "يجب أن يتضمن التعهد {element} وأن يكون موقعاً."
+  },
+  {
+   "error_code": "E-C7-036",
+   "title": "Engineering review required",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Technical drawings / calculations require review by the municipality engineer.",
+   "message_ar": "تتطلب المخططات / الحسابات الفنية مراجعة مهندس البلدية."
+  },
+  {
+   "error_code": "E-C7-037",
+   "title": "Owner not entitled",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The applicant is not the owner of the plot / asset or an authorised representative.",
+   "message_ar": "مقدم الطلب ليس مالك قطعة الأرض / الأصل أو ممثلاً مفوضاً عنه."
+  },
+  {
+   "error_code": "E-C7-038",
+   "title": "Hazardous waste detected",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The waste shown appears hazardous or medical and needs a specialised permit.",
+   "message_ar": "تبدو النفايات خطرة أو طبية وتتطلب تصريحاً متخصصاً."
+  },
+  {
+   "error_code": "E-C7-039",
+   "title": "Inspection outcome does not support request",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The inspection report result ({result}) does not support this request.",
+   "message_ar": "نتيجة تقرير الفحص ({result}) لا تدعم هذا الطلب."
+  },
+  {
+   "error_code": "E-C4-009",
+   "title": "Digital Umm Al Quwain verification failed",
+   "default_outcome": "REJECT",
+   "audience": "Officer",
+   "message_en": "The document '{document}' could not be verified with Digital Umm Al Quwain (number {number}).",
+   "message_ar": "تعذّر التحقق من المستند '{document}' عبر منصة أم القيوين الرقمية (الرقم {number})."
+  },
+  {
+   "error_code": "E-C7-040",
+   "title": "Outstanding fines",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Please clear outstanding municipality fines before submitting this request.",
+   "message_ar": "يرجى سداد المخالفات المستحقة للبلدية قبل تقديم هذا الطلب."
+  },
+  {
+   "error_code": "E-C7-041",
+   "title": "Drawing set incomplete",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The drawing set is missing: {sheets}.",
+   "message_ar": "مجموعة المخططات تفتقد: {sheets}."
+  },
+  {
+   "error_code": "E-C7-042",
+   "title": "Drawing inconsistency",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The drawings contain inconsistencies requiring review: {finding}.",
+   "message_ar": "تحتوي المخططات على تعارضات تتطلب المراجعة: {finding}."
+  },
+  {
+   "error_code": "E-C7-043",
+   "title": "Classification below project height",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The {party} classification ({grade}) does not cover the project height ({floors}).",
+   "message_ar": "تصنيف {party} ({grade}) لا يغطي ارتفاع المشروع ({floors})."
+  },
+  {
+   "error_code": "E-C7-044",
+   "title": "Contract fees not stated",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The consultancy contract must state the fees (amount or percentage).",
+   "message_ar": "يجب أن يتضمن العقد الاستشاري قيمة الأتعاب (مبلغ أو نسبة)."
+  },
+  {
+   "error_code": "E-C7-045",
+   "title": "Applicant not eligible",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The requirements do not apply to the applicant ({reason}).",
+   "message_ar": "الشروط لا تنطبق على مقدم الطلب ({reason})."
+  },
+  {
+   "error_code": "E-C7-046",
+   "title": "Trade name not allowed",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Sorry, we found the following issues with the entered trade name: {issues}. Please change it and try again.",
+   "message_ar": "معذرةً، وجدنا المشكلات التالية مع الاسم التجاري المُدخل: {issues}. من فضلك غيّره وحاول مرة أخرى."
+  },
+  {
+   "error_code": "E-C7-047",
+   "title": "Changes from approved drawings",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The proposed drawings differ from the previously approved drawings: {changes}. Please correct or justify.",
+   "message_ar": "المخططات المقترحة تختلف عن المخططات المعتمدة سابقاً: {changes}. يرجى التصحيح أو التوضيح."
+  },
+  {
+   "error_code": "E-C7-048",
+   "title": "Land level difference flagged",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "Land level difference greater than {limit} m detected; referred to the engineer.",
+   "message_ar": "تم رصد فرق منسوب يزيد عن {limit} م؛ تمت الإحالة للمهندس."
+  },
+  {
+   "error_code": "E-C7-049",
+   "title": "Licence / renewal window exceeded",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The licence expired more than {days} days ago and cannot be renewed.",
+   "message_ar": "انتهت صلاحية الرخصة منذ أكثر من {days} يوماً ولا يمكن تجديدها."
+  },
+  {
+   "error_code": "E-C7-050",
+   "title": "Heirship documents inconsistent",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The applicant is not listed as an heir, or the death and inheritance certificates refer to different persons.",
+   "message_ar": "مقدم الطلب غير مدرج كوريث، أو أن شهادتي الوفاة وحصر الإرث تخصان أشخاصاً مختلفين."
+  },
+  {
+   "error_code": "E-C7-051",
+   "title": "Licence / member blocked",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The licence or one of its members is blocked ({reason}); the request cannot proceed.",
+   "message_ar": "الرخصة أو أحد أعضائها محظور ({reason})؛ لا يمكن متابعة الطلب."
+  },
+  {
+   "error_code": "E-C7-052",
+   "title": "Rental contract validity insufficient",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The rental contract must be valid for at least {months} more months.",
+   "message_ar": "يجب أن يكون عقد الإيجار سارياً لمدة {months} أشهر على الأقل."
+  },
+  {
+   "error_code": "E-C7-053",
+   "title": "Rental contract already linked",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The rental contract / property is already linked to another licence or request.",
+   "message_ar": "عقد الإيجار / العقار مرتبط برخصة أو طلب آخر."
+  },
+  {
+   "error_code": "E-C7-054",
+   "title": "Shares invalid",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Shares of owners / partners must be greater than zero and total 100%.",
+   "message_ar": "يجب أن تكون حصص الملاك / الشركاء أكبر من صفر وأن يكون مجموعها 100%."
+  },
+  {
+   "error_code": "E-C7-055",
+   "title": "Real beneficiary data missing",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "Real beneficiary details and ID document are required.",
+   "message_ar": "بيانات المستفيد الحقيقي ووثيقة هويته مطلوبة."
+  },
+  {
+   "error_code": "E-C7-056",
+   "title": "Owner / partner approval missing",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "All owners / partners must approve the request.",
+   "message_ar": "يجب موافقة جميع الملاك / الشركاء على الطلب."
+  },
+  {
+   "error_code": "E-C7-057",
+   "title": "Value outside permitted range",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "{attribute} ({value}) is outside the permitted range ({range}).",
+   "message_ar": "{attribute} ({value}) خارج النطاق المسموح ({range})."
+  },
+  {
+   "error_code": "E-C7-058",
+   "title": "Licence location not eligible",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "This permit requires a licence issued {location} Umm Al Quwain.",
+   "message_ar": "يتطلب هذا التصريح رخصة صادرة {location} أم القيوين."
+  },
+  {
+   "error_code": "E-C7-059",
+   "title": "Fine not eligible for grievance",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "The selected fine is not linked to this licence, is already paid, or is waived.",
+   "message_ar": "المخالفة المختارة غير مرتبطة بهذه الرخصة أو مدفوعة أو معفاة."
+  },
+  {
+   "error_code": "E-C7-060",
+   "title": "Defendant / trademark details inconsistent",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The defendant licence or trademark details do not match the attached documents.",
+   "message_ar": "بيانات المشكو ضده أو العلامة التجارية لا تطابق المستندات المرفقة."
+  },
+  {
+   "error_code": "E-C7-061",
+   "title": "Document period does not cover the permit period",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The {document} does not cover the full permit period ({start} to {end}). Please upload a document valid for the whole period.",
+   "message_ar": "المستند {document} لا يغطي كامل فترة التصريح ({start} إلى {end}). يرجى رفع مستند يغطي الفترة كاملة."
+  },
+  {
+   "error_code": "E-C7-062",
+   "title": "Request letter does not match the application",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The request letter does not match the application (subject, event, venue or dates). Please upload a letter that describes this request.",
+   "message_ar": "خطاب الطلب لا يطابق بيانات الطلب (الموضوع أو الفعالية أو الموقع أو التواريخ). يرجى رفع خطاب يصف هذا الطلب."
+  },
+  {
+   "error_code": "E-C7-063",
+   "title": "Licence activity not eligible for this permit",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The trade licence activities do not allow this tourism permit.",
+   "message_ar": "أنشطة الرخصة التجارية لا تسمح بهذا التصريح السياحي."
+  },
+  {
+   "error_code": "E-C7-064",
+   "title": "Insufficient lead time",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The permit start date must be at least {days} days after the submission date.",
+   "message_ar": "يجب أن يكون تاريخ بدء التصريح بعد {days} يوماً على الأقل من تاريخ تقديم الطلب."
+  },
+  {
+   "error_code": "E-C7-065",
+   "title": "Security or CCTV provider not accepted",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The security or camera company named in the contract is not on the accepted list.",
+   "message_ar": "شركة الحراسة أو الكاميرات الواردة في العقد غير مدرجة في القائمة المعتمدة."
+  },
+  {
+   "error_code": "E-C7-066",
+   "title": "Vehicle documents inconsistent",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The vehicle details differ between the ownership, GPS certificate and photographs (plate {plate}).",
+   "message_ar": "بيانات المركبة غير متطابقة بين الملكية وشهادة التتبع والصور (اللوحة {plate})."
+  },
+  {
+   "error_code": "E-C7-067",
+   "title": "Driving licence not valid for the vehicle",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The driving licence is not valid for this vehicle class.",
+   "message_ar": "رخصة القيادة غير صالحة لفئة هذه المركبة."
+  },
+  {
+   "error_code": "E-C7-068",
+   "title": "Location or route outside permitted areas",
+   "default_outcome": "REFER",
+   "audience": "Officer",
+   "message_en": "The site or route includes areas where this activity is not permitted.",
+   "message_ar": "الموقع أو المسار يشمل مناطق غير مسموح بها لهذا النشاط."
+  },
+  {
+   "error_code": "E-C7-069",
+   "title": "Venue differs between documents",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "The venue in {document} differs from the venue in the application.",
+   "message_ar": "الموقع في {document} يختلف عن الموقع الوارد في الطلب."
+  },
+  {
+   "error_code": "E-C7-070",
+   "title": "Licence or record not found",
+   "default_outcome": "RETURN",
+   "audience": "Applicant",
+   "message_en": "No licence or record was found for {value}.",
+   "message_ar": "لم يتم العثور على رخصة أو سجل للقيمة {value}."
+  },
+  {
+   "error_code": "E-C7-071",
+   "title": "Not authorised for this licence",
+   "default_outcome": "REJECT",
+   "audience": "Applicant",
+   "message_en": "You are not an owner, partner, manager or authorised person of this licence.",
+   "message_ar": "لست مالكاً أو شريكاً أو مديراً أو مفوضاً على هذه الرخصة."
+  }
+ ]
+}

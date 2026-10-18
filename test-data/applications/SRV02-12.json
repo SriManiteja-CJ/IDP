@@ -1,0 +1,47 @@
+{
+ "case_id": "SRV02-12",
+ "title": "Blurred low-resolution photo -> RETURN (G10)",
+ "service_id": "SRV_02",
+ "tags": [
+  "TC-003"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "ANY",
+  "fail": [
+   "G10"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV02-12",
+  "service_id": "SRV_02",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 41242",
+   "parking_area": 2,
+   "reservation_period": "6 months"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV02-12-A1",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya_blurred.jpg",
+    "mime_type": "image/jpeg",
+    "size_bytes": 104258,
+    "sha256": "3ac01621c4f2eb20af048ea8be0a27c9a069f4baf46a6d8ac6d2fd73b885c269",
+    "file": "documents/SRV02-12/mulkiya_blurred.jpg"
+   }
+  ]
+ }
+}

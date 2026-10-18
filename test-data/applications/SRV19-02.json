@@ -1,0 +1,58 @@
+{
+ "case_id": "SRV19-02",
+ "title": "Tank capacity differs -> RETURN",
+ "service_id": "SRV_19-1",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "decision_mode": "auto",
+  "fail": [
+   "SRV_19-1-R03"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV19-02",
+  "service_id": "SRV_19-1",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-500611",
+   "establishment_name": "Sea Breeze Water Supply Est.",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 77121",
+   "request_type": "issue",
+   "tank_capacity_gallons": 5000,
+   "existing_permit_no": "N/A"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV19-02-A1",
+    "slot_role": "TANK_CAPACITY_LETTER",
+    "file_name": "tank_letter.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33697,
+    "sha256": "295552951a97df98ba6175b6053ea72f91e08b29dc7feff2aae486e7c3d52a4c",
+    "file": "documents/SRV19-02/tank_letter.pdf"
+   },
+   {
+    "attachment_id": "SRV19-02-A2",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41340,
+    "sha256": "54a4ce25d607a4d50ed136071582c1208bf5e004b704205c30319190917289e5",
+    "file": "documents/SRV19-02/mulkiya.pdf"
+   }
+  ]
+ }
+}

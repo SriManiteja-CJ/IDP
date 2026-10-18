@@ -1,0 +1,64 @@
+{
+ "case_id": "ED01-01",
+ "title": "Engineering drawings copy - STP approve (Full AI)",
+ "service_id": "ED01",
+ "tags": [
+  "TC-031",
+  "TC-013",
+  "TC-030",
+  "FR-016"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto",
+  "pass": [
+   "ED01-R01",
+   "ED01-R02",
+   "ED01-R03",
+   "G25",
+   "G31",
+   "G15"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-01",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2025-001234",
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-01-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39574,
+    "sha256": "08a75a8240aceb3b89303fdf5895f6dbed31519c2b52db50c50c00f98acedef8",
+    "file": "documents/ED01-01/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-01-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "e96464d2ccba6cad4ddb72569fd8e55d536a8a137f3771973356d20fd539f65f",
+    "file": "documents/ED01-01/site_plan.pdf"
+   }
+  ],
+  "callback_url": "http://localhost:8006/v1/webhooks/digital-uaq"
+ }
+}

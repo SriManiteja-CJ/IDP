@@ -1,0 +1,47 @@
+{
+ "case_id": "SRV02-14",
+ "title": "Document already used by another applicant -> REFER (G20)",
+ "service_id": "SRV_02",
+ "tags": [
+  "TC-028"
+ ],
+ "notes": "Runs after SRV02-15, which submitted the same file for a different applicant.",
+ "expect": {
+  "decision": "REFER",
+  "fail": [
+   "G20"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV02-14",
+  "service_id": "SRV_02",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1980-7890123-2",
+   "name_en": "Rashed Obaid Al Mazrouei",
+   "name_ar": "راشد عبيد المزروعي",
+   "trade_license_no": "UAQ-TL-300512",
+   "establishment_name": "Coastal Interlock & Landscaping Est.",
+   "nationality": "UAE",
+   "mobile": "0507890123"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 41290",
+   "parking_area": 1,
+   "reservation_period": "1 month"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV02-14-A1",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41361,
+    "sha256": "de4f7b463430e332c138d425f89f5817be6920c7ed6893b62c1eb972395ab7af",
+    "file": "documents/SRV02-14/mulkiya.pdf"
+   }
+  ]
+ }
+}

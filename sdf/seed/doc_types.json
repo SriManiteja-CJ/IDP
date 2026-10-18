@@ -1,0 +1,4997 @@
+{
+ "meta": {
+  "source": "BRD - IDP for Digital Umm Al Quwain v0.4 (Review Draft).docx",
+  "brd_version": "0.4",
+  "sdf_version": "0.4.0"
+ },
+ "items": [
+  {
+   "doc_type_id": "DT-EID",
+   "name_en": "Emirates ID card",
+   "name_ar": "بطاقة الهوية الإماراتية",
+   "accepted_issuers": "ICP (Federal Authority for Identity, Citizenship, Customs & Port Security)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "id_number",
+     "mandatory": true
+    },
+    {
+     "name": "name_en",
+     "mandatory": true
+    },
+    {
+     "name": "name_ar",
+     "mandatory": true
+    },
+    {
+     "name": "nationality",
+     "mandatory": true
+    },
+    {
+     "name": "date_of_birth",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "card_number",
+     "mandatory": false
+    },
+    {
+     "name": "occupation",
+     "mandatory": false
+    },
+    {
+     "name": "employer",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "ID number format ^784-\\d{4}-\\d{7}-\\d$; validate Luhn check digit; front and back required; MRZ on back must agree with front.",
+   "verify": "ICP",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 2,
+   "metadata_source": "Sample",
+   "category": "identity"
+  },
+  {
+   "doc_type_id": "DT-PASSPORT",
+   "name_en": "Passport",
+   "name_ar": "جواز السفر",
+   "accepted_issuers": "Issuing country",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "passport_no",
+     "mandatory": true
+    },
+    {
+     "name": "surname",
+     "mandatory": true
+    },
+    {
+     "name": "given_names",
+     "mandatory": true
+    },
+    {
+     "name": "nationality",
+     "mandatory": true
+    },
+    {
+     "name": "date_of_birth",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "mrz",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Validate ICAO 9303 MRZ check digits; bio-data page required.",
+   "verify": "ICP",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Sample",
+   "category": "identity"
+  },
+  {
+   "doc_type_id": "DT-TL",
+   "name_en": "Trade / professional licence",
+   "name_ar": "الرخصة التجارية",
+   "accepted_issuers": "UAQ DED (e-document, no signature) or other UAE economic department / free-zone authority",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "license_no",
+     "mandatory": true
+    },
+    {
+     "name": "trade_name_en",
+     "mandatory": true
+    },
+    {
+     "name": "trade_name_ar",
+     "mandatory": true
+    },
+    {
+     "name": "legal_type",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "members",
+     "mandatory": true
+    },
+    {
+     "name": "activities",
+     "mandatory": true
+    },
+    {
+     "name": "issuing_authority",
+     "mandatory": true
+    },
+    {
+     "name": "license_type",
+     "mandatory": false
+    },
+    {
+     "name": "registration_no",
+     "mandatory": false
+    },
+    {
+     "name": "lease_contract_no",
+     "mandatory": false
+    },
+    {
+     "name": "property_owner",
+     "mandatory": false
+    },
+    {
+     "name": "region",
+     "mandatory": false
+    },
+    {
+     "name": "street",
+     "mandatory": false
+    },
+    {
+     "name": "lease_issue_date",
+     "mandatory": false
+    },
+    {
+     "name": "lease_expiry_date",
+     "mandatory": false
+    },
+    {
+     "name": "print_date",
+     "mandatory": false
+    },
+    {
+     "name": "payment_voucher_no",
+     "mandatory": false
+    },
+    {
+     "name": "email",
+     "mandatory": false
+    },
+    {
+     "name": "mobile",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "UAQ DED licences state 'certified e-document issued without signature - scan the barcode to verify' (printed on the document): no stamp / signature expected; verified via G30. The lease contract number on the licence is cross-checked with the lease.",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Sample, Design",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-TL-EXPIRED",
+   "name_en": "Expired trade licence copy (renewal)",
+   "name_ar": "نسخة من الرخصة التجارية منتهية الصلاحية",
+   "accepted_issuers": "UAQ DED",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "license_no",
+     "mandatory": true
+    },
+    {
+     "name": "legal_name_en",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "activities",
+     "mandatory": true
+    },
+    {
+     "name": "lease_contract_no",
+     "mandatory": false
+    },
+    {
+     "name": "trade_name_en",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "G21 is not applied: this document is expected to be expired. It must be the same licence number as the application.",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-SHIP-LIC",
+   "name_en": "Ship / vessel licence",
+   "name_ar": "رخصة السفينة",
+   "accepted_issuers": "Competent marine authority",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "vessel_name",
+     "mandatory": true
+    },
+    {
+     "name": "registration_no",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "vessel_type",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "length_m",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-MUN-PERMIT",
+   "name_en": "Previously issued municipality permit / licence",
+   "name_ar": "تصريح / ترخيص سابق صادر من البلدية",
+   "accepted_issuers": "UAQ Municipality (e-certificate with QR)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "permit_no",
+     "mandatory": true
+    },
+    {
+     "name": "permit_type",
+     "mandatory": true
+    },
+    {
+     "name": "holder_name",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    },
+    {
+     "name": "plot_no",
+     "mandatory": false
+    },
+    {
+     "name": "contractor_name",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Verify the permit number against the municipality permits register (INT-03, proposed).",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-BP",
+   "name_en": "Building permit",
+   "name_ar": "رخصة / تصريح البناء",
+   "accepted_issuers": "UAQ Municipality (e-certificate with unique ID and QR - SRS)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "permit_no",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "permit_type",
+     "mandatory": false
+    },
+    {
+     "name": "parcel_id",
+     "mandatory": false
+    },
+    {
+     "name": "sector",
+     "mandatory": false
+    },
+    {
+     "name": "building_usage",
+     "mandatory": false
+    },
+    {
+     "name": "contractor_name",
+     "mandatory": false
+    },
+    {
+     "name": "built_up_area_m2",
+     "mandatory": false
+    },
+    {
+     "name": "floors",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "SRS, Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-BP-SUB",
+   "name_en": "Building permit (subcontract)",
+   "name_ar": "تصريح البناء (المقاول الفرعي)",
+   "accepted_issuers": "UAQ Municipality",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "permit_no",
+     "mandatory": true
+    },
+    {
+     "name": "main_permit_no",
+     "mandatory": true
+    },
+    {
+     "name": "subcontractor_name",
+     "mandatory": true
+    },
+    {
+     "name": "scope",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-ENG-ACCRED",
+   "name_en": "Engineer accreditation certificate",
+   "name_ar": "شهادة اعتماد المهندس",
+   "accepted_issuers": "UAQ Municipality - Engineering Affairs (e-document with seal; no signature)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "engineer_number",
+     "mandatory": true
+    },
+    {
+     "name": "engineer_name",
+     "mandatory": true
+    },
+    {
+     "name": "major",
+     "mandatory": true
+    },
+    {
+     "name": "category",
+     "mandatory": true
+    },
+    {
+     "name": "year_of_graduation",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Category (G+n) is the maximum building height the engineer may sign for. Consultant name is the employer the accreditation is tied to. Validity observed as 1 year (sample application).",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Sample, Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-STR-INSP",
+   "name_en": "Structural inspection certificate / report",
+   "name_ar": "شهادة / تقرير التدقيق الإنشائي",
+   "accepted_issuers": "UAQ Municipality",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "permit_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "inspection_stage",
+     "mandatory": true
+    },
+    {
+     "name": "inspection_date",
+     "mandatory": true
+    },
+    {
+     "name": "result",
+     "mandatory": true
+    },
+    {
+     "name": "inspector",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Stage and result are used by ST01, BCC01, CC and CR rules.",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SITE-PLAN",
+   "name_en": "Site plan / land map (affection plan)",
+   "name_ar": "خارطة / مخطط الأرض",
+   "accepted_issuers": "UAQ Urban Planning Department (authorised stamp required - checklist)",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "parcel_id",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "sector_no",
+     "mandatory": true
+    },
+    {
+     "name": "sector_name",
+     "mandatory": true
+    },
+    {
+     "name": "area_no",
+     "mandatory": true
+    },
+    {
+     "name": "area_name",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "land_use",
+     "mandatory": true
+    },
+    {
+     "name": "land_type",
+     "mandatory": true
+    },
+    {
+     "name": "total_area_m2",
+     "mandatory": true
+    },
+    {
+     "name": "setbacks",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "plot_dimensions",
+     "mandatory": false
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Checklist: check date / expiry, PID, owner, setback, land use, land type, total area, area name and the authorised stamp. A printed validity date overrides P07.",
+   "verify": "REGISTER",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-LEVEL-CERT",
+   "name_en": "Land levelling certificate (Urban Planning)",
+   "name_ar": "شهادة تسوية الأرض من دائرة التخطيط العمراني",
+   "accepted_issuers": "UAQ Urban Planning Department",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "level_value",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "REGISTER",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DEMARC",
+   "name_en": "Demarcation report (Urban Planning)",
+   "name_ar": "تقرير ترسيم الحدود",
+   "accepted_issuers": "UAQ Urban Planning Department",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "boundary_points",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "REGISTER",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-GATE-LEVEL",
+   "name_en": "Boundary wall / gate level document",
+   "name_ar": "مستند مستوى بوابة الجدار الحدودي",
+   "accepted_issuers": "UAQ Urban Planning Department",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "gate_level",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "REGISTER",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TIEBEAM-INSP",
+   "name_en": "Tie-beam level inspection (Urban Planning)",
+   "name_ar": "تدقيق منسوب الجسور الأرضية",
+   "accepted_issuers": "UAQ Urban Planning Sector",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "inspection_date",
+     "mandatory": true
+    },
+    {
+     "name": "result",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "REGISTER",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SURVEY",
+   "name_en": "Survey report",
+   "name_ar": "تقرير المساحة / الاستطلاع",
+   "accepted_issuers": "Licensed surveyor",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "sector",
+     "mandatory": true
+    },
+    {
+     "name": "area",
+     "mandatory": true
+    },
+    {
+     "name": "perimeter_dimensions",
+     "mandatory": true
+    },
+    {
+     "name": "plot_levels",
+     "mandatory": true
+    },
+    {
+     "name": "external_gate_level",
+     "mandatory": true
+    },
+    {
+     "name": "site_photo_present",
+     "mandatory": true
+    },
+    {
+     "name": "survey_date",
+     "mandatory": true
+    },
+    {
+     "name": "surveyor_name",
+     "mandatory": true
+    },
+    {
+     "name": "neighbour_levels",
+     "mandatory": false
+    },
+    {
+     "name": "external_levels",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Checklist: perimeter dimensions must agree with the site plan; level differences > 1 m (P22) flagged; External Gate Level (EX GTL) is the main reference; a real site picture must be included.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-SOIL",
+   "name_en": "Soil investigation report",
+   "name_ar": "تقرير فحص التربة",
+   "accepted_issuers": "Central Lab only (checklist) - list L19",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "laboratory",
+     "mandatory": true
+    },
+    {
+     "name": "report_date",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "sector",
+     "mandatory": true
+    },
+    {
+     "name": "area",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "bearing_capacity",
+     "mandatory": true
+    },
+    {
+     "name": "foundation_recommendation",
+     "mandatory": true
+    },
+    {
+     "name": "report_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Checklist: 'Only accept from Central Lab company'; owner, plot / sector / area and consultant must match the application.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-ROADBASE",
+   "name_en": "Road-base laboratory report",
+   "name_ar": "تقرير اختبار طبقة الأساس (رود بيز)",
+   "accepted_issuers": "Accredited laboratory",
+   "exp": false,
+   "max_age_param": "P10",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "laboratory",
+     "mandatory": true
+    },
+    {
+     "name": "test_date",
+     "mandatory": true
+    },
+    {
+     "name": "compaction_pct",
+     "mandatory": true
+    },
+    {
+     "name": "result",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P10 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-ARCH-DWG",
+   "name_en": "Architectural drawings",
+   "name_ar": "المخططات المعمارية",
+   "accepted_issuers": "Classified UAQ consultant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "project_title",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "drawing_date",
+     "mandatory": true
+    },
+    {
+     "name": "revision",
+     "mandatory": true
+    },
+    {
+     "name": "sheets_present",
+     "mandatory": true
+    },
+    {
+     "name": "built_up_area_m2",
+     "mandatory": true
+    },
+    {
+     "name": "area_schedule",
+     "mandatory": true
+    },
+    {
+     "name": "floors",
+     "mandatory": true
+    },
+    {
+     "name": "building_height_m",
+     "mandatory": false
+    },
+    {
+     "name": "parking_count",
+     "mandatory": false
+    },
+    {
+     "name": "setbacks_shown",
+     "mandatory": false
+    },
+    {
+     "name": "north_arrow",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Checklist: required sheets (L18); consultant name or stamp on every page; title block complete (project name, plot number, owner, consultant, date, revision). Detailed planning / design checks are AI-assisted and confirmed by the architect.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-STR-DWG",
+   "name_en": "Structural drawings",
+   "name_ar": "المخططات الإنشائية",
+   "accepted_issuers": "Classified UAQ consultant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "project_title",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "structural_engineer",
+     "mandatory": true
+    },
+    {
+     "name": "drawing_nos",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-STR-CALC",
+   "name_en": "Structural calculations",
+   "name_ar": "الحسابات الإنشائية",
+   "accepted_issuers": "Classified UAQ consultant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "project_title",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "structural_engineer",
+     "mandatory": true
+    },
+    {
+     "name": "design_code",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Checklist",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-SKETCH",
+   "name_en": "Proposed sketch",
+   "name_ar": "مقترح كروكي",
+   "accepted_issuers": "Applicant / contractor",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "dimensions",
+     "mandatory": true
+    },
+    {
+     "name": "location_on_plot",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": false
+    },
+    {
+     "name": "area_m2",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-ENG-DWG",
+   "name_en": "Project engineering drawings (infrastructure)",
+   "name_ar": "الرسومات الهندسية للمشروع",
+   "accepted_issuers": "Main contractor / consultant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "project_title",
+     "mandatory": true
+    },
+    {
+     "name": "route_or_location",
+     "mandatory": true
+    },
+    {
+     "name": "drawing_nos",
+     "mandatory": true
+    },
+    {
+     "name": "contractor_name",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-ROUTE-PLAN",
+   "name_en": "Project route / valid site plan (infrastructure)",
+   "name_ar": "مخطط مسار المشروع",
+   "accepted_issuers": "UAQ Urban Planning / utility owner",
+   "exp": false,
+   "max_age_param": "P07",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "project_title",
+     "mandatory": true
+    },
+    {
+     "name": "route_description",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "R3 English says 'Valid Site Plan'; Arabic says project route plan (Q-05).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P07 (365 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "technical"
+  },
+  {
+   "doc_type_id": "DT-GRID-PHOTO",
+   "name_en": "Structural element grid photo",
+   "name_ar": "صورة مخطط محاور الأعمدة",
+   "accepted_issuers": "Consultant",
+   "exp": false,
+   "max_age_param": "P12",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "capture_date",
+     "mandatory": false
+    },
+    {
+     "name": "plot_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P12 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "image"
+  },
+  {
+   "doc_type_id": "DT-SITE-PHOTO",
+   "name_en": "Site photographs",
+   "name_ar": "صور توضيحية للموقع",
+   "accepted_issuers": "Applicant / consultant",
+   "exp": false,
+   "max_age_param": "P12",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "capture_date",
+     "mandatory": false
+    },
+    {
+     "name": "gps",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Capture date taken from EXIF where available.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P12 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "image"
+  },
+  {
+   "doc_type_id": "DT-AD-TEMPLATE",
+   "name_en": "Advertisement design / template",
+   "name_ar": "نموذج الإعلان",
+   "accepted_issuers": "Advertiser / agency",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "dimensions",
+     "mandatory": true
+    },
+    {
+     "name": "advertiser_name",
+     "mandatory": true
+    },
+    {
+     "name": "text_ar",
+     "mandatory": false
+    },
+    {
+     "name": "text_en",
+     "mandatory": false
+    },
+    {
+     "name": "illumination",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "image"
+  },
+  {
+   "doc_type_id": "DT-NOC-CD",
+   "name_en": "Civil Defence NOC",
+   "name_ar": "شهادة عدم ممانعة من الدفاع المدني",
+   "accepted_issuers": "UAQ Civil Defence (Ministry of Interior)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "noc_no",
+     "mandatory": true
+    },
+    {
+     "name": "project_or_plot",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    },
+    {
+     "name": "conditions",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-CD-COMPLETION",
+   "name_en": "Civil Defence completion certificate",
+   "name_ar": "شهادة إنجاز صادرة من الدفاع المدني",
+   "accepted_issuers": "UAQ Civil Defence",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "name_en": "Etisalat (e&) NOC",
+   "name_ar": "شهادة عدم ممانعة اتصالات",
+   "accepted_issuers": "e& (Etisalat)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "noc_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-NOC-UTIL",
+   "name_en": "Electricity & water NOC (FEWA / Etihad WE)",
+   "name_ar": "شهادة عدم ممانعة الكهرباء والماء",
+   "accepted_issuers": "Etihad Water & Electricity (formerly FEWA)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "noc_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    },
+    {
+     "name": "disconnection_confirmed",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "FEWA is now Etihad Water & Electricity. Both issuer names are accepted (Q-06).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Checklist",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-NOC-NEIGHBOR",
+   "name_en": "Neighbours NOC / approval letter",
+   "name_ar": "شهادة / رسالة موافقة الجيران",
+   "accepted_issuers": "Adjacent plot owner(s)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "neighbor_name",
+     "mandatory": true
+    },
+    {
+     "name": "neighbor_plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "subject_plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "neighbor_id_number",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-ICAM",
+   "name_en": "ICAM security & safety approval (CCTV)",
+   "name_ar": "اعتماد شركة آي كام لاستشارات الأمن والسلامة",
+   "accepted_issuers": "ICAM (approved security consultancy)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "R3 lists 'ICAM Certificate' and 'Approval from CCTV Company (ICAM)' separately for BCC01 (Q-03).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-FIRE-DET",
+   "name_en": "Fire detection system certificate",
+   "name_ar": "شهادة نظام الكشف عن الحريق",
+   "accepted_issuers": "Civil Defence-approved fire contractor",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-HIMAYA",
+   "name_en": "Himaya / Hassantuk fire-alarm monitoring certificate",
+   "name_ar": "شهادة حماية (الربط مع نظام الإنذار)",
+   "accepted_issuers": "Civil Defence monitoring programme",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "R3 Arabic labels for 'Himaya Certificate' and 'Insurance Certificate' appear swapped (Q-04).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-INSURANCE",
+   "name_en": "Insurance certificate (contractor's all-risk / site)",
+   "name_ar": "شهادة التأمين",
+   "accepted_issuers": "UAE-licensed insurer",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "policy_no",
+     "mandatory": true
+    },
+    {
+     "name": "insured_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_or_project",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "sum_insured",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-PEST",
+   "name_en": "Pest-control approval / notice",
+   "name_ar": "اعتماد / إشعار شركة مكافحة الحشرات",
+   "accepted_issuers": "Municipality-approved pest-control company",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "company_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "treatment_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TAHSIN",
+   "name_en": "Tahsin (anti-termite treatment) contract",
+   "name_ar": "عقد التحصين",
+   "accepted_issuers": "Municipality-approved pest-control company",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "company_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "contract_date",
+     "mandatory": true
+    },
+    {
+     "name": "contract_no",
+     "mandatory": false
+    },
+    {
+     "name": "warranty_years",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-KHADAMAT",
+   "name_en": "Khadamat company approval",
+   "name_ar": "اعتماد شركة خدمات",
+   "accepted_issuers": "Khadamat (service company designated by UAQ)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "reference_no",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Purpose of this approval to be confirmed (Q-08).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SAAED",
+   "name_en": "Accident report (Saaed)",
+   "name_ar": "تقرير الحادث (ساعد)",
+   "accepted_issuers": "Saaed Traffic Systems / Police",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "report_no",
+     "mandatory": true
+    },
+    {
+     "name": "accident_date",
+     "mandatory": true
+    },
+    {
+     "name": "location",
+     "mandatory": true
+    },
+    {
+     "name": "emirate",
+     "mandatory": true
+    },
+    {
+     "name": "vehicle_plate",
+     "mandatory": true
+    },
+    {
+     "name": "liable_party",
+     "mandatory": true
+    },
+    {
+     "name": "damaged_property",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-OWNER-LETTER",
+   "name_en": "Owner letter / letter of assignment",
+   "name_ar": "رسالة المالك / خطاب التكليف",
+   "accepted_issuers": "Registered plot owner",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "purpose",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "owner_id_number",
+     "mandatory": false
+    },
+    {
+     "name": "assignee_name",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CONSULT-CONTRACT",
+   "name_en": "Consultancy contract & letter of assignment",
+   "name_ar": "عقد استشاري وخطاب تكليف",
+   "accepted_issuers": "Owner and classified UAQ consultant (official consultant letterhead)",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "title",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "sector",
+     "mandatory": true
+    },
+    {
+     "name": "area",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "no_objection_statement",
+     "mandatory": true
+    },
+    {
+     "name": "terms_and_conditions",
+     "mandatory": true
+    },
+    {
+     "name": "fees",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_stamp",
+     "mandatory": true
+    },
+    {
+     "name": "consultant_signature",
+     "mandatory": true
+    },
+    {
+     "name": "owner_signature",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Checklist: clear statement of no objection / assignment, clear T&C, consultant stamp & signature, owner signature, consultant data on the official frame; fees in % or amount must be stated, otherwise the attachment is rejected.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Checklist",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CONSULT-LETTER",
+   "name_en": "Consultant letter",
+   "name_ar": "رسالة / خطاب الاستشاري",
+   "accepted_issuers": "Classified UAQ consultant",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "consultant_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "subject",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "permit_no",
+     "mandatory": false
+    },
+    {
+     "name": "completion_pct",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CONTRACTOR-LETTER",
+   "name_en": "Contractor letter",
+   "name_ar": "رسالة / خطاب المقاول",
+   "accepted_issuers": "Classified UAQ contractor",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "contractor_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "subject",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "permit_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-WAIVER",
+   "name_en": "Waiver / termination letter",
+   "name_ar": "رسالة تنازل / فسخ تعاقد",
+   "accepted_issuers": "Previous consultant / contractor or owner",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "from_party",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "effective_date",
+     "mandatory": true
+    },
+    {
+     "name": "to_party",
+     "mandatory": false
+    },
+    {
+     "name": "permit_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-AGREEMENT",
+   "name_en": "Contract / agreement between parties",
+   "name_ar": "عقد / اتفاقية بين الأطراف",
+   "accepted_issuers": "Contracting parties",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "party_a",
+     "mandatory": true
+    },
+    {
+     "name": "party_b",
+     "mandatory": true
+    },
+    {
+     "name": "subject",
+     "mandatory": true
+    },
+    {
+     "name": "signed_by_both",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": false
+    },
+    {
+     "name": "end_date",
+     "mandatory": false
+    },
+    {
+     "name": "contract_value",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Generic type. The role (owner-contractor, main-sub, factory-company) comes from the service slot.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-PROJECT-LETTER",
+   "name_en": "Letter describing the project",
+   "name_ar": "رسالة بوصف المشروع",
+   "accepted_issuers": "Applicant / consultant",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "description",
+     "mandatory": true
+    },
+    {
+     "name": "area_m2",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-UNDERTAKING",
+   "name_en": "Undertaking / pledge / acknowledgement",
+   "name_ar": "تعهد / إقرار",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "declarant_name",
+     "mandatory": true
+    },
+    {
+     "name": "subject",
+     "mandatory": true
+    },
+    {
+     "name": "commitments",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CANCEL-LETTER",
+   "name_en": "Licence cancellation form / letter (UAQ Municipality 'Cancel Licence' form)",
+   "name_ar": "نموذج / خطاب إلغاء رخصة",
+   "accepted_issuers": "Applicant on the UAQ Municipality form",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "applicant_name",
+     "mandatory": true
+    },
+    {
+     "name": "license_no",
+     "mandatory": true
+    },
+    {
+     "name": "registration_no",
+     "mandatory": false
+    },
+    {
+     "name": "phone",
+     "mandatory": false
+    },
+    {
+     "name": "documents_ticked",
+     "mandatory": false
+    },
+    {
+     "name": "violations",
+     "mandatory": false
+    },
+    {
+     "name": "existing_projects",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Sample application: the Municipality form lists required documents (professional licence, cancellation letter, acknowledgment of completion of all projects and absence of obligations) and the condition 'clearance from Falaj Al Mualla municipality if located there'.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Sample",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-WASTE-LETTER",
+   "name_en": "Waste producer letter",
+   "name_ar": "خطاب منتج النفايات",
+   "accepted_issuers": "Waste-producing establishment",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "producer_name",
+     "mandatory": true
+    },
+    {
+     "name": "transporter_name",
+     "mandatory": true
+    },
+    {
+     "name": "waste_type",
+     "mandatory": true
+    },
+    {
+     "name": "quantity",
+     "mandatory": true
+    },
+    {
+     "name": "destination",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TANK-LETTER",
+   "name_en": "Vehicle tank capacity letter",
+   "name_ar": "رسالة سعة خزان المركبة",
+   "accepted_issuers": "Tank manufacturer / licensed workshop",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "vehicle_plate",
+     "mandatory": true
+    },
+    {
+     "name": "tank_capacity_gallons",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "chassis_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-BANK-IBAN",
+   "name_en": "Bank letter showing IBAN",
+   "name_ar": "رسالة البنك التي تعرض رقم الآيبان",
+   "accepted_issuers": "UAE bank",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "account_holder",
+     "mandatory": true
+    },
+    {
+     "name": "iban",
+     "mandatory": true
+    },
+    {
+     "name": "bank_name",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "IBAN check: 23 characters, starts 'AE', and ISO 13616 mod-97 = 1.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DEPOSIT-RCPT",
+   "name_en": "Security deposit receipt",
+   "name_ar": "إيصال مبلغ التأمين",
+   "accepted_issuers": "UAQ Municipality",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "receipt_no",
+     "mandatory": true
+    },
+    {
+     "name": "payer_name",
+     "mandatory": true
+    },
+    {
+     "name": "amount_aed",
+     "mandatory": true
+    },
+    {
+     "name": "purpose",
+     "mandatory": true
+    },
+    {
+     "name": "payment_date",
+     "mandatory": true
+    },
+    {
+     "name": "related_permit_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-LABOUR-LIST",
+   "name_en": "Labour list (MOHRE)",
+   "name_ar": "كشف العمالة (وزارة الموارد البشرية والتوطين)",
+   "accepted_issuers": "MOHRE (electronic list, QR 'Scan QR to verify')",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "transaction_no",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_number",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name_en",
+     "mandatory": true
+    },
+    {
+     "name": "ar",
+     "mandatory": true
+    },
+    {
+     "name": "employees",
+     "mandatory": true
+    },
+    {
+     "name": "total_employees",
+     "mandatory": true
+    },
+    {
+     "name": "print_datetime",
+     "mandatory": true
+    },
+    {
+     "name": "category",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Card expiry per employee is checked for each engineer named in the application. Max age P11 from the print date.",
+   "verify": "MOHRE_QR",
+   "e_document": true,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 0,
+   "metadata_source": "Sample",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-PASSPORT-STMT",
+   "name_en": "Employees passport statement (ICP)",
+   "name_ar": "كشف الجوازات للموظفين",
+   "accepted_issuers": "ICP",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "employees",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DEGREE",
+   "name_en": "University degree certificate (attested)",
+   "name_ar": "شهادة جامعية مصدقة",
+   "accepted_issuers": "University (UAE institutions often carry a verification QR); foreign degrees attested / equalised by MOHESR (and MOFA)",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "holder_name",
+     "mandatory": true
+    },
+    {
+     "name": "degree_level",
+     "mandatory": true
+    },
+    {
+     "name": "major",
+     "mandatory": true
+    },
+    {
+     "name": "university",
+     "mandatory": true
+    },
+    {
+     "name": "graduation_date",
+     "mandatory": true
+    },
+    {
+     "name": "attestation_present",
+     "mandatory": true
+    },
+    {
+     "name": "country",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Must be a degree certificate, not a transcript or enrolment letter. A sample 'UAE National Engineer bachelor degree' slot contained a business PhD progress letter (sample application) - this must fail G08 / RCC01 rules.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Sample",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-EXPERIENCE",
+   "name_en": "Experience certificate (MOHRE To-Whom-It-May-Concern letter)",
+   "name_ar": "شهادة خبرة مهندس مصدقة",
+   "accepted_issuers": "MOHRE (electronic letter, QR; no signature)",
+   "exp": false,
+   "max_age_param": "P21",
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "transaction_no",
+     "mandatory": true
+    },
+    {
+     "name": "holder_name",
+     "mandatory": true
+    },
+    {
+     "name": "nationality",
+     "mandatory": true
+    },
+    {
+     "name": "passport_no",
+     "mandatory": true
+    },
+    {
+     "name": "employment",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Letter states 'valid for one month from its issue date' and 'any amendment shall render it void' (printed on the document). Total experience = sum of employment periods in engineering job titles.",
+   "verify": "MOHRE_QR",
+   "e_document": true,
+   "validity_rule": "Max age P21 (30 days)",
+   "parts": 1,
+   "metadata_source": "Sample",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SOE-CARD",
+   "name_en": "UAE Society of Engineers membership card",
+   "name_ar": "بطاقة عضوية جمعية المهندسين",
+   "accepted_issuers": "Society of Engineers - UAE",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "member_name",
+     "mandatory": true
+    },
+    {
+     "name": "membership_no",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DED-INITIAL",
+   "name_en": "DED initial approval certificate",
+   "name_ar": "شهادة الموافقة المبدئية من التنمية الاقتصادية",
+   "accepted_issuers": "UAQ DED (e-document)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "reference_no",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "trade_name_en",
+     "mandatory": true
+    },
+    {
+     "name": "trade_name_ar",
+     "mandatory": true
+    },
+    {
+     "name": "legal_type",
+     "mandatory": true
+    },
+    {
+     "name": "business_activity",
+     "mandatory": true
+    },
+    {
+     "name": "license_type",
+     "mandatory": true
+    },
+    {
+     "name": "members",
+     "mandatory": true
+    },
+    {
+     "name": "reservation_period",
+     "mandatory": false
+    },
+    {
+     "name": "email",
+     "mandatory": false
+    },
+    {
+     "name": "mobile",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Sample, Design",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-LEASE",
+   "name_en": "Commercial rental (tenancy) contract",
+   "name_ar": "عقد الإيجار التجاري",
+   "accepted_issuers": "UAQ DED rental contract e-service (e-document, no signature)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "contract_no",
+     "mandatory": true
+    },
+    {
+     "name": "landlord_name",
+     "mandatory": true
+    },
+    {
+     "name": "tenant_name",
+     "mandatory": true
+    },
+    {
+     "name": "trade_name",
+     "mandatory": true
+    },
+    {
+     "name": "property_type",
+     "mandatory": true
+    },
+    {
+     "name": "area",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "request_ref",
+     "mandatory": false
+    },
+    {
+     "name": "landlord_delegate",
+     "mandatory": false
+    },
+    {
+     "name": "unit_no",
+     "mandatory": false
+    },
+    {
+     "name": "building_name",
+     "mandatory": false
+    },
+    {
+     "name": "street",
+     "mandatory": false
+    },
+    {
+     "name": "purpose_of_usage",
+     "mandatory": false
+    },
+    {
+     "name": "duration_years",
+     "mandatory": false
+    },
+    {
+     "name": "yearly_rent_aed",
+     "mandatory": false
+    },
+    {
+     "name": "no_of_cheques",
+     "mandatory": false
+    },
+    {
+     "name": "print_date",
+     "mandatory": false
+    },
+    {
+     "name": "payment_voucher_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "DED rental contract printed with 'certified e-document issued without signature' (printed on the document). Contract number must equal the lease contract number on the trade licence.",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 0,
+   "metadata_source": "Sample, Design",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-LEASE-RES",
+   "name_en": "Residential / labour accommodation lease",
+   "name_ar": "عقد إيجار سكني / سكن العمال",
+   "accepted_issuers": "Landlord; registered with Municipality",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "lessee_name",
+     "mandatory": true
+    },
+    {
+     "name": "premises_address",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "capacity_persons",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-EQUIP-PROOF",
+   "name_en": "Proof of equipment & vehicles",
+   "name_ar": "إثبات توافر المعدات والآليات",
+   "accepted_issuers": "Vehicle registrations / purchase invoices / lease contracts",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "items",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-VEH-OWN",
+   "name_en": "Vehicle / equipment ownership (Mulkiya)",
+   "name_ar": "ملكية المركبة",
+   "accepted_issuers": "UAE traffic & licensing authority (MOI)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "plate_no",
+     "mandatory": true
+    },
+    {
+     "name": "emirate",
+     "mandatory": true
+    },
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "owner_id_or_tl",
+     "mandatory": true
+    },
+    {
+     "name": "vehicle_type",
+     "mandatory": true
+    },
+    {
+     "name": "chassis_no",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "insurance_expiry",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 2,
+   "metadata_source": "Mapping / to validate",
+   "category": "vehicle"
+  },
+  {
+   "doc_type_id": "DT-VEH-GPS",
+   "name_en": "Vehicle GPS tracking certificate",
+   "name_ar": "شهادة نظام تتبع المركبة GPS",
+   "accepted_issuers": "Approved telematics provider",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "plate_no",
+     "mandatory": true
+    },
+    {
+     "name": "device_id",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "chassis_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "vehicle"
+  },
+  {
+   "doc_type_id": "DT-CUSTOMS-DEC",
+   "name_en": "Customs declaration",
+   "name_ar": "التصريح الجمركي",
+   "accepted_issuers": "UAE customs authority",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "declaration_no",
+     "mandatory": true
+    },
+    {
+     "name": "importer_name",
+     "mandatory": true
+    },
+    {
+     "name": "port_of_entry",
+     "mandatory": true
+    },
+    {
+     "name": "declaration_date",
+     "mandatory": true
+    },
+    {
+     "name": "hs_codes",
+     "mandatory": true
+    },
+    {
+     "name": "goods_description",
+     "mandatory": true
+    },
+    {
+     "name": "gross_weight_kg",
+     "mandatory": true
+    },
+    {
+     "name": "country_of_origin",
+     "mandatory": true
+    },
+    {
+     "name": "container_nos",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "shipment"
+  },
+  {
+   "doc_type_id": "DT-BOL",
+   "name_en": "Bill of lading",
+   "name_ar": "بوليصة الشحن",
+   "accepted_issuers": "Carrier / shipping line",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "bol_no",
+     "mandatory": true
+    },
+    {
+     "name": "shipper",
+     "mandatory": true
+    },
+    {
+     "name": "consignee",
+     "mandatory": true
+    },
+    {
+     "name": "port_of_loading",
+     "mandatory": true
+    },
+    {
+     "name": "port_of_discharge",
+     "mandatory": true
+    },
+    {
+     "name": "container_nos",
+     "mandatory": true
+    },
+    {
+     "name": "goods_description",
+     "mandatory": true
+    },
+    {
+     "name": "gross_weight_kg",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "shipment"
+  },
+  {
+   "doc_type_id": "DT-COO",
+   "name_en": "Certificate of origin",
+   "name_ar": "شهادة المنشأ",
+   "accepted_issuers": "Chamber of commerce of origin country",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "exporter",
+     "mandatory": true
+    },
+    {
+     "name": "consignee",
+     "mandatory": true
+    },
+    {
+     "name": "country_of_origin",
+     "mandatory": true
+    },
+    {
+     "name": "goods_description",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "shipment"
+  },
+  {
+   "doc_type_id": "DT-INVOICE-PL",
+   "name_en": "Commercial invoice & packing list",
+   "name_ar": "الفاتورة وقائمة التعبئة",
+   "accepted_issuers": "Exporter",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "invoice_no",
+     "mandatory": true
+    },
+    {
+     "name": "seller",
+     "mandatory": true
+    },
+    {
+     "name": "buyer",
+     "mandatory": true
+    },
+    {
+     "name": "items",
+     "mandatory": true
+    },
+    {
+     "name": "total_net_weight_kg",
+     "mandatory": true
+    },
+    {
+     "name": "invoice_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "shipment"
+  },
+  {
+   "doc_type_id": "DT-LAB-MUN",
+   "name_en": "Central laboratory report (UAQ Municipality)",
+   "name_ar": "تقرير الفحص المختبري المركزي (البلدية)",
+   "accepted_issuers": "UAQ Municipality Central Laboratory",
+   "exp": false,
+   "max_age_param": "P10",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "report_no",
+     "mandatory": true
+    },
+    {
+     "name": "sample_id",
+     "mandatory": true
+    },
+    {
+     "name": "product",
+     "mandatory": true
+    },
+    {
+     "name": "test_date",
+     "mandatory": true
+    },
+    {
+     "name": "parameters",
+     "mandatory": true
+    },
+    {
+     "name": "overall_result",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Max age P10 (90 days)",
+   "parts": 0,
+   "metadata_source": "Design",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-LAB-ORIGIN",
+   "name_en": "Laboratory report from origin country",
+   "name_ar": "تقرير الفحص المختبري من بلد المنشأ",
+   "accepted_issuers": "Accredited laboratory in the origin country",
+   "exp": false,
+   "max_age_param": "P10",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "report_no",
+     "mandatory": true
+    },
+    {
+     "name": "laboratory",
+     "mandatory": true
+    },
+    {
+     "name": "product",
+     "mandatory": true
+    },
+    {
+     "name": "test_date",
+     "mandatory": true
+    },
+    {
+     "name": "overall_result",
+     "mandatory": true
+    },
+    {
+     "name": "batch_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P10 (90 days)",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-LAB",
+   "name_en": "Certified laboratory test report",
+   "name_ar": "تقرير مختبر معتمد",
+   "accepted_issuers": "ISO/IEC 17025-accredited laboratory",
+   "exp": false,
+   "max_age_param": "P10",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "report_no",
+     "mandatory": true
+    },
+    {
+     "name": "laboratory",
+     "mandatory": true
+    },
+    {
+     "name": "product",
+     "mandatory": true
+    },
+    {
+     "name": "test_date",
+     "mandatory": true
+    },
+    {
+     "name": "overall_result",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P10 (90 days)",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-HALAL",
+   "name_en": "Halal / quarantine certificate",
+   "name_ar": "شهادة حلال / الحجر الصحي",
+   "accepted_issuers": "Halal certification body recognised by MoIAT; veterinary / quarantine authority",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "issuing_body",
+     "mandatory": true
+    },
+    {
+     "name": "product",
+     "mandatory": true
+    },
+    {
+     "name": "establishment",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Exp = Y only where the certificate carries an expiry date; otherwise P10 applies.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-INSPECTION-RPT",
+   "name_en": "Shipment / physical inspection report",
+   "name_ar": "تقرير فحص الشحنة / الفحص الظاهري",
+   "accepted_issuers": "UAQ Municipality food inspector",
+   "exp": false,
+   "max_age_param": "P10",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "report_no",
+     "mandatory": true
+    },
+    {
+     "name": "consignment_ref",
+     "mandatory": true
+    },
+    {
+     "name": "inspection_date",
+     "mandatory": true
+    },
+    {
+     "name": "findings",
+     "mandatory": true
+    },
+    {
+     "name": "result",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Max age P10 (90 days)",
+   "parts": 1,
+   "metadata_source": "Design",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-MSDS",
+   "name_en": "Safety Data Sheet (MSDS / SDS)",
+   "name_ar": "صحيفة بيانات السلامة",
+   "accepted_issuers": "Manufacturer / supplier",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "product_name",
+     "mandatory": true
+    },
+    {
+     "name": "manufacturer",
+     "mandatory": true
+    },
+    {
+     "name": "cas_numbers",
+     "mandatory": true
+    },
+    {
+     "name": "hazard_classes",
+     "mandatory": true
+    },
+    {
+     "name": "sections_present",
+     "mandatory": true
+    },
+    {
+     "name": "un_number",
+     "mandatory": false
+    },
+    {
+     "name": "revision_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "GHS format requires 16 sections.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-FOOD-LABEL",
+   "name_en": "Food label (card) design",
+   "name_ar": "تصميم بطاقة البيان الغذائية",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "product_name_ar",
+     "mandatory": true
+    },
+    {
+     "name": "ingredients",
+     "mandatory": true
+    },
+    {
+     "name": "net_quantity",
+     "mandatory": true
+    },
+    {
+     "name": "production_date_field",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date_field",
+     "mandatory": true
+    },
+    {
+     "name": "country_of_origin",
+     "mandatory": true
+    },
+    {
+     "name": "brand_owner",
+     "mandatory": true
+    },
+    {
+     "name": "manufacturer",
+     "mandatory": true
+    },
+    {
+     "name": "product_name_en",
+     "mandatory": false
+    },
+    {
+     "name": "storage_conditions",
+     "mandatory": false
+    },
+    {
+     "name": "allergens",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Checked against UAE.S GSO 9 (labelling of prepacked foods).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "laboratory_health"
+  },
+  {
+   "doc_type_id": "DT-WASTE-PHOTO",
+   "name_en": "Waste photograph",
+   "name_ar": "صورة النفايات",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": "P12",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "capture_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "VLM classifies the waste category shown (construction, green, general, hazardous, other).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P12 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "image"
+  },
+  {
+   "doc_type_id": "DT-CLASS-CERT",
+   "name_en": "Consultant / contractor classification certificate (UAQ Municipality)",
+   "name_ar": "شهادة تصنيف استشاري / مقاول",
+   "accepted_issuers": "UAQ Municipality (e-document, no signature; QR)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "request_no",
+     "mandatory": true
+    },
+    {
+     "name": "classification_no",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name_en",
+     "mandatory": true
+    },
+    {
+     "name": "ar",
+     "mandatory": true
+    },
+    {
+     "name": "trade_license_no",
+     "mandatory": true
+    },
+    {
+     "name": "classification_type",
+     "mandatory": true
+    },
+    {
+     "name": "activity_types",
+     "mandatory": true
+    },
+    {
+     "name": "included_workers",
+     "mandatory": true
+    },
+    {
+     "name": "account_number",
+     "mandatory": false
+    },
+    {
+     "name": "classification_issue_type",
+     "mandatory": false
+    },
+    {
+     "name": "old_classification_no",
+     "mandatory": false
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Sample application: each page repeats the header; included workers list the engineers and their categories. Verified via G30.",
+   "verify": "DIGITAL_UAQ",
+   "e_document": true,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 0,
+   "metadata_source": "Sample, Design",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-MUN-CLEARANCE",
+   "name_en": "Municipality clearance (Falaj Al Mualla)",
+   "name_ar": "براءة ذمة من بلدية الفلج",
+   "accepted_issuers": "Falaj Al Mualla Municipality",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "license_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "statement",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Required for cancellation when the establishment is located in Falaj Al Mualla (printed condition on the cancellation form - sample application).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Sample",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-FAMILY-BOOK",
+   "name_en": "Family book (Khulasat Al Qaid)",
+   "name_ar": "خلاصة القيد",
+   "accepted_issuers": "ICP",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "family_book_no",
+     "mandatory": true
+    },
+    {
+     "name": "family_head_name",
+     "mandatory": true
+    },
+    {
+     "name": "emirate",
+     "mandatory": true
+    },
+    {
+     "name": "members",
+     "mandatory": true
+    },
+    {
+     "name": "town_no",
+     "mandatory": false
+    },
+    {
+     "name": "issue_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "UAE nationals only; applicant must appear as head or member.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "SRS",
+   "category": "identity"
+  },
+  {
+   "doc_type_id": "DT-INHERIT-CERT",
+   "name_en": "Inheritance limitation certificate (Hasr Al Irth)",
+   "name_ar": "شهادة حصر الإرث",
+   "accepted_issuers": "UAE court (personal status)",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "court",
+     "mandatory": true
+    },
+    {
+     "name": "deceased_name",
+     "mandatory": true
+    },
+    {
+     "name": "heirs",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "deceased_id",
+     "mandatory": false
+    },
+    {
+     "name": "date_of_death",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "SRS",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DEATH-CERT",
+   "name_en": "Death certificate",
+   "name_ar": "شهادة الوفاة",
+   "accepted_issuers": "MOHAP / emirate health authority",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "certificate_no",
+     "mandatory": true
+    },
+    {
+     "name": "deceased_name",
+     "mandatory": true
+    },
+    {
+     "name": "date_of_death",
+     "mandatory": true
+    },
+    {
+     "name": "deceased_id",
+     "mandatory": false
+    },
+    {
+     "name": "place_of_death",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "SRS",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-LOGO",
+   "name_en": "Business logo (image)",
+   "name_ar": "شعار النشاط",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "image",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Content screened (VLM) for prohibited symbols / words.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "SRS",
+   "category": "image"
+  },
+  {
+   "doc_type_id": "DT-NOC-UPD",
+   "name_en": "Urban Planning Department approval",
+   "name_ar": "موافقة دائرة التخطيط العمراني",
+   "accepted_issuers": "UAQ Urban Planning Department",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "reference_no",
+     "mandatory": true
+    },
+    {
+     "name": "parcel_id",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Listed as 'Approval from UPD' in the Municipality SRS prerequisites.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-SEC-CLEARANCE",
+   "name_en": "Security clearance / approval for license member",
+   "name_ar": "الموافقة الأمنية لأعضاء الرخصة",
+   "accepted_issuers": "UAQ Police / ICP (security approval) - obtained per non-UAE / non-GCC member",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "member_name",
+     "mandatory": true
+    },
+    {
+     "name": "member_id_or_passport",
+     "mandatory": true
+    },
+    {
+     "name": "nationality",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Required for owners / partners who are not UAE or GCC nationals (instant licence: all nationalities).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-SEC-SYSTEM-CERT",
+   "name_en": "Security (CCTV) system certificate",
+   "name_ar": "شهادة الأنظمة الأمنية",
+   "accepted_issuers": "DED-approved security system company (list L20)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "company_name",
+     "mandatory": true
+    },
+    {
+     "name": "premises_address",
+     "mandatory": true
+    },
+    {
+     "name": "number_of_cameras",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Number of cameras drives the security-monitoring fee band (1-20 / 21-40 / >40).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-AUTHORIZATION",
+   "name_en": "Authorization / delegation letter (power of attorney)",
+   "name_ar": "خطاب / وثيقة التفويض",
+   "accepted_issuers": "Principal (owner / partner / landlord); notarised where required",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "principal_name",
+     "mandatory": true
+    },
+    {
+     "name": "principal_id",
+     "mandatory": true
+    },
+    {
+     "name": "authorized_person_name",
+     "mandatory": true
+    },
+    {
+     "name": "authorized_person_id",
+     "mandatory": true
+    },
+    {
+     "name": "scope",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Required whenever the submitter is an 'Authorized person' (SRS).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SHEIKH-SAUD",
+   "name_en": "Sheikh Saud programme certificate (enrolment / approval)",
+   "name_ar": "شهادة / جواب الالتحاق ببرنامج الشيخ سعود",
+   "accepted_issuers": "Sheikh Saud programme office",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "establishment_or_person",
+     "mandatory": true
+    },
+    {
+     "name": "program_reference",
+     "mandatory": true
+    },
+    {
+     "name": "purpose",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Fee exemption up to 3 years from first enrolment (SRS renew).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-EXT-NOC",
+   "name_en": "External authority NOC / approval (activity-driven)",
+   "name_ar": "شهادة عدم ممانعة / موافقة جهة خارجية",
+   "accepted_issuers": "Authority configured per business activity (e.g. Ministry of Health, Civil Defence, UAQ Police, Municipality, Land Department, TAD, Chamber of Commerce, Central Bank)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "authority",
+     "mandatory": true
+    },
+    {
+     "name": "applicant_or_trade_name",
+     "mandatory": true
+    },
+    {
+     "name": "decision",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "activity",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "One slot per external entity required by the selected activities (DED activity configuration).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-MOA",
+   "name_en": "Memorandum of association / partnership, civil-company or service-agent contract",
+   "name_ar": "عقد التأسيس / عقد الشراكة / عقد وكيل خدمات",
+   "accepted_issuers": "Notary / UAQ DED (signature collection)",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "contract_type",
+     "mandatory": true
+    },
+    {
+     "name": "parties",
+     "mandatory": true
+    },
+    {
+     "name": "signed_by_all",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "moa_number",
+     "mandatory": false
+    },
+    {
+     "name": "capital_aed",
+     "mandatory": false
+    },
+    {
+     "name": "profit_loss_ratios",
+     "mandatory": false
+    },
+    {
+     "name": "managers",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Required according to the legal-form configuration; not for sole proprietorship or branches (SRS).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "licensing"
+  },
+  {
+   "doc_type_id": "DT-CLEARANCE",
+   "name_en": "Clearance certificate (Bara'at Dhimma) from an external entity",
+   "name_ar": "شهادة براءة ذمة",
+   "accepted_issuers": "Entity configured per activity / legal type (e.g. Municipality, Civil Defence, Land Department, Falaj Al Mualla Municipality)",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "entity",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "statement",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    },
+    {
+     "name": "license_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "One per external entity required by the licence activities (cancellation, waive branch / principal licence).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "noc_approval"
+  },
+  {
+   "doc_type_id": "DT-MOHRE-EST-CANCEL",
+   "name_en": "Cancellation of establishment card (MOHRE)",
+   "name_ar": "إلغاء بطاقة المنشأة من وزارة الموارد البشرية والتوطين",
+   "accepted_issuers": "MOHRE",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "establishment_number",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "status",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-MOHRE-NO-EMP",
+   "name_en": "MOHRE no-employees certificate / statement",
+   "name_ar": "شهادة / كشف من وزارة الموارد البشرية بعدم وجود عمال",
+   "accepted_issuers": "MOHRE",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "E",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "establishment_number",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "employee_count",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Used for service-agent withdrawal and licence suspension.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-RESIDENCY-CANCEL",
+   "name_en": "Certificate of cancellation of residency of foreign partners on the company",
+   "name_ar": "شهادة إلغاء إقامة الشركاء الأجانب الواقعة على الشركة",
+   "accepted_issuers": "ICP",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "persons",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-ICP-TRAVEL-STMT",
+   "name_en": "Immigration statement that a foreign partner has been outside the UAE for more than 6 months",
+   "name_ar": "كشف من الجوازات بوجود الشريك الوافد خارج الدولة أكثر من ستة أشهر",
+   "accepted_issuers": "ICP",
+   "exp": false,
+   "max_age_param": "P11",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "person_name",
+     "mandatory": true
+    },
+    {
+     "name": "passport_no",
+     "mandatory": true
+    },
+    {
+     "name": "last_exit_date",
+     "mandatory": true
+    },
+    {
+     "name": "days_outside",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Basis for administrative cancellation.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P11 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-LIQUIDATOR-ACCEPT",
+   "name_en": "Liquidator's letter accepting the company liquidation",
+   "name_ar": "رسالة بقبول تصفية الشركة من المصفي",
+   "accepted_issuers": "Liquidator",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "liquidator_name",
+     "mandatory": true
+    },
+    {
+     "name": "company_name",
+     "mandatory": true
+    },
+    {
+     "name": "license_no",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-LIQUIDATOR-REG",
+   "name_en": "Liquidator registration certificate (Ministry of Economy)",
+   "name_ar": "شهادة تسجيل المصفي من وزارة الاقتصاد",
+   "accepted_issuers": "Ministry of Economy",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "liquidator_name",
+     "mandatory": true
+    },
+    {
+     "name": "registration_no",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SIGNATURE-FORM",
+   "name_en": "Liquidator signature form certified by a notary public",
+   "name_ar": "نموذج توقيع المصفي مصدق من كاتب العدل",
+   "accepted_issuers": "Notary public",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "signatory_name",
+     "mandatory": true
+    },
+    {
+     "name": "notary_ref",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-PURCHASE-INVOICE",
+   "name_en": "Purchase invoice / original purchase document",
+   "name_ar": "فاتورة / مستند الشراء الأصلي",
+   "accepted_issuers": "Supplier / seller",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "invoice_no",
+     "mandatory": true
+    },
+    {
+     "name": "seller_name",
+     "mandatory": true
+    },
+    {
+     "name": "invoice_date",
+     "mandatory": true
+    },
+    {
+     "name": "total_amount_aed",
+     "mandatory": true
+    },
+    {
+     "name": "buyer_name",
+     "mandatory": false
+    },
+    {
+     "name": "items",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Sale / liquidation / special-offer permits (original purchase), consumer-rights complaints (copy of invoice).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-PRICE-LIST",
+   "name_en": "Price list details (before / after discount)",
+   "name_ar": "تفاصيل قائمة الأسعار",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "items",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Discount % must be within the permit band (25-75% sale / special offer; 1-90% liquidation).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TRADEMARK-CERT",
+   "name_en": "Trademark registration certificate",
+   "name_ar": "شهادة تسجيل العلامة التجارية",
+   "accepted_issuers": "UAE Ministry of Economy (trademark registry)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "trademark_name",
+     "mandatory": true
+    },
+    {
+     "name": "trademark_number",
+     "mandatory": true
+    },
+    {
+     "name": "owner",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "class",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TRADEMARK-DELEGATION",
+   "name_en": "Trademark owner delegation certificate",
+   "name_ar": "شهادة تفويض مالك العلامة التجارية",
+   "accepted_issuers": "Trademark owner",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "trademark_name",
+     "mandatory": true
+    },
+    {
+     "name": "owner",
+     "mandatory": true
+    },
+    {
+     "name": "delegate",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "trademark_number",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CBUAE-APPROVAL",
+   "name_en": "Central Bank approval",
+   "name_ar": "موافقة المصرف المركزي",
+   "accepted_issuers": "Central Bank of the UAE",
+   "exp": false,
+   "max_age_param": "P08",
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "bank_name",
+     "mandatory": true
+    },
+    {
+     "name": "subject",
+     "mandatory": true
+    },
+    {
+     "name": "reference_no",
+     "mandatory": true
+    },
+    {
+     "name": "issue_date",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "Bank promotional campaigns and ATM devices.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Max age P08 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SITE-OWNER-APPROVAL",
+   "name_en": "Site / location owner approval",
+   "name_ar": "موافقة مالك الموقع",
+   "accepted_issuers": "Owner of the site / mall / building",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "location",
+     "mandatory": true
+    },
+    {
+     "name": "permitted_use",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "period",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-LAYOUT-PLAN",
+   "name_en": "Site / layout plan for event, exhibition, kiosk or unit location",
+   "name_ar": "مخطط الموقع / المخطط التنظيمي",
+   "accepted_issuers": "Applicant / venue",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "location",
+     "mandatory": true
+    },
+    {
+     "name": "layout_present",
+     "mandatory": true
+    },
+    {
+     "name": "area_m2",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SPEAKER-DOC",
+   "name_en": "Conference speaker document (profile / ID)",
+   "name_ar": "مستند المتحدث",
+   "accepted_issuers": "Speaker",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "speaker_name",
+     "mandatory": true
+    }
+   ],
+   "extraction_notes": "-",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SUPPORTING",
+   "name_en": "Supporting document (free-form)",
+   "name_ar": "مستند داعم",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "description",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Read by the engine for relevance only; never decisive.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-PROPERTY-DEED",
+   "name_en": "Property ownership document (title deed / ownership certificate)",
+   "name_ar": "سند الملكية",
+   "accepted_issuers": "UAQ Land Department",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "owner_name",
+     "mandatory": true
+    },
+    {
+     "name": "plot_no",
+     "mandatory": true
+    },
+    {
+     "name": "owner_id",
+     "mandatory": false
+    },
+    {
+     "name": "area",
+     "mandatory": false
+    },
+    {
+     "name": "issue_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Proposed addition for property registration (SRS lists the site plan plus additional attachments).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-TAD-REQUEST-LETTER",
+   "name_en": "Permit request letter addressed to TAD (subject of the permit)",
+   "name_ar": "خطاب طلب التصريح الموجه إلى دائرة السياحة والآثار",
+   "accepted_issuers": "Applicant establishment (company letterhead)",
+   "exp": false,
+   "max_age_param": "P09",
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "addressee",
+     "mandatory": true
+    },
+    {
+     "name": "establishment_name",
+     "mandatory": true
+    },
+    {
+     "name": "permit_subject",
+     "mandatory": true
+    },
+    {
+     "name": "date",
+     "mandatory": true
+    },
+    {
+     "name": "trade_license_no",
+     "mandatory": false
+    },
+    {
+     "name": "event_name",
+     "mandatory": false
+    },
+    {
+     "name": "venue",
+     "mandatory": false
+    },
+    {
+     "name": "start_date",
+     "mandatory": false
+    },
+    {
+     "name": "end_date",
+     "mandatory": false
+    },
+    {
+     "name": "signatory_name",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'permitSubjectLetter'. States what the permit is for (event, activity, hours, vehicles).",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P09 (90 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-SECURITY-CONTRACT",
+   "name_en": "Security services contract (licensed private security company)",
+   "name_ar": "عقد خدمات الحراسة الأمنية",
+   "accepted_issuers": "Private security company licensed by the Ministry of Interior / UAQ Police",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "provider_name",
+     "mandatory": true
+    },
+    {
+     "name": "client_name",
+     "mandatory": true
+    },
+    {
+     "name": "location",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "end_date",
+     "mandatory": true
+    },
+    {
+     "name": "provider_license_no",
+     "mandatory": false
+    },
+    {
+     "name": "guards_count",
+     "mandatory": false
+    },
+    {
+     "name": "date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'securityContract'. Must cover the venue and the full event period.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-CCTV-CONTRACT",
+   "name_en": "Surveillance camera (CCTV) installation / monitoring contract",
+   "name_ar": "عقد تركيب / تشغيل كاميرات المراقبة",
+   "accepted_issuers": "Approved security systems company",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "provider_name",
+     "mandatory": true
+    },
+    {
+     "name": "client_name",
+     "mandatory": true
+    },
+    {
+     "name": "location",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "number_of_cameras",
+     "mandatory": false
+    },
+    {
+     "name": "end_date",
+     "mandatory": false
+    },
+    {
+     "name": "date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slots 'cameraContract' and 'cameraSetupContract' (same document type).",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-VENUE-RENTAL",
+   "name_en": "Venue rental / booking agreement",
+   "name_ar": "اتفاقية استئجار / حجز الموقع",
+   "accepted_issuers": "Venue owner or operator (hotel, hall, mall, TAD festival organiser)",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "E",
+   "sign": "E",
+   "fields": [
+    {
+     "name": "lessor_name",
+     "mandatory": true
+    },
+    {
+     "name": "lessee_name",
+     "mandatory": true
+    },
+    {
+     "name": "venue_name",
+     "mandatory": true
+    },
+    {
+     "name": "venue_location",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "end_date",
+     "mandatory": true
+    },
+    {
+     "name": "space_ref",
+     "mandatory": false
+    },
+    {
+     "name": "amount_aed",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'venueRentalAgreement'. For display-space rentals this is the space booking in the TAD festival or event.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 0,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-EVENT-INSURANCE",
+   "name_en": "Event insurance policy (public / third-party liability)",
+   "name_ar": "وثيقة تأمين الفعالية (المسؤولية تجاه الغير)",
+   "accepted_issuers": "UAE-licensed insurer",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "E",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "policy_no",
+     "mandatory": true
+    },
+    {
+     "name": "insurer_name",
+     "mandatory": true
+    },
+    {
+     "name": "insured_name",
+     "mandatory": true
+    },
+    {
+     "name": "start_date",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "cover_type",
+     "mandatory": false
+    },
+    {
+     "name": "location",
+     "mandatory": false
+    },
+    {
+     "name": "sum_insured",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'insuranceDocument'.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-DRIVING-LICENCE",
+   "name_en": "UAE driving licence",
+   "name_ar": "رخصة القيادة",
+   "accepted_issuers": "UAE traffic & licensing authority (MOI)",
+   "exp": true,
+   "max_age_param": null,
+   "qr": "P",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "licence_no",
+     "mandatory": true
+    },
+    {
+     "name": "holder_name",
+     "mandatory": true
+    },
+    {
+     "name": "issuing_authority",
+     "mandatory": true
+    },
+    {
+     "name": "licence_classes",
+     "mandatory": true
+    },
+    {
+     "name": "expiry_date",
+     "mandatory": true
+    },
+    {
+     "name": "nationality",
+     "mandatory": false
+    },
+    {
+     "name": "issue_date",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'driverLicense'.",
+   "verify": "ISSUER_QR",
+   "e_document": false,
+   "validity_rule": "Expiry date must be valid (G21)",
+   "parts": 2,
+   "metadata_source": "Mapping / to validate",
+   "category": "identity"
+  },
+  {
+   "doc_type_id": "DT-TOUR-ROUTE",
+   "name_en": "Safari / tour route plan (map and itinerary)",
+   "name_ar": "خطة مسار الرحلة السياحية",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": null,
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "start_point",
+     "mandatory": true
+    },
+    {
+     "name": "end_point",
+     "mandatory": true
+    },
+    {
+     "name": "areas",
+     "mandatory": true
+    },
+    {
+     "name": "map_present",
+     "mandatory": true
+    },
+    {
+     "name": "distance_km",
+     "mandatory": false
+    },
+    {
+     "name": "route_name",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slot 'routePlan'.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "No age limit",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "letter_certificate"
+  },
+  {
+   "doc_type_id": "DT-VEH-PHOTO",
+   "name_en": "Vehicle photograph (front, back, right or left side)",
+   "name_ar": "صورة المركبة",
+   "accepted_issuers": "Applicant",
+   "exp": false,
+   "max_age_param": "P12",
+   "qr": "N",
+   "stamp": "N",
+   "sign": "N",
+   "fields": [
+    {
+     "name": "image",
+     "mandatory": true
+    },
+    {
+     "name": "view",
+     "mandatory": true
+    },
+    {
+     "name": "plate_no",
+     "mandatory": false
+    }
+   ],
+   "extraction_notes": "Portal slots 'safariVehiclePhotoFront / Back / Right / Left'. Capture date from EXIF where available.",
+   "verify": "VISUAL",
+   "e_document": false,
+   "validity_rule": "Max age P12 (30 days)",
+   "parts": 1,
+   "metadata_source": "Mapping / to validate",
+   "category": "image"
+  }
+ ]
+}

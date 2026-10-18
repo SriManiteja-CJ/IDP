@@ -1,0 +1,48 @@
+{
+ "case_id": "TC01-01",
+ "title": "To-whom-it-may-concern certificate - STP approve",
+ "service_id": "TC01",
+ "tags": [
+  "TC-031"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto"
+ },
+ "application": {
+  "request_id": "DUAQ-TC01-01",
+  "service_id": "TC01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2026-004321",
+   "parcel_id": "410-22-0087",
+   "owner_name": "Mohammed Ali Al Mansoori",
+   "land_use": "Residential",
+   "sector_name": "Al Salamah",
+   "certificate_requested_for": "Bank",
+   "addressed_to": "Emirates NBD"
+  },
+  "attachments": [
+   {
+    "attachment_id": "TC01-01-A1",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "75ecc4d45db15e777f8b3084dd3a75072f7f8f6421252bc9df45e0b9a88468c8",
+    "file": "documents/TC01-01/site_plan.pdf"
+   }
+  ]
+ }
+}

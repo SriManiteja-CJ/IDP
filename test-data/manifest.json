@@ -1,0 +1,834 @@
+{
+ "submission_date": "2026-10-15T10:00:00+04:00",
+ "cases": [
+  {
+   "case_id": "SRV02-01",
+   "title": "Truck parking - all checks pass",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-007",
+    "TC-016",
+    "TC-031",
+    "FR-013"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "SRV_02-R01",
+     "SRV_02-R02",
+     "SRV_02-R03",
+     "G13",
+     "G21"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-02",
+   "title": "Vehicle type not a truck -> REJECT recommended",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-007",
+    "TC-031",
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "decision_mode": "recommended",
+    "fail": [
+     "SRV_02-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-03",
+   "title": "Plate differs from application -> RETURN",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-030",
+    "TC-009",
+    "TC-033"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "SRV_02-R03",
+     "G29"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-04",
+   "title": "Expired Mulkiya -> RETURN (G21)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-029",
+    "TC-033"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G21"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-05",
+   "title": "Mandatory document missing -> RETURN (G05)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-001",
+    "TC-009"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-06",
+   "title": "Edited PDF (editor metadata, incremental updates) -> REJECT recommended (G17)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-028"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "G17"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-07",
+   "title": "Wrong document in slot (trade licence instead of Mulkiya) -> RETURN (G08)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-004",
+    "TC-005"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G08"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-08",
+   "title": "Unsupported file format -> RETURN (G01)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-001"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-09",
+   "title": "Malware (EICAR test signature) -> REFER (G03)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-001",
+    "TC-018"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "G03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-10",
+   "title": "Owner name in grey band -> REFER (UNCERTAIN)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-030",
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "uncertain": [
+     "SRV_02-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-11",
+   "title": "Scanned image (OCR path)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-002",
+    "TC-003"
+   ],
+   "expect": {
+    "decision": "ANY",
+    "pass": [
+     "G01",
+     "G04",
+     "G10"
+    ]
+   },
+   "notes": "Exercises Tesseract OCR; exact outcome depends on OCR quality (REFER on low confidence is correct behaviour)."
+  },
+  {
+   "case_id": "SRV02-12",
+   "title": "Blurred low-resolution photo -> RETURN (G10)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-003"
+   ],
+   "expect": {
+    "decision": "ANY",
+    "fail": [
+     "G10"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-15",
+   "title": "Truck parking - original submission of a document later reused (see SRV02-14)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-028"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended"
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-13",
+   "title": "Same request_id resubmitted -> idempotent",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-013"
+   ],
+   "expect": {
+    "decision": "ANY",
+    "idempotency_of": "SRV02-01"
+   },
+   "notes": "Submitted twice by the e2e test with the same request_id; second call must return the first application."
+  },
+  {
+   "case_id": "ED01-01",
+   "title": "Engineering drawings copy - STP approve (Full AI)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-031",
+    "TC-013",
+    "TC-030",
+    "FR-016"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "ED01-R01",
+     "ED01-R02",
+     "ED01-R03",
+     "G25",
+     "G31",
+     "G15"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-02",
+   "title": "Cancelled building permit -> RETURN (R01)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "decision_mode": "auto",
+    "fail": [
+     "ED01-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-03",
+   "title": "Applicant is not the plot owner -> REJECT recommended (R02)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-022",
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "decision_mode": "recommended",
+    "fail": [
+     "ED01-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-04",
+   "title": "Unpaid municipality fines -> RETURN (G31)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "ANY",
+    "fail": [
+     "G31"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-05",
+   "title": "Site plan older than 365 days -> RETURN (G23)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-029"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G23"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-06",
+   "title": "Emirates ID number differs from applicant -> RETURN (G25)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-030"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G25"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-07",
+   "title": "Emirates ID front only -> RETURN (G07)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-001"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G07"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-08",
+   "title": "Site plan without authorised stamp -> RETURN (G15)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-027"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G15"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-09",
+   "title": "Documents uploaded in swapped slots -> re-mapped, APPROVE",
+   "service_id": "ED01",
+   "tags": [
+    "TC-004",
+    "FR-005"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "pass": [
+     "G08",
+     "G05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "ED01-10",
+   "title": "Missing mandatory application field -> RETURN (G32)",
+   "service_id": "ED01",
+   "tags": [
+    "TC-013"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "G32"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV19-01",
+   "title": "Water transfer permit - STP approve",
+   "service_id": "SRV_19-1",
+   "tags": [
+    "TC-031",
+    "TC-027",
+    "TC-015"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "SRV_19-1-R01",
+     "SRV_19-1-R02",
+     "SRV_19-1-R03",
+     "SRV_19-1-R04",
+     "G16"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV19-02",
+   "title": "Tank capacity differs -> RETURN",
+   "service_id": "SRV_19-1",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "decision_mode": "auto",
+    "fail": [
+     "SRV_19-1-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV19-03",
+   "title": "Vehicle is not a tanker -> REJECT recommended",
+   "service_id": "SRV_19-1",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "decision_mode": "recommended",
+    "fail": [
+     "SRV_19-1-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP02-01",
+   "title": "Building permit <= 100 m2 - recommended approval (8 documents)",
+   "service_id": "BP02",
+   "tags": [
+    "TC-007",
+    "TC-032",
+    "TC-030"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "BP02-R01",
+     "BP02-R02",
+     "BP02-R03",
+     "BP02-R04",
+     "BP02-R05",
+     "G28"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP02-02",
+   "title": "Built-up area 120 m2 exceeds limit -> REJECT recommended",
+   "service_id": "BP02",
+   "tags": [
+    "TC-007",
+    "TC-033"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "BP02-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IBDAA-01",
+   "title": "Ibdaa licence - Arab resident aged 30 - STP approve",
+   "service_id": "ECO-IBDAA",
+   "tags": [
+    "TC-031",
+    "TC-025"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "ECO-IBDAA-R01",
+     "ECO-IBDAA-R02",
+     "ECO-IBDAA-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IBDAA-02",
+   "title": "Ibdaa licence - applicant aged 19 -> REJECT recommended",
+   "service_id": "ECO-IBDAA",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "ECO-IBDAA-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IBDAA-03",
+   "title": "Ibdaa licence - non-Arab resident -> REJECT recommended",
+   "service_id": "ECO-IBDAA",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "ECO-IBDAA-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IBDAA-04",
+   "title": "Ibdaa licence - trade name with blocked word -> RETURN",
+   "service_id": "ECO-IBDAA",
+   "tags": [
+    "TC-007",
+    "TC-033"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "ECO-IBDAA-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "RTN-01",
+   "title": "Reserve trade name - available name -> recommended approval",
+   "service_id": "ECO-RTN",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "ECO-RTN-R01",
+     "ECO-RTN-R02",
+     "ECO-RTN-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "RTN-02",
+   "title": "Reserve trade name - name already licensed -> RETURN",
+   "service_id": "ECO-RTN",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "ANY",
+    "fail": [
+     "ECO-RTN-R01",
+     "ECO-RTN-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "LICINQ-01",
+   "title": "Licence inquiry - licence found - STP approve",
+   "service_id": "ECO-LIC-INQ",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "ECO-LIC-INQ-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "LICINQ-02",
+   "title": "Licence inquiry - licence not found -> RETURN",
+   "service_id": "ECO-LIC-INQ",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "ECO-LIC-INQ-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD1-01",
+   "title": "Recreational event permit - recommended approval (6 documents, Digital UAQ licence)",
+   "service_id": "SR_TAD_1",
+   "tags": [
+    "TC-007",
+    "TC-030",
+    "TC-021"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "SR_TAD_1-R01",
+     "SR_TAD_1-R03",
+     "SR_TAD_1-R04",
+     "SR_TAD_1-R06",
+     "G30",
+     "G27"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD1-02",
+   "title": "Event starts in 5 days -> RETURN (lead time P37)",
+   "service_id": "SR_TAD_1",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "SR_TAD_1-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD1-03",
+   "title": "Insurance ends before the event -> RETURN",
+   "service_id": "SR_TAD_1",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "SR_TAD_1-R06"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD1-04",
+   "title": "Trade licence copy not anchored on Digital UAQ (hash mismatch) -> REJECT recommended (G30)",
+   "service_id": "SR_TAD_1",
+   "tags": [
+    "TC-026",
+    "BR-010"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "G30"
+    ]
+   },
+   "notes": "The licence number exists but this file's hash is not one of the anchored hashes."
+  },
+  {
+   "case_id": "IP01-01",
+   "title": "Interlock permit (internal) - STP approve",
+   "service_id": "IP01",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "IP01-R02",
+     "IP01-R03",
+     "IP01-R04",
+     "IP01-R05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IP01-02",
+   "title": "Interlock permit (external public area) -> REFER",
+   "service_id": "IP01",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "IP01-R05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "IP01-03",
+   "title": "Contractor licence without interlock activity -> REJECT recommended",
+   "service_id": "IP01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "IP01-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TC01-01",
+   "title": "To-whom-it-may-concern certificate - STP approve",
+   "service_id": "TC01",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto"
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BD01-01",
+   "title": "Demolition permit - recommended approval (5 documents, 3 NOCs)",
+   "service_id": "BD01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "BD01-R02",
+     "BD01-R03",
+     "BD01-R04",
+     "BD01-R05",
+     "BD01-R06"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BD01-02",
+   "title": "Utilities NOC does not confirm disconnection -> REFER",
+   "service_id": "BD01",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "BD01-R04",
+     "BD01-R05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV42-01",
+   "title": "Health card renewal with passport (alternative document) -> recommended approval",
+   "service_id": "SRV_42",
+   "tags": [
+    "TC-007",
+    "FR-005"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "SRV_42-R01",
+     "SRV_42-R02",
+     "G05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV39-01",
+   "title": "Automated work permit - equipment eligible - STP approve",
+   "service_id": "SRV_39",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto"
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRV02-14",
+   "title": "Document already used by another applicant -> REFER (G20)",
+   "service_id": "SRV_02",
+   "tags": [
+    "TC-028"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "G20"
+    ]
+   },
+   "notes": "Runs after SRV02-15, which submitted the same file for a different applicant."
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "source": "BRD - IDP for Digital Umm Al Quwain v0.4 (Review Draft).docx",
+  "brd_version": "0.4",
+  "sdf_version": "0.4.0"
+ },
+ "items": [
+  {
+   "rule_id": "G01",
+   "class": "C0",
+   "condition": "Attachment format is in ALLOWED_FORMATS (P14)",
+   "on_fail": "RETURN",
+   "error_code": "E-C0-001",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G02",
+   "class": "C0",
+   "condition": "Attachment size is no more than MAX_FILE_SIZE_MB (P13)",
+   "on_fail": "RETURN",
+   "error_code": "E-C0-002",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G03",
+   "class": "C0",
+   "condition": "Attachment passes malware scan",
+   "on_fail": "REFER",
+   "error_code": "E-C0-003",
+   "business_rule": "NFR-004",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G04",
+   "class": "C0",
+   "condition": "Attachment opens, is not corrupt and is not password-protected",
+   "on_fail": "RETURN",
+   "error_code": "E-C0-004",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G05",
+   "class": "C1",
+   "condition": "Every mandatory document (M) in the service checklist is present",
+   "on_fail": "RETURN",
+   "error_code": "E-C1-001",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G06",
+   "class": "C1",
+   "condition": "Every conditional document (C) whose condition is true is present",
+   "on_fail": "RETURN",
+   "error_code": "E-C1-002",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G07",
+   "class": "C1",
+   "condition": "Multi-part documents are complete: both sides of an ID card and all pages of a multi-page document",
+   "on_fail": "RETURN",
+   "error_code": "E-C1-003",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G08",
+   "class": "C2",
+   "condition": "Detected document type matches the slot it was uploaded to. If it matches another required slot, the engine re-maps it and logs the change",
+   "on_fail": "RETURN",
+   "error_code": "E-C2-001",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G09",
+   "class": "C2",
+   "condition": "Classification confidence is at least CONF_CLASSIFICATION (P01)",
+   "on_fail": "REFER",
+   "error_code": "E-C2-002",
+   "business_rule": "FR-002",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G10",
+   "class": "C3",
+   "condition": "Document is legible: effective resolution at least MIN_SCAN_DPI (P15), no heavy blur or glare, not cropped",
+   "on_fail": "RETURN",
+   "error_code": "E-C3-001",
+   "business_rule": "-",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G11",
+   "class": "C3",
+   "condition": "Every mandatory field of the document type is extracted at confidence of at least CONF_EXTRACTION (P02)",
+   "on_fail": "REFER",
+   "error_code": "E-C3-002",
+   "business_rule": "FR-003",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G12",
+   "class": "C3",
+   "condition": "Document is in Arabic or English, or is accompanied by a legal translation",
+   "on_fail": "RETURN",
+   "error_code": "E-C3-003",
+   "business_rule": "NFR-006",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G13",
+   "class": "C4",
+   "condition": "Where a QR / barcode is present, it decodes, resolves to the issuer's verification service, and its payload matches the extracted fields",
+   "on_fail": "REJECT",
+   "error_code": "E-C4-001",
+   "business_rule": "BR-003",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G14",
+   "class": "C4",
+   "condition": "Where a QR / barcode is expected for the document type (QR = E), it is present and readable",
+   "on_fail": "REFER",
+   "error_code": "E-C4-002",
+   "business_rule": "BR-003",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G15",
+   "class": "C4",
+   "condition": "Where the document type expects an official stamp (Stamp = E), a stamp is detected",
+   "on_fail": "RETURN",
+   "error_code": "E-C4-003",
+   "business_rule": "BR-004",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G16",
+   "class": "C4",
+   "condition": "Where the document type expects a signature (Sign = E), a signature is detected in the signatory area",
+   "on_fail": "RETURN",
+   "error_code": "E-C4-004",
+   "business_rule": "BR-004",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G17",
+   "class": "C4",
+   "condition": "Image forensics tamper score is below TAMPER_REFER_SCORE (P17). The checks cover error-level analysis, copy-move, font and baseline inconsistency, metadata edits and morphing",
+   "on_fail": "REJECT",
+   "error_code": "E-C4-005",
+   "business_rule": "BR-005",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G18",
+   "class": "C4",
+   "condition": "Forensics score is not in the grey band from P17 up to P16",
+   "on_fail": "REFER",
+   "error_code": "E-C4-006",
+   "business_rule": "BR-005",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G19",
+   "class": "C4",
+   "condition": "Issuing authority is one of the accepted issuers for the document type",
+   "on_fail": "REFER",
+   "error_code": "E-C4-007",
+   "business_rule": "BR-004",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G20",
+   "class": "C4",
+   "condition": "The same file (hash) or document number is not reused in another active application by a different applicant",
+   "on_fail": "REFER",
+   "error_code": "E-C4-008",
+   "business_rule": "BR-005",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G21",
+   "class": "C5",
+   "condition": "For documents with an expiry date (Exp = Y), expiry_date >= submission_date + MIN_REMAINING_VALIDITY_DAYS (P06)",
+   "on_fail": "RETURN",
+   "error_code": "E-C5-001",
+   "business_rule": "BR-002",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G22",
+   "class": "C5",
+   "condition": "Issue date is not after the submission date",
+   "on_fail": "REFER",
+   "error_code": "E-C5-002",
+   "business_rule": "BR-002",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G23",
+   "class": "C5",
+   "condition": "For documents without an expiry date, issue_date is within the maximum age set for the type",
+   "on_fail": "RETURN",
+   "error_code": "E-C5-003",
+   "business_rule": "BR-002",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G24",
+   "class": "C5",
+   "condition": "For documents with an expiry date (Exp = Y), the expiry date is found",
+   "on_fail": "REFER",
+   "error_code": "E-C5-004",
+   "business_rule": "BR-002",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G25",
+   "class": "C6",
+   "condition": "Applicant identity agrees across all identity-bearing documents and the application: ID / passport number exact; names similarity >= NAME_MATCH_MIN (P04)",
+   "on_fail": "RETURN",
+   "error_code": "E-C6-001",
+   "business_rule": "BR-001",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G26",
+   "class": "C6",
+   "condition": "Name similarity is not in the grey band from P05 up to P04",
+   "on_fail": "REFER",
+   "error_code": "E-C6-002",
+   "business_rule": "BR-001",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G27",
+   "class": "C6",
+   "condition": "Establishment identity (trade licence number and legal name) agrees across documents and with the application, where the applicant is an establishment",
+   "on_fail": "RETURN",
+   "error_code": "E-C6-003",
+   "business_rule": "BR-001",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G28",
+   "class": "C6",
+   "condition": "Plot / location identifiers (plot number, sector, area) agree across site plan, drawings, permits and application, where present",
+   "on_fail": "RETURN",
+   "error_code": "E-C6-004",
+   "business_rule": "BR-001",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G29",
+   "class": "C6",
+   "condition": "Referenced permit / certificate / vehicle numbers agree across documents and with the application, where present",
+   "on_fail": "RETURN",
+   "error_code": "E-C6-005",
+   "business_rule": "BR-001",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G30",
+   "class": "C4",
+   "condition": "UAQ-issued e-documents (DED licences, DED rental contracts, DED initial approvals, Municipality permits, certificates and classifications) are verified with the Digital Umm Al Quwain document / data verification service: the number exists, the document hash or data matches, and the status is active",
+   "on_fail": "REJECT",
+   "error_code": "E-C4-009",
+   "business_rule": "BR-003, BR-005",
+   "implementation": "builtin",
+   "active": true
+  },
+  {
+   "rule_id": "G31",
+   "class": "C7",
+   "condition": "Where the service requires fines clearance, the applicant (EID / trade licence) has no unpaid municipality fines",
+   "on_fail": "RETURN",
+   "error_code": "E-C7-040",
+   "business_rule": "SRS T41BR03",
+   "implementation": "builtin",
+   "active": true
+  }
+ ]
+}

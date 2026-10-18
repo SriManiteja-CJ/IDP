@@ -1,0 +1,532 @@
+{
+ "registers": {
+  "permits": {
+   "BP-2025-001234": {
+    "permit_no": "BP-2025-001234",
+    "status": "active",
+    "parcel_id": "410-22-0087",
+    "owner_eid": "784-1985-1234567-3",
+    "plot_no": "87"
+   },
+   "BP-2024-000999": {
+    "permit_no": "BP-2024-000999",
+    "status": "cancelled",
+    "parcel_id": "410-22-0087"
+   },
+   "BP-2026-004321": {
+    "permit_no": "BP-2026-004321",
+    "status": "active",
+    "parcel_id": "410-22-0087"
+   }
+  },
+  "land": {
+   "410-22-0087": {
+    "parcel_id": "410-22-0087",
+    "owner_eid": "784-1985-1234567-3",
+    "owner_name": "Mohammed Ali Al Mansoori"
+   }
+  },
+  "contractors": {
+   "UAQ-TL-300512": {
+    "license_no": "UAQ-TL-300512",
+    "status": "active",
+    "grade": "B"
+   },
+   "UAQ-TL-300777": {
+    "license_no": "UAQ-TL-300777",
+    "status": "active",
+    "grade": "A"
+   }
+  },
+  "consultants": {
+   "UAQ-TL-400130": {
+    "license_no": "UAQ-TL-400130",
+    "name": "Al Bayan Engineering Consultants",
+    "status": "active",
+    "grade": "A"
+   }
+  },
+  "fines": {
+   "784-1985-1234567-3": {
+    "unpaid_amount_aed": 0,
+    "count": 0
+   },
+   "784-1980-7890123-2": {
+    "unpaid_amount_aed": 1500,
+    "count": 2
+   }
+  },
+  "health_cards": {
+   "HC-778812": {
+    "card_no": "HC-778812",
+    "id_number": "784-1990-3456789-3",
+    "status": "expired"
+   }
+  },
+  "licences": {
+   "UAQ-TL-100245": {
+    "license_no": "UAQ-TL-100245",
+    "trade_name_en": "Al Noor Transport LLC",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Khalid Saeed Al Ketbi"
+    ]
+   },
+   "UAQ-TL-200871": {
+    "license_no": "UAQ-TL-200871",
+    "trade_name_en": "Golden Sands Events LLC",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Omar Rashid Al Nuaimi"
+    ]
+   },
+   "UAQ-TL-300512": {
+    "license_no": "UAQ-TL-300512",
+    "trade_name_en": "Coastal Interlock & Landscaping Est.",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Rashed Obaid Al Mazrouei"
+    ]
+   },
+   "UAQ-TL-300777": {
+    "license_no": "UAQ-TL-300777",
+    "trade_name_en": "Bin Rashid Demolition Contracting",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Rashed Obaid Al Mazrouei"
+    ]
+   },
+   "UAQ-TL-400130": {
+    "license_no": "UAQ-TL-400130",
+    "trade_name_en": "Al Bayan Engineering Consultants",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Khalid Saeed Al Ketbi"
+    ]
+   },
+   "UAQ-TL-500611": {
+    "license_no": "UAQ-TL-500611",
+    "trade_name_en": "Sea Breeze Water Supply Est.",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Khalid Saeed Al Ketbi"
+    ]
+   }
+  },
+  "trade_names": {
+   "Al Noor Transport LLC": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-100245"
+   },
+   "Golden Sands Events LLC": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-200871"
+   },
+   "Coastal Interlock & Landscaping Est.": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-300512"
+   },
+   "Bin Rashid Demolition Contracting": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-300777"
+   },
+   "Al Bayan Engineering Consultants": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-400130"
+   },
+   "Sea Breeze Water Supply Est.": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-500611"
+   },
+   "Desert Pearl Trading": {
+    "status": "reserved"
+   }
+  },
+  "ibdaa_activities": {
+   "Home-based handicrafts": {
+    "ibdaa_eligible": true,
+    "level": 6
+   },
+   "Online sale of perfumes": {
+    "ibdaa_eligible": true,
+    "level": 6
+   },
+   "General trading": {
+    "ibdaa_eligible": false,
+    "level": 4
+   }
+  },
+  "engineers": {},
+  "deposits": {}
+ },
+ "documents": {
+  "UAQ-41235": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41235",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "3b77b9f4f0c17d0cc6e1141de41c07bc4d4f7acfae1e2aefb924e6290836eefe",
+    "1791b94c3788751f6728bc236463af7a63282c85b17b40c5c7090783432e726e",
+    "c0003978628fabea14358a6c49539354a08808d560d1ec77efb490ed9fa162ed"
+   ],
+   "anchor": "0xe68819c8a2d8e67dde27de1e688e4d0ead87a91a",
+   "issuer": "MOI"
+  },
+  "UAQ-41236": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41236",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "9d20f15caaf6adc3cafee3040ebc30ce1b9507a4a83bdc423b68444772150250"
+   ],
+   "anchor": "0xeb86bba168df1c555e22d0f935dfe8dc98f10eb9",
+   "issuer": "MOI"
+  },
+  "UAQ-41237": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41237",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "b5e4f2ac4e3a03a54c5efc698367a43657f733ec78feac727011b96fbbe59e53"
+   ],
+   "anchor": "0x0eef5b07ebabfec93c2e25328c83ef43d2d5e5ad",
+   "issuer": "MOI"
+  },
+  "UAQ-41238": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41238",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "40496764f53774f6f92611f6621befd9349345c4af1e4e713275bf63bbd845b8"
+   ],
+   "anchor": "0x5d9f92f10ba4d968749d83f36588a1981f1ab144",
+   "issuer": "MOI"
+  },
+  "UAQ-TL-100245": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-100245",
+    "trade_name_en": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "309c61830312591770c2b9ffb9dd13a217f2798e2da7462b4a2916881a985157",
+    "eaf642cd3d1bc0fae1f002268935505ccd0fce60162b4e1160549eae009bfb33"
+   ],
+   "anchor": "0x9005873a142a3efea6ed48ea4933bacf0fb08c2c",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "UAQ-41240": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41240",
+    "owner_name": "Al Nour Trucking Transport"
+   },
+   "sha256_list": [
+    "5aa90ce6ed48a448cfa8439e18a6d12a10e57689373432c1b82dd10d6b4fbb4c"
+   ],
+   "anchor": "0xf6ac01919909bb5b46e17b9c91849b9b664222b7",
+   "issuer": "MOI"
+  },
+  "UAQ-41241": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41241",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "e79734864cdc6c48c03287be2a96d6c77190b9be9bb85aeaeaf5f8d0128be00a"
+   ],
+   "anchor": "0x09556d7ab6a8e07e3e355317991e9353ea7917e2",
+   "issuer": "MOI"
+  },
+  "UAQ-41242": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41242",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "63c2efd841a14fc3a505203bf7a5a47fdb90ca1041aba2932686e4dc774d9d84"
+   ],
+   "anchor": "0x4b5e17f76f1004701daedd75adb9b4bf84906f2c",
+   "issuer": "MOI"
+  },
+  "UAQ-41290": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 41290",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "de4f7b463430e332c138d425f89f5817be6920c7ed6893b62c1eb972395ab7af"
+   ],
+   "anchor": "0x26738361e821fe0d398085592b3cdea94e4f3294",
+   "issuer": "MOI"
+  },
+  "SP-410-22-0087": {
+   "doc_type_id": "DT-SITE-PLAN",
+   "status": "active",
+   "profile": {
+    "parcel_id": "410-22-0087"
+   },
+   "sha256_list": [
+    "e96464d2ccba6cad4ddb72569fd8e55d536a8a137f3771973356d20fd539f65f",
+    "9d8d35fe9e6c76399c149462f0363fce9d8f934355b479edbb6c041ff50cf74b",
+    "d3cd5f367d15ed5abe67deb61d40841fa01e4d7de0ed840f42147b650bf06834",
+    "6b91eae24b0c10d01c187b477a798f0832f6a79c783ad549e9d24cbefd5fbd8d",
+    "7d8a0f1f3f4fa6ad012e625b8d12f83c0e3b34cf3589e606611d32036069c71a",
+    "920712c00e4132f15ad3ea096c06abf94701501d9b66c5eb7d6182e4bd117262",
+    "2146823565461e9674731578c8227c547fcf5fa1046eebe4a0a0725b6433ea8b",
+    "9fdf2f4d151a4a2bc607f48e65c9f0adaef0838f51ed7ac40bac0ab4564d2150",
+    "6a77c88e6abe743df7afb898458f65b61c4b81bbe74eb8099167677318d9231f",
+    "06eadc197e9f952687189347a0132041e8744df2f51bca908570c2b67ce14276",
+    "26c3067ee1bf3378a0f38d089f07ccfc03766b1fe899fe577191781b9e571053",
+    "f19bbb29a25d594af86ce902e2ecd78d862e289de56a09912e9c4879b3bea1e8",
+    "75ecc4d45db15e777f8b3084dd3a75072f7f8f6421252bc9df45e0b9a88468c8",
+    "f5ccd2be750d0d212344242caf123fe1f37ef24b6460ac21e95f6ef01ad89807",
+    "f7ecfa02763269fdece7a34d7244de9f3d74d7f34da87977c5822efb4c63345b",
+    "6d279e83a376cf2ebfc609e9ce791ec9ba6eabefc41321c5d6972d02f104ca13"
+   ],
+   "anchor": "0xb22d9a4604e4cf79e1e9239cb0aafa3a70173179",
+   "issuer": "UAQ Urban Planning Department"
+  },
+  "UAQ-77120": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 77120",
+    "owner_name": "Sea Breeze Water Supply Est."
+   },
+   "sha256_list": [
+    "99a2508cbd76d46204a1c57e47e62ca0e72861fda9886355c979896912bdf7ae"
+   ],
+   "anchor": "0x8afcab7c9bf360248cf3a39819180d37a31a2c65",
+   "issuer": "MOI"
+  },
+  "UAQ-77121": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 77121",
+    "owner_name": "Sea Breeze Water Supply Est."
+   },
+   "sha256_list": [
+    "54a4ce25d607a4d50ed136071582c1208bf5e004b704205c30319190917289e5"
+   ],
+   "anchor": "0x7a38d9dd4656e7af4c36ee56d912921f55141422",
+   "issuer": "MOI"
+  },
+  "UAQ-77122": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 77122",
+    "owner_name": "Sea Breeze Water Supply Est."
+   },
+   "sha256_list": [
+    "841582d586b4eed4a70d536d6eb27a76fb7165d308d30e07367bdd8cfd188ddd"
+   ],
+   "anchor": "0x440b6ca99f6b6e1e2c6615627fc56a259cbe36db",
+   "issuer": "MOI"
+  },
+  "CD-NOC-BP02-01": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-NOC-BP02-01"
+   },
+   "sha256_list": [
+    "b848810fce5745ddb5690c78fa106cff930daf46733977f7bf99c478db069b6f"
+   ],
+   "anchor": "0x06f744ca1026fe613f75952e524a3024405c759f",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "CD-NOC-BP02-02": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-NOC-BP02-02"
+   },
+   "sha256_list": [
+    "76614837da1c3b6b5fe71da5390b0dd1d71b8346df901a39cc19f2078dc60faa"
+   ],
+   "anchor": "0xd070226c14902586d4b86e0530124761ed53c478",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "UAQ-TL-200871": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-200871",
+    "trade_name_en": "Golden Sands Events LLC"
+   },
+   "sha256_list": [
+    "b7ee61ce185e36843b52d75114710acb6806ad262c10df1c8af2111ca6795e72",
+    "b5d725cdb98ccf5a0e2b104b1ee1a7ca939c4eec46238ebf316d889ae4367486",
+    "9f902281851117058f5ed7656505901a58d322edf7760fea63b59e8eb80003ca",
+    "cab2a73a7f9b27e614e6fcdf2a6d771166d167de4d673cccd3b01fc54910c2fa"
+   ],
+   "anchor": "0x4c4ce347ac455c5a3f953779b15684a4e36b3e07",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "UAQ-TL-300512": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-300512",
+    "trade_name_en": "Coastal Interlock & Landscaping Est."
+   },
+   "sha256_list": [
+    "9dd742a6622f916bfa8a889f5ebad0c04724f643c76dc3631857499c2d2525b2",
+    "0d05ffbeb9d51726f11a23b140962a53ae4579d40141deb3d4128c64c338604c"
+   ],
+   "anchor": "0x3347b364cfd45e237ea42fae2edf1b11c1d6f189",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "UAQ-TL-400130": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-400130",
+    "trade_name_en": "Al Bayan Engineering Consultants"
+   },
+   "sha256_list": [
+    "7773748750f5f9023b7213648d2e409d426fc1a39ce929222c7a8ea1a62dc276"
+   ],
+   "anchor": "0x81186b85b152753d5c738cd258af4b609c67ce9e",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "UAQ-TL-300777": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-300777",
+    "trade_name_en": "Bin Rashid Demolition Contracting"
+   },
+   "sha256_list": [
+    "512a2f06a4c565ee040fa5231919673b9a11c2452b3ff17153f6f6770807bcbc",
+    "5d8aa364a3be432c22933f40fe6b63fb6ae14b4ee508eba8734a75832cfac411"
+   ],
+   "anchor": "0x8621a555805eaa321bd81e2434811f9511915acd",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "CD-BD01-01": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-BD01-01"
+   },
+   "sha256_list": [
+    "bf5c90a92758f7e874b8b2d78e7417638056b8b3960bf35a7ad54ea8216cbc99"
+   ],
+   "anchor": "0xd56e0d83ab44548ffac2c7e65dfed603cb4f3951",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "ET-BD01-01": {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "status": "active",
+   "profile": {
+    "noc_no": "ET-BD01-01"
+   },
+   "sha256_list": [
+    "ca25078aa46c85b0c50b92b4d748ead79a4cb2bc1e5487188cb51502a71c25af"
+   ],
+   "anchor": "0x7a3243683874f1260fd8eab2d19961f436b8ecda",
+   "issuer": "e& (Etisalat)"
+  },
+  "EW-BD01-01": {
+   "doc_type_id": "DT-NOC-UTIL",
+   "status": "active",
+   "profile": {
+    "noc_no": "EW-BD01-01"
+   },
+   "sha256_list": [
+    "eea85873c8365796aaeed3be4b0c005e58d126b14b9fb7e4f67fd14a733bcba0"
+   ],
+   "anchor": "0xe77488407b4e71945db7888b01ab9ba3eaab28d4",
+   "issuer": "Etihad Water & Electricity (formerly FEWA)"
+  },
+  "CD-BD01-02": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-BD01-02"
+   },
+   "sha256_list": [
+    "7c95a42a4dc222a54688d5d373fe26ba7a80e44651be52d4802209bed454f63d"
+   ],
+   "anchor": "0x5e4ae5abcfc9be5e18aeecb68fe5db7bd3bd39db",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "ET-BD01-02": {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "status": "active",
+   "profile": {
+    "noc_no": "ET-BD01-02"
+   },
+   "sha256_list": [
+    "aba97d3234f024f9ca26bac58f5adff670729f0d3b6ac0dac6cf3405d88a2383"
+   ],
+   "anchor": "0x0d8ad36c8e4c502cf9e0b01441191feb08ffc4f7",
+   "issuer": "e& (Etisalat)"
+  },
+  "EW-BD01-02": {
+   "doc_type_id": "DT-NOC-UTIL",
+   "status": "active",
+   "profile": {
+    "noc_no": "EW-BD01-02"
+   },
+   "sha256_list": [
+    "cbc8cd48a39703a57c920a8d262f89a3d444a5fe69246566239b67f05038dc3b"
+   ],
+   "anchor": "0x6696fd486efe76a86f139a2915dc960c00df87e1",
+   "issuer": "Etihad Water & Electricity (formerly FEWA)"
+  },
+  "UAQ-55001": {
+   "doc_type_id": "DT-VEH-OWN",
+   "status": "active",
+   "profile": {
+    "plate_no": "UAQ 55001",
+    "owner_name": "Al Noor Transport LLC"
+   },
+   "sha256_list": [
+    "046a0f56dacc660ed20a6514e183e2111dbef4eae83ab5f12835ffb7e2c64a8c"
+   ],
+   "anchor": "0xdee92b7cd3d79f8ef7d70760b9b4172646879a7c",
+   "issuer": "MOI"
+  }
+ }
+}

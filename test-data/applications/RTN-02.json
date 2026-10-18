@@ -1,0 +1,39 @@
+{
+ "case_id": "RTN-02",
+ "title": "Reserve trade name - name already licensed -> RETURN",
+ "service_id": "ECO-RTN",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "ANY",
+  "fail": [
+   "ECO-RTN-R01",
+   "ECO-RTN-R04"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-RTN-02",
+  "service_id": "ECO-RTN",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1995-6789012-6",
+   "name_en": "Sara Ibrahim Al Hosani",
+   "name_ar": "سارة إبراهيم الحوسني",
+   "date_of_birth": "1995-11-02",
+   "nationality": "Jordan",
+   "mobile": "0526789012"
+  },
+  "application_data": {
+   "legal_type": "LLC",
+   "business_activity": "Transport",
+   "trade_name_en": "Al Noor Transport LLC",
+   "trade_name_ar": "النور للنقل",
+   "booking_period_months": "5"
+  },
+  "attachments": []
+ }
+}

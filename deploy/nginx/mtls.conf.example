@@ -1,0 +1,26 @@
+# TLS 1.2/1.3 and mutual TLS for system-to-system calls (FR-028, NFR-004).
+# Copy to deploy/nginx/tls.conf, mount into /etc/nginx/conf.d/ and uncomment the include in nginx.conf.
+# Certificates: deploy/certs/gen-certs.sh (development CA) or the UAQ PKI in production.
+
+listen 8443 ssl;
+http2 on;
+ssl_certificate         /etc/nginx/certs/gateway.crt;
+ssl_certificate_key     /etc/nginx/certs/gateway.key;
+ssl_protocols           TLSv1.2 TLSv1.3;
+ssl_ciphers             HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;
+ssl_session_cache       shared:SSL:10m;
+
+# Client certificates issued by the UAQ CA. 'optional' lets the dashboard (browser, OAuth2 only) connect,
+# while the Digital UAQ integration endpoints below REQUIRE a verified client certificate.
+ssl_client_certificate  /etc/nginx/certs/ca.crt;
+ssl_verify_client       optional;
+ssl_verify_depth        2;
+
+# Digital UAQ -> IDP (INT-01 / INT-02): OAuth2 bearer token AND mutual TLS
+location /api/adj/v1/applications {
+  if ($ssl_client_verify != SUCCESS) { return 403; }
+  proxy_set_header X-Client-Cert-Subject $ssl_client_s_dn;
+  proxy_set_header X-Client-Cert-Verify  $ssl_client_verify;
+  proxy_pass http://adjudication/v1/applications;
+}

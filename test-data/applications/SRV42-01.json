@@ -1,0 +1,52 @@
+{
+ "case_id": "SRV42-01",
+ "title": "Health card renewal with passport (alternative document) -> recommended approval",
+ "service_id": "SRV_42",
+ "tags": [
+  "TC-007",
+  "FR-005"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "SRV_42-R01",
+   "SRV_42-R02",
+   "G05"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV42-01",
+  "service_id": "SRV_42",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1990-3456789-3",
+   "name_en": "Ahmed Yousef Khan",
+   "name_ar": "أحمد يوسف خان",
+   "date_of_birth": "1990-09-21",
+   "nationality": "Pakistan",
+   "mobile": "0553456789",
+   "passport_no": "PK7781234"
+  },
+  "application_data": {
+   "request_type": "renew",
+   "occupation": "Food handler",
+   "employer_tl_no": "UAQ-TL-100245",
+   "existing_health_card_no": "HC-778812"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV42-01-A1",
+    "slot_role": "ID_DOCUMENT",
+    "file_name": "passport.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 34244,
+    "sha256": "a5f9d57c9e50866e25035674f90d2b8dcb0035fa0d0699a4041f7ae49f824197",
+    "file": "documents/SRV42-01/passport.pdf"
+   }
+  ]
+ }
+}

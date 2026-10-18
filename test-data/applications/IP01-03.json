@@ -1,0 +1,48 @@
+{
+ "case_id": "IP01-03",
+ "title": "Contractor licence without interlock activity -> REJECT recommended",
+ "service_id": "IP01",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REJECT",
+  "fail": [
+   "IP01-R02"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-IP01-03",
+  "service_id": "IP01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "parcel_id": "410-22-0087",
+   "building_permit_no": "BP-2025-001234",
+   "location": "internal",
+   "area_m2": 120,
+   "contractor_tl_no": "UAQ-TL-400130"
+  },
+  "attachments": [
+   {
+    "attachment_id": "IP01-03-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43181,
+    "sha256": "7773748750f5f9023b7213648d2e409d426fc1a39ce929222c7a8ea1a62dc276",
+    "file": "documents/IP01-03/contractor_license.pdf"
+   }
+  ]
+ }
+}

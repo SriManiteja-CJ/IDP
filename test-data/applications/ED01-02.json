@@ -1,0 +1,55 @@
+{
+ "case_id": "ED01-02",
+ "title": "Cancelled building permit -> RETURN (R01)",
+ "service_id": "ED01",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "decision_mode": "auto",
+  "fail": [
+   "ED01-R01"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-02",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2024-000999",
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-02-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39574,
+    "sha256": "2e8317dcf393658bdf55aba57ef2821799adadd07379daa922e10c68cb11dcfe",
+    "file": "documents/ED01-02/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-02-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "9d8d35fe9e6c76399c149462f0363fce9d8f934355b479edbb6c041ff50cf74b",
+    "file": "documents/ED01-02/site_plan.pdf"
+   }
+  ]
+ }
+}

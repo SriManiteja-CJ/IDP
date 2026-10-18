@@ -1,0 +1,37 @@
+{
+ "case_id": "LICINQ-01",
+ "title": "Licence inquiry - licence found - STP approve",
+ "service_id": "ECO-LIC-INQ",
+ "tags": [
+  "TC-031"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto",
+  "pass": [
+   "ECO-LIC-INQ-R01"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-LICINQ-01",
+  "service_id": "ECO-LIC-INQ",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "date_of_birth": "1978-01-30",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "license_no": "UAQ-TL-100245",
+   "trade_name": "Al Noor Transport LLC",
+   "detail_level": "public"
+  },
+  "attachments": []
+ }
+}

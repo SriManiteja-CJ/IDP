@@ -1,0 +1,54 @@
+{
+ "case_id": "ED01-04",
+ "title": "Unpaid municipality fines -> RETURN (G31)",
+ "service_id": "ED01",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "ANY",
+  "fail": [
+   "G31"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-ED01-04",
+  "service_id": "ED01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1980-7890123-2",
+   "name_en": "Rashed Obaid Al Mazrouei",
+   "name_ar": "راشد عبيد المزروعي",
+   "date_of_birth": "1980-03-08",
+   "nationality": "UAE",
+   "mobile": "0507890123"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2025-001234",
+   "parcel_id": "410-22-0087"
+  },
+  "attachments": [
+   {
+    "attachment_id": "ED01-04-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39518,
+    "sha256": "e01e03014b0825c50fdc450fc58995841df396a0d347f07788410990ce97ed6c",
+    "file": "documents/ED01-04/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "ED01-04-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43662,
+    "sha256": "6b91eae24b0c10d01c187b477a798f0832f6a79c783ad549e9d24cbefd5fbd8d",
+    "file": "documents/ED01-04/site_plan.pdf"
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "case_id": "BD01-01",
+ "title": "Demolition permit - recommended approval (5 documents, 3 NOCs)",
+ "service_id": "BD01",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "BD01-R02",
+   "BD01-R03",
+   "BD01-R04",
+   "BD01-R05",
+   "BD01-R06"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-BD01-01",
+  "service_id": "BD01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "parcel_id": "410-22-0087",
+   "demolition_permit_type": "full",
+   "building_permit_no": "BP-2025-001234",
+   "demolition_contractor_tl_no": "UAQ-TL-300777",
+   "planned_start_date": "2026-11-01"
+  },
+  "attachments": [
+   {
+    "attachment_id": "BD01-01-A1",
+    "slot_role": "TL_DEMOLITION_CONTRACTOR",
+    "file_name": "demolition_contractor.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42679,
+    "sha256": "512a2f06a4c565ee040fa5231919673b9a11c2452b3ff17153f6f6770807bcbc",
+    "file": "documents/BD01-01/demolition_contractor.pdf"
+   },
+   {
+    "attachment_id": "BD01-01-A2",
+    "slot_role": "NOC_CIVIL_DEFENCE",
+    "file_name": "noc_cd.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 37585,
+    "sha256": "bf5c90a92758f7e874b8b2d78e7417638056b8b3960bf35a7ad54ea8216cbc99",
+    "file": "documents/BD01-01/noc_cd.pdf"
+   },
+   {
+    "attachment_id": "BD01-01-A3",
+    "slot_role": "NOC_ETISALAT",
+    "file_name": "noc_etisalat.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 37080,
+    "sha256": "ca25078aa46c85b0c50b92b4d748ead79a4cb2bc1e5487188cb51502a71c25af",
+    "file": "documents/BD01-01/noc_etisalat.pdf"
+   },
+   {
+    "attachment_id": "BD01-01-A4",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "f5ccd2be750d0d212344242caf123fe1f37ef24b6460ac21e95f6ef01ad89807",
+    "file": "documents/BD01-01/site_plan.pdf"
+   },
+   {
+    "attachment_id": "BD01-01-A5",
+    "slot_role": "NOC_UTILITIES",
+    "file_name": "noc_fewa.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 38035,
+    "sha256": "eea85873c8365796aaeed3be4b0c005e58d126b14b9fb7e4f67fd14a733bcba0",
+    "file": "documents/BD01-01/noc_fewa.pdf"
+   }
+  ]
+ }
+}

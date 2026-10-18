@@ -1,0 +1,107 @@
+{
+ "case_id": "TAD1-01",
+ "title": "Recreational event permit - recommended approval (6 documents, Digital UAQ licence)",
+ "service_id": "SR_TAD_1",
+ "tags": [
+  "TC-007",
+  "TC-030",
+  "TC-021"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "SR_TAD_1-R01",
+   "SR_TAD_1-R03",
+   "SR_TAD_1-R04",
+   "SR_TAD_1-R06",
+   "G30",
+   "G27"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-TAD1-01",
+  "service_id": "SR_TAD_1",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1988-5678901-5",
+   "name_en": "Omar Rashid Al Nuaimi",
+   "name_ar": "عمر راشد النعيمي",
+   "trade_license_no": "UAQ-TL-200871",
+   "establishment_name": "Golden Sands Events LLC",
+   "nationality": "UAE",
+   "mobile": "0505678901"
+  },
+  "application_data": {
+   "trade_license_no": "UAQ-TL-200871",
+   "event_name_en": "Winter Family Fun Days",
+   "event_category": "Family entertainment",
+   "venue_name": "UAQ Marina Hall",
+   "venue_location": "UAQ Marina Hall, Corniche Road",
+   "start_date": "2026-11-20",
+   "end_date": "2026-11-22",
+   "daily_start_time": "16:00",
+   "daily_end_time": "23:00",
+   "ticketed": "yes"
+  },
+  "attachments": [
+   {
+    "attachment_id": "TAD1-01-A1",
+    "slot_role": "EMIRATES_ID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39696,
+    "sha256": "f5c4eadc500b17f2bc1bb9a8241b7803480700a25f37bb765e79585c8b505feb",
+    "file": "documents/TAD1-01/emirates_id.pdf"
+   },
+   {
+    "attachment_id": "TAD1-01-A2",
+    "slot_role": "PASSPORT",
+    "file_name": "passport.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 34245,
+    "sha256": "623c268b61717df6964effc8393f48cceca9e6583430a4639da949ef061d7244",
+    "file": "documents/TAD1-01/passport.pdf"
+   },
+   {
+    "attachment_id": "TAD1-01-A3",
+    "slot_role": "VENUE_RENTAL_AGREEMENT",
+    "file_name": "venue_rental.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33753,
+    "sha256": "498a867808e99ec40b6938548ec270cdacb85d715197425c44d10f5334288e65",
+    "file": "documents/TAD1-01/venue_rental.pdf"
+   },
+   {
+    "attachment_id": "TAD1-01-A4",
+    "slot_role": "TRADE_LICENSE_COPY",
+    "file_name": "trade_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43481,
+    "sha256": "b7ee61ce185e36843b52d75114710acb6806ad262c10df1c8af2111ca6795e72",
+    "file": "documents/TAD1-01/trade_license.pdf"
+   },
+   {
+    "attachment_id": "TAD1-01-A5",
+    "slot_role": "CAMERA_SETUP_CONTRACT",
+    "file_name": "cctv_contract.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33906,
+    "sha256": "b8fe5f03239044c9e577974d83d4edff23db6231d93f47a78f8c5686c38866b2",
+    "file": "documents/TAD1-01/cctv_contract.pdf"
+   },
+   {
+    "attachment_id": "TAD1-01-A6",
+    "slot_role": "INSURANCE_DOCUMENT",
+    "file_name": "insurance.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33463,
+    "sha256": "565127d990777d95772171bcd3e1228447139e95ac315bf15c3e07ddf84762c5",
+    "file": "documents/TAD1-01/insurance.pdf"
+   }
+  ]
+ }
+}

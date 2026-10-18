@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: idp-common
+Version: 1.0.0
+Summary: Shared platform library for the UAQ IDP micro-services (config, db, OAuth2, tracing, agent runtime, rule DSL)
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.110
+Requires-Dist: uvicorn[standard]>=0.29
+Requires-Dist: pydantic>=2.6
+Requires-Dist: pydantic-settings>=2.2
+Requires-Dist: sqlalchemy[asyncio]>=2.0.29
+Requires-Dist: asyncpg>=0.29
+Requires-Dist: httpx>=0.27
+Requires-Dist: pyjwt[crypto]>=2.8
+Requires-Dist: cryptography>=42
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: prometheus-client>=0.20
+Requires-Dist: orjson>=3.9
+Provides-Extra: s3
+Requires-Dist: minio>=7.2; extra == "s3"

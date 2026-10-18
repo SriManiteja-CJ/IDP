@@ -1,0 +1,40 @@
+# Platform-level extensions to the BRD global rules, added as SDF data (no code change).
+# G32 / G33 validate the application payload itself (BRD 10.2 input schema) before document checks.
+global_rules:
+  - rule_id: G32
+    class: C1
+    condition: Every mandatory application field of the service is present and has the declared type (BRD 10.2 application_data)
+    on_fail: RETURN
+    error_code: E-C1-004
+    business_rule: "FR-001"
+    implementation: builtin
+    active: true
+  - rule_id: G33
+    class: C7
+    condition: The applicant type (Individual / Establishment) is eligible for the service (BRD 10.3 applicant_types)
+    on_fail: REJECT
+    error_code: E-C7-045
+    business_rule: "10.3"
+    implementation: builtin
+    active: true
+
+# Curated title aliases used by the lexical classifier (in addition to the ones derived from the type name).
+doc_types:
+  DT-EID: {aliases: [Emirates ID, Emirates ID Card, Identity Card, بطاقة الهوية]}
+  DT-VEH-OWN: {aliases: [Mulkiya, Vehicle Registration Card, Vehicle Ownership]}
+  DT-CCTV-CONTRACT: {aliases: [CCTV Installation Contract, CCTV Contract, Camera Installation Contract]}
+  DT-TL: {aliases: [Trade License, Trade Licence, Commercial License, Professional License]}
+  DT-EVENT-INSURANCE: {aliases: [Event Insurance Policy, Public Liability Insurance]}
+  DT-VENUE-RENTAL: {aliases: [Venue Rental Agreement, Venue Booking Agreement]}
+  DT-NOC-UTIL: {aliases: [Electricity and Water NOC, FEWA NOC, Etihad WE NOC]}
+  DT-NOC-ETISALAT: {aliases: [Etisalat NOC, e& NOC]}
+  DT-TANK-LETTER: {aliases: [Vehicle Tank Capacity Letter, Tank Capacity Certificate]}
+  DT-LEVEL-CERT: {aliases: [Land Levelling Certificate, Land Leveling Certificate]}
+
+error_codes:
+  - error_code: E-C1-004
+    title: Application data missing or invalid
+    default_outcome: RETURN
+    audience: Applicant
+    message_en: "Please complete the following application information: {fields}."
+    message_ar: "يرجى استكمال بيانات الطلب التالية: {fields}."

@@ -1,0 +1,56 @@
+{
+ "case_id": "SRV02-01",
+ "title": "Truck parking - all checks pass",
+ "service_id": "SRV_02",
+ "tags": [
+  "TC-007",
+  "TC-016",
+  "TC-031",
+  "FR-013"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "SRV_02-R01",
+   "SRV_02-R02",
+   "SRV_02-R03",
+   "G13",
+   "G21"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRV02-01",
+  "service_id": "SRV_02",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 41235",
+   "parking_area": 2,
+   "reservation_period": "6 months"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV02-01-A1",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41327,
+    "sha256": "3b77b9f4f0c17d0cc6e1141de41c07bc4d4f7acfae1e2aefb924e6290836eefe",
+    "file": "documents/SRV02-01/mulkiya.pdf"
+   }
+  ],
+  "callback_url": "http://localhost:8006/v1/webhooks/digital-uaq"
+ }
+}

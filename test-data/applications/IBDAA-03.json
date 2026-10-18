@@ -1,0 +1,54 @@
+{
+ "case_id": "IBDAA-03",
+ "title": "Ibdaa licence - non-Arab resident -> REJECT recommended",
+ "service_id": "ECO-IBDAA",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REJECT",
+  "fail": [
+   "ECO-IBDAA-R01"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-IBDAA-03",
+  "service_id": "ECO-IBDAA",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1990-3456789-3",
+   "name_en": "Ahmed Yousef Khan",
+   "name_ar": "أحمد يوسف خان",
+   "date_of_birth": "1990-09-21",
+   "nationality": "Pakistan",
+   "mobile": "0553456789"
+  },
+  "application_data": {
+   "trade_name_keywords": "handmade gifts",
+   "main_activity": "Online sale of perfumes",
+   "trade_name": "Khan Perfumes Online",
+   "activities": "Home-based handicrafts",
+   "license_email": "sara@example.ae",
+   "social_media_site": "instagram.com/sarahandmade",
+   "region": "Al Salamah",
+   "address": "Villa 12, Street 4",
+   "map_address": "Al Salamah, UAQ",
+   "map_location": "25.52,55.60",
+   "terms_accepted": "yes"
+  },
+  "attachments": [
+   {
+    "attachment_id": "IBDAA-03-A1",
+    "slot_role": "APPLICANT_EID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39328,
+    "sha256": "a7af6da0af5f68d294a2c87fa4fa42d031172397a514a33e04a4e0227b2657b7",
+    "file": "documents/IBDAA-03/emirates_id.pdf"
+   }
+  ]
+ }
+}

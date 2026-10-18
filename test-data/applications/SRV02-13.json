@@ -1,0 +1,45 @@
+{
+ "case_id": "SRV02-13",
+ "title": "Same request_id resubmitted -> idempotent",
+ "service_id": "SRV_02",
+ "tags": [
+  "TC-013"
+ ],
+ "notes": "Submitted twice by the e2e test with the same request_id; second call must return the first application.",
+ "expect": {
+  "decision": "ANY",
+  "idempotency_of": "SRV02-01"
+ },
+ "application": {
+  "request_id": "DUAQ-SRV02-13",
+  "service_id": "SRV_02",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "vehicle_plate": "UAQ 41235",
+   "parking_area": 2,
+   "reservation_period": "6 months"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRV02-13-A1",
+    "slot_role": "VEHICLE_OWNERSHIP",
+    "file_name": "mulkiya.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 41327,
+    "sha256": "1791b94c3788751f6728bc236463af7a63282c85b17b40c5c7090783432e726e",
+    "file": "documents/SRV02-13/mulkiya.pdf"
+   }
+  ]
+ }
+}
