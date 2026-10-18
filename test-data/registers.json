@@ -36,6 +36,11 @@
     "license_no": "UAQ-TL-300777",
     "status": "active",
     "grade": "A"
+   },
+   "UAQ-TL-300940": {
+    "license_no": "UAQ-TL-300940",
+    "status": "active",
+    "grade": "A"
    }
   },
   "consultants": {
@@ -117,6 +122,15 @@
     "members": [
      "Khalid Saeed Al Ketbi"
     ]
+   },
+   "UAQ-TL-300940": {
+    "license_no": "UAQ-TL-300940",
+    "trade_name_en": "Al Waha Building Contracting LLC",
+    "status": "active",
+    "expiry_date": "2027-06-30",
+    "members": [
+     "Rashed Obaid Al Mazrouei"
+    ]
    }
   },
   "trade_names": {
@@ -143,6 +157,10 @@
    "Sea Breeze Water Supply Est.": {
     "status": "licensed",
     "license_no": "UAQ-TL-500611"
+   },
+   "Al Waha Building Contracting LLC": {
+    "status": "licensed",
+    "license_no": "UAQ-TL-300940"
    },
    "Desert Pearl Trading": {
     "status": "reserved"
@@ -174,9 +192,9 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "3b77b9f4f0c17d0cc6e1141de41c07bc4d4f7acfae1e2aefb924e6290836eefe",
-    "1791b94c3788751f6728bc236463af7a63282c85b17b40c5c7090783432e726e",
-    "c0003978628fabea14358a6c49539354a08808d560d1ec77efb490ed9fa162ed"
+    "4b539b1db382eaeb8d31e50be8c7c9136aaa225b550d48797a0b3eeab3954646",
+    "ffb103f31e203b60548e590ed322cacc00ebf3cad7c8bf39c20f4f0e3251b47d",
+    "202fb345089fa1ba840f3b5e128a5e526cb327c4fa80768e5d1facc2c73e5152"
    ],
    "anchor": "0xe68819c8a2d8e67dde27de1e688e4d0ead87a91a",
    "issuer": "MOI"
@@ -189,7 +207,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "9d20f15caaf6adc3cafee3040ebc30ce1b9507a4a83bdc423b68444772150250"
+    "a7491b3d21c472581cf99e1794318ed19db5835a6ccba8215fc30901fc1dccfa"
    ],
    "anchor": "0xeb86bba168df1c555e22d0f935dfe8dc98f10eb9",
    "issuer": "MOI"
@@ -202,7 +220,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "b5e4f2ac4e3a03a54c5efc698367a43657f733ec78feac727011b96fbbe59e53"
+    "eb9283f04614507d12b8091a5eb83446614bb4ecadc2fe00b496aae515bc886f"
    ],
    "anchor": "0x0eef5b07ebabfec93c2e25328c83ef43d2d5e5ad",
    "issuer": "MOI"
@@ -215,7 +233,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "40496764f53774f6f92611f6621befd9349345c4af1e4e713275bf63bbd845b8"
+    "03f63083a81d563ce9929b2090aeeaaac9be2ac60c0ac374d34804d923e21874"
    ],
    "anchor": "0x5d9f92f10ba4d968749d83f36588a1981f1ab144",
    "issuer": "MOI"
@@ -228,8 +246,8 @@
     "trade_name_en": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "309c61830312591770c2b9ffb9dd13a217f2798e2da7462b4a2916881a985157",
-    "eaf642cd3d1bc0fae1f002268935505ccd0fce60162b4e1160549eae009bfb33"
+    "1ac8c1e0a5104714568ef41771b20fd654f0652af1c549848e51959d12890d5b",
+    "a65bfa060c7c937f7420848ac04e1da83fc1aba176cc32dcdaab57b743ece215"
    ],
    "anchor": "0x9005873a142a3efea6ed48ea4933bacf0fb08c2c",
    "document_date": "2025-06-30",
@@ -244,7 +262,7 @@
     "owner_name": "Al Nour Trucking Transport"
    },
    "sha256_list": [
-    "5aa90ce6ed48a448cfa8439e18a6d12a10e57689373432c1b82dd10d6b4fbb4c"
+    "8445669ee3a3ce066f41bf31fdb60cda32391ed61321ae1d2e7ccb305c437012"
    ],
    "anchor": "0xf6ac01919909bb5b46e17b9c91849b9b664222b7",
    "issuer": "MOI"
@@ -257,7 +275,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "e79734864cdc6c48c03287be2a96d6c77190b9be9bb85aeaeaf5f8d0128be00a"
+    "acce786a0a1cfb78cbc103bac0eb3b353bcba04b48b017660dad4d2c66ef92a6"
    ],
    "anchor": "0x09556d7ab6a8e07e3e355317991e9353ea7917e2",
    "issuer": "MOI"
@@ -270,7 +288,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "63c2efd841a14fc3a505203bf7a5a47fdb90ca1041aba2932686e4dc774d9d84"
+    "d3fbb4cee7e8f5d0047d555b2675516dc508dc6f41f756fd1cda33425183cf43"
    ],
    "anchor": "0x4b5e17f76f1004701daedd75adb9b4bf84906f2c",
    "issuer": "MOI"
@@ -283,7 +301,7 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "de4f7b463430e332c138d425f89f5817be6920c7ed6893b62c1eb972395ab7af"
+    "4ad50777660fea5de78c0bccffe1a671f07849fa92024591fc0887fd99f170f9"
    ],
    "anchor": "0x26738361e821fe0d398085592b3cdea94e4f3294",
    "issuer": "MOI"
@@ -295,22 +313,30 @@
     "parcel_id": "410-22-0087"
    },
    "sha256_list": [
-    "e96464d2ccba6cad4ddb72569fd8e55d536a8a137f3771973356d20fd539f65f",
-    "9d8d35fe9e6c76399c149462f0363fce9d8f934355b479edbb6c041ff50cf74b",
-    "d3cd5f367d15ed5abe67deb61d40841fa01e4d7de0ed840f42147b650bf06834",
-    "6b91eae24b0c10d01c187b477a798f0832f6a79c783ad549e9d24cbefd5fbd8d",
-    "7d8a0f1f3f4fa6ad012e625b8d12f83c0e3b34cf3589e606611d32036069c71a",
-    "920712c00e4132f15ad3ea096c06abf94701501d9b66c5eb7d6182e4bd117262",
-    "2146823565461e9674731578c8227c547fcf5fa1046eebe4a0a0725b6433ea8b",
-    "9fdf2f4d151a4a2bc607f48e65c9f0adaef0838f51ed7ac40bac0ab4564d2150",
-    "6a77c88e6abe743df7afb898458f65b61c4b81bbe74eb8099167677318d9231f",
-    "06eadc197e9f952687189347a0132041e8744df2f51bca908570c2b67ce14276",
-    "26c3067ee1bf3378a0f38d089f07ccfc03766b1fe899fe577191781b9e571053",
-    "f19bbb29a25d594af86ce902e2ecd78d862e289de56a09912e9c4879b3bea1e8",
-    "75ecc4d45db15e777f8b3084dd3a75072f7f8f6421252bc9df45e0b9a88468c8",
-    "f5ccd2be750d0d212344242caf123fe1f37ef24b6460ac21e95f6ef01ad89807",
-    "f7ecfa02763269fdece7a34d7244de9f3d74d7f34da87977c5822efb4c63345b",
-    "6d279e83a376cf2ebfc609e9ce791ec9ba6eabefc41321c5d6972d02f104ca13"
+    "405ed85073ff8f0b9da2f0cfeb9973298d44bf9650b053c1063b360fe6320fd3",
+    "9fc443ea62d54307b738396e48727df95f0042265f4fd2f5234b55722f700d37",
+    "eedbc4cb256b487dbac44b058e73b15344fd3aa9bb1df9edeb48d14542c7d4f9",
+    "9114640874ccc9a1bc859df25d0d6ac1b692c922796c7e74ee7d8186ea1d8016",
+    "9ece2a40baebda4a34dd71ae2f98fa77aff69f7444ba7086c6a964fd7a1864d0",
+    "3b876f8b2b0191018e9cf4011e590600f8be354c4847e79ef6651ecddf9fb56d",
+    "d8d45cbc3670f425d2490c3ea53e6b056ec9792e8191360193ed6e54b62edb88",
+    "bdcc10c46a0a1e9e61144138d307311d5daef1cad2227cc0fbc2f154d6ac2cf4",
+    "110f4c14a8c7f3459d7521d2612df1bbc646a20fcb2bec4b37874be4d1deea3d",
+    "6f734be02d1e0c6a27edc6db7d4852938f8caf7b12c9bcc2483928bf2f02f7b2",
+    "84f1922117d34cdcb183f8bd60bda68472e8f003ce4ab4e27611f1fcdf43e1d4",
+    "c30459537caec911ad1df42dbc69915e162edabd439cca879d30039f50cd3b61",
+    "aa5f56be87940dd364e65a5bde2393ae63550f463dd32c3210cf839e2f42e540",
+    "3f8352078b0040677176350bd20ceb654a14b14d9f166786c1eda143ff95a9e4",
+    "042df3a0ead362bf5aed4e3f35b0379a6c07611c89c09f1b1c1f4e3b127103b8",
+    "84c10db0d302df9cf014547ac7d19a1567d333f4c0b867c35eb3e5d25ea28fdb",
+    "1afbaba93151f29f05fb3cf394e0795c50996b5baeca5d3ece8d198611e66428",
+    "cf5d666b1e7bd6a874df8e4d193e794dc29de52c65d9a6fa59e71f84b278efb8",
+    "fc85f62a0ffb7a9053701984076972269965a4e61e04c0c04e4cefac8b5d1cd7",
+    "84a08f654b5ca8a313b8ab043625fbcaa1a78849fe8a90e2531171ca066e8979",
+    "d3a61fdef564ccf8ccac0fc4020124c920c3c99b073439c0148946f4a8878998",
+    "6bc8418f648d314af25149cff8c3cf2f4cf631d98e9c677858878268ae28a288",
+    "b8de869ce939d3541a71a3dbaca9a91257a67673bfd9a7000669b01a4eb8d088",
+    "e37dc9ea49bfa47b330ff6255da0ee193c3f67287e1a5429c1cf61d8d59db157"
    ],
    "anchor": "0xb22d9a4604e4cf79e1e9239cb0aafa3a70173179",
    "issuer": "UAQ Urban Planning Department"
@@ -323,7 +349,7 @@
     "owner_name": "Sea Breeze Water Supply Est."
    },
    "sha256_list": [
-    "99a2508cbd76d46204a1c57e47e62ca0e72861fda9886355c979896912bdf7ae"
+    "79a7d522ab2759853e72a3be81352423007ebb8d5cc7c4cd46689ec6f392611d"
    ],
    "anchor": "0x8afcab7c9bf360248cf3a39819180d37a31a2c65",
    "issuer": "MOI"
@@ -336,7 +362,7 @@
     "owner_name": "Sea Breeze Water Supply Est."
    },
    "sha256_list": [
-    "54a4ce25d607a4d50ed136071582c1208bf5e004b704205c30319190917289e5"
+    "230ab631879cf165769ec72168d2f7bb58a77dfad6a4ca51817786908fae3f99"
    ],
    "anchor": "0x7a38d9dd4656e7af4c36ee56d912921f55141422",
    "issuer": "MOI"
@@ -349,7 +375,7 @@
     "owner_name": "Sea Breeze Water Supply Est."
    },
    "sha256_list": [
-    "841582d586b4eed4a70d536d6eb27a76fb7165d308d30e07367bdd8cfd188ddd"
+    "e0b140f745d88bf783577291653f994486a26b35df77f1e1267842ae50e361d9"
    ],
    "anchor": "0x440b6ca99f6b6e1e2c6615627fc56a259cbe36db",
    "issuer": "MOI"
@@ -361,7 +387,7 @@
     "noc_no": "CD-NOC-BP02-01"
    },
    "sha256_list": [
-    "b848810fce5745ddb5690c78fa106cff930daf46733977f7bf99c478db069b6f"
+    "cb5f56c48ebe73735553cb28f68d85e946fdc8a33312167e99db33d77aefc712"
    ],
    "anchor": "0x06f744ca1026fe613f75952e524a3024405c759f",
    "issuer": "UAQ Civil Defence (Ministry of Interior)"
@@ -373,7 +399,7 @@
     "noc_no": "CD-NOC-BP02-02"
    },
    "sha256_list": [
-    "76614837da1c3b6b5fe71da5390b0dd1d71b8346df901a39cc19f2078dc60faa"
+    "c4d2d2852506b86259c96b6d6259c21d436914a9c50e37ad68ca9649436756a8"
    ],
    "anchor": "0xd070226c14902586d4b86e0530124761ed53c478",
    "issuer": "UAQ Civil Defence (Ministry of Interior)"
@@ -386,10 +412,13 @@
     "trade_name_en": "Golden Sands Events LLC"
    },
    "sha256_list": [
-    "b7ee61ce185e36843b52d75114710acb6806ad262c10df1c8af2111ca6795e72",
-    "b5d725cdb98ccf5a0e2b104b1ee1a7ca939c4eec46238ebf316d889ae4367486",
-    "9f902281851117058f5ed7656505901a58d322edf7760fea63b59e8eb80003ca",
-    "cab2a73a7f9b27e614e6fcdf2a6d771166d167de4d673cccd3b01fc54910c2fa"
+    "bddb8a66eea50ce0c13691029f8428599081a5a197e7f4781417d4c1b9110a5e",
+    "b2b93286bea8cb260d695715491617747e80257f291cf36b1f3f25269e79b96a",
+    "c868b15cf39e78b104351edac6c0618691f85a6e2d623a6098a3eb0798c69d4d",
+    "4919064c914f0daf9bd91b0395c305ef90996eed8a73ae45141f3c983cbbe6ff",
+    "a547b6255d8ddf58f7cd6518139677a7c0a728b11db5e2a9b161d80d0d0eb13f",
+    "bde932609bef9504ef10fc037247270d0b878a6dd48de324adc52495ab6344a5",
+    "77c1415f1319613c748fe1e86a7651b358ef834a72313efeb3b647b9c5f68d4f"
    ],
    "anchor": "0x4c4ce347ac455c5a3f953779b15684a4e36b3e07",
    "document_date": "2025-06-30",
@@ -404,8 +433,9 @@
     "trade_name_en": "Coastal Interlock & Landscaping Est."
    },
    "sha256_list": [
-    "9dd742a6622f916bfa8a889f5ebad0c04724f643c76dc3631857499c2d2525b2",
-    "0d05ffbeb9d51726f11a23b140962a53ae4579d40141deb3d4128c64c338604c"
+    "4df5c51c97dd88ce47e923d607464b11cf2ba77a8d6bedf890802da5fb4584b2",
+    "4039bb838788eadc50f3736df1e26b4188f081f8445841d44941886f1ea5a478",
+    "32b98f6c7d88b7c31781356f0de5f339ab0d9f104e20a099e58209cfb8e2cd04"
    ],
    "anchor": "0x3347b364cfd45e237ea42fae2edf1b11c1d6f189",
    "document_date": "2025-06-30",
@@ -420,7 +450,7 @@
     "trade_name_en": "Al Bayan Engineering Consultants"
    },
    "sha256_list": [
-    "7773748750f5f9023b7213648d2e409d426fc1a39ce929222c7a8ea1a62dc276"
+    "edc4bb76daff9a5385fc5c0ce9432fc62ad8e7d9a38386fef92d57374d99843c"
    ],
    "anchor": "0x81186b85b152753d5c738cd258af4b609c67ce9e",
    "document_date": "2025-06-30",
@@ -435,8 +465,8 @@
     "trade_name_en": "Bin Rashid Demolition Contracting"
    },
    "sha256_list": [
-    "512a2f06a4c565ee040fa5231919673b9a11c2452b3ff17153f6f6770807bcbc",
-    "5d8aa364a3be432c22933f40fe6b63fb6ae14b4ee508eba8734a75832cfac411"
+    "27fd852396c08c00b549ec3aa3bd4182a8e8693dc7ac8dce8b9f0fbc722e7cbe",
+    "689373fa702ed870371ea26a9aecc2ee384b6e055964e3e0e158a558d6fc9524"
    ],
    "anchor": "0x8621a555805eaa321bd81e2434811f9511915acd",
    "document_date": "2025-06-30",
@@ -450,7 +480,7 @@
     "noc_no": "CD-BD01-01"
    },
    "sha256_list": [
-    "bf5c90a92758f7e874b8b2d78e7417638056b8b3960bf35a7ad54ea8216cbc99"
+    "91962fc1210fd9a49d3b3050c88b523b68eb4070b4e136729e18c4032a935466"
    ],
    "anchor": "0xd56e0d83ab44548ffac2c7e65dfed603cb4f3951",
    "issuer": "UAQ Civil Defence (Ministry of Interior)"
@@ -462,7 +492,7 @@
     "noc_no": "ET-BD01-01"
    },
    "sha256_list": [
-    "ca25078aa46c85b0c50b92b4d748ead79a4cb2bc1e5487188cb51502a71c25af"
+    "8014dcc88ee6d2b6f74d1f1f8282528146b790aaa7b598051b9119fbdc5a887f"
    ],
    "anchor": "0x7a3243683874f1260fd8eab2d19961f436b8ecda",
    "issuer": "e& (Etisalat)"
@@ -474,7 +504,7 @@
     "noc_no": "EW-BD01-01"
    },
    "sha256_list": [
-    "eea85873c8365796aaeed3be4b0c005e58d126b14b9fb7e4f67fd14a733bcba0"
+    "544b99d0fe887934b95a011276c3ab4099655508e3828688d36559f5683fce45"
    ],
    "anchor": "0xe77488407b4e71945db7888b01ab9ba3eaab28d4",
    "issuer": "Etihad Water & Electricity (formerly FEWA)"
@@ -486,7 +516,7 @@
     "noc_no": "CD-BD01-02"
    },
    "sha256_list": [
-    "7c95a42a4dc222a54688d5d373fe26ba7a80e44651be52d4802209bed454f63d"
+    "c9b93e9959c945230590438eda1c895322be3c33934de55e0a80498562f67dc0"
    ],
    "anchor": "0x5e4ae5abcfc9be5e18aeecb68fe5db7bd3bd39db",
    "issuer": "UAQ Civil Defence (Ministry of Interior)"
@@ -498,7 +528,7 @@
     "noc_no": "ET-BD01-02"
    },
    "sha256_list": [
-    "aba97d3234f024f9ca26bac58f5adff670729f0d3b6ac0dac6cf3405d88a2383"
+    "82cd5a113a4f7e5f558860617319b3d3f476dd837b5a669a5edf4c4bd3f55796"
    ],
    "anchor": "0x0d8ad36c8e4c502cf9e0b01441191feb08ffc4f7",
    "issuer": "e& (Etisalat)"
@@ -510,7 +540,7 @@
     "noc_no": "EW-BD01-02"
    },
    "sha256_list": [
-    "cbc8cd48a39703a57c920a8d262f89a3d444a5fe69246566239b67f05038dc3b"
+    "1cf354417d7a80b2e7bf3dfc0949529a7a30765d5639b378759648e17fecca9c"
    ],
    "anchor": "0x6696fd486efe76a86f139a2915dc960c00df87e1",
    "issuer": "Etihad Water & Electricity (formerly FEWA)"
@@ -523,10 +553,225 @@
     "owner_name": "Al Noor Transport LLC"
    },
    "sha256_list": [
-    "046a0f56dacc660ed20a6514e183e2111dbef4eae83ab5f12835ffb7e2c64a8c"
+    "f21f4db8f2ef09e07915901575aa80976c62dd3c04d01a435501c6a562b3c567"
    ],
    "anchor": "0xdee92b7cd3d79f8ef7d70760b9b4172646879a7c",
    "issuer": "MOI"
+  },
+  "CD-DP01-01": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-DP01-01"
+   },
+   "sha256_list": [
+    "f74ce2f26cea1f4cf06f6e2243db7270c3920aef3718d95afbbd50b9af87f5a9"
+   ],
+   "anchor": "0xdcc5dece827937e47c91f6f5e3e02d85303852fd",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "UAQ-TL-300940": {
+   "doc_type_id": "DT-TL",
+   "status": "active",
+   "profile": {
+    "license_no": "UAQ-TL-300940",
+    "trade_name_en": "Al Waha Building Contracting LLC"
+   },
+   "sha256_list": [
+    "0b341568c435786b0d67286af8a8452a918b0ade41058324f8ede30bd85389b6",
+    "de1e4f9c690112c7a6083c0eabf432a6e948823d138f3d63af1b5eba075c2201",
+    "503d0d9fa8704edc286a7d89aa4b7b499e13d09e8e9d8db73f301c9f2652c233",
+    "5459ed2a3b8ee5127b5457a3d41388772d372cad022d3b914c29099161e46a71",
+    "6a0bb7f13f64f7c4bba9273bc2d5a2b15b7ad5346b8b4ab22d7cc7b4fdbf7cca",
+    "7f1a50fa3e53a9dc25c5b645bd06ad710d71eb8ce6ae11040cb16028f0104cea",
+    "2e7caf2628f8a25372a78e81595163557179803160858a494b5ffc6246481546"
+   ],
+   "anchor": "0x17b646a99bcd4ca504c2e0a4cca6198644c5f13a",
+   "document_date": "2025-06-30",
+   "expiry_date": "2027-06-30",
+   "issuer": "UAQ DED"
+  },
+  "CD-DP01-02": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-DP01-02"
+   },
+   "sha256_list": [
+    "3c408e11391638cc77715fe5005d6462f8fede6bd7b9ce66975602e0de914527"
+   ],
+   "anchor": "0xc7aee2e57f1ebfb499598b182147cbb0281d6fc4",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "CD-DP01-03": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-DP01-03"
+   },
+   "sha256_list": [
+    "a5c5c25cae5deefbbf27f374fc001100415fd1872abce946ab8c9bf0782cfc68"
+   ],
+   "anchor": "0x4fdc878b4d3c9f8db5845929c6057f401de6b31e",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "ET-SRE06-01": {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "status": "active",
+   "profile": {
+    "noc_no": "ET-SRE06-01"
+   },
+   "sha256_list": [
+    "25244ca456e4ea645a2b67a97c927b5d52beae6d656daf49af669aa769237d4e"
+   ],
+   "anchor": "0xb1672c622cdf86728149d50391cf5aed779611e1",
+   "issuer": "e& (Etisalat)"
+  },
+  "EW-SRE06-01": {
+   "doc_type_id": "DT-NOC-UTIL",
+   "status": "active",
+   "profile": {
+    "noc_no": "EW-SRE06-01"
+   },
+   "sha256_list": [
+    "0b6f2e488eabaed14768acd5fd34252d027267255041aef0cf61ace1333d3692"
+   ],
+   "anchor": "0x8aaf3c56cc09d97ee8d164d752fcb6aa63f414e6",
+   "issuer": "Etihad Water & Electricity (formerly FEWA)"
+  },
+  "UPD-SRE06-01": {
+   "doc_type_id": "DT-NOC-UPD",
+   "status": "active",
+   "profile": {
+    "noc_no": "UPD-SRE06-01"
+   },
+   "sha256_list": [
+    "c157686d5f7a5115f68e388a78479ec5fb0a0ab2f0a7dd0b2abfcab1016abdb1"
+   ],
+   "anchor": "0x72984fe00543dc5c7401ad08de606ea5b6c5dada",
+   "issuer": "UAQ Urban Planning Department"
+  },
+  "CD-SRE06-01": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-SRE06-01"
+   },
+   "sha256_list": [
+    "f0ad76dd980036bb91f81f2b996e389c2493cde153ccad9fc11e8ccc007f686e"
+   ],
+   "anchor": "0x519db8c6ea464322347e1db3400653825634b179",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "BP-2025-001234": {
+   "doc_type_id": "DT-STR-INSP",
+   "status": "active",
+   "profile": {
+    "permit_no": "BP-2025-001234"
+   },
+   "sha256_list": [
+    "134970a5f24cc941eccd0eaeafbcaefc624ca0f60c9f672b94ef273f93d9ab72",
+    "f9dc472b30653003484fcbb9be75b4089b65150531213bbe694aa749656675b3",
+    "e35d0e44fff9617d8e72d78188816deac2d4e4cebf72d6ca4f761407e25fa806"
+   ],
+   "anchor": "0x9e171aa007d75b06fa0e8e8a4d7e6e26c28ebfb9",
+   "issuer": "UAQ Municipality"
+  },
+  "ET-SRE06-02": {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "status": "active",
+   "profile": {
+    "noc_no": "ET-SRE06-02"
+   },
+   "sha256_list": [
+    "bf184d5cf16d694bb08bde0562338baa6f0f6efba174e45c94cd1bc27bb21852"
+   ],
+   "anchor": "0xff3d176833403275e0d9c30e50e8c126c2f66d8c",
+   "issuer": "e& (Etisalat)"
+  },
+  "EW-SRE06-02": {
+   "doc_type_id": "DT-NOC-UTIL",
+   "status": "active",
+   "profile": {
+    "noc_no": "EW-SRE06-02"
+   },
+   "sha256_list": [
+    "b623283946023dbf137f6a27abfe8b0ad157ce77b176907fc4244fe85f347373"
+   ],
+   "anchor": "0x56492fc82cfb68f704ddd8d57daa9e2b6f5216bb",
+   "issuer": "Etihad Water & Electricity (formerly FEWA)"
+  },
+  "UPD-SRE06-02": {
+   "doc_type_id": "DT-NOC-UPD",
+   "status": "active",
+   "profile": {
+    "noc_no": "UPD-SRE06-02"
+   },
+   "sha256_list": [
+    "10e784947481d8022f8a3822ed0d7e684b9564ff13553a80184a12c14a75ce8b"
+   ],
+   "anchor": "0x9325f7bf901abcf82798c5c1e9cc0f112d0f81ca",
+   "issuer": "UAQ Urban Planning Department"
+  },
+  "CD-SRE06-02": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-SRE06-02"
+   },
+   "sha256_list": [
+    "3f16420f8dcd12e03e45dfc63c1396ffb5f560e5141e3bcaacbb43cb289d7deb"
+   ],
+   "anchor": "0xf93deac54cd079a7f2a565977ed106bf68cca746",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
+  },
+  "ET-SRE06-03": {
+   "doc_type_id": "DT-NOC-ETISALAT",
+   "status": "active",
+   "profile": {
+    "noc_no": "ET-SRE06-03"
+   },
+   "sha256_list": [
+    "9e9a60228366f3ec401442654eb07a7d969bad1588c163b35c00760a8f0a0126"
+   ],
+   "anchor": "0x828b2a1cf48516a13aa2b5e79c347299bca5f0b9",
+   "issuer": "e& (Etisalat)"
+  },
+  "EW-SRE06-03": {
+   "doc_type_id": "DT-NOC-UTIL",
+   "status": "active",
+   "profile": {
+    "noc_no": "EW-SRE06-03"
+   },
+   "sha256_list": [
+    "49a8ae96d4438c9eaa623f477bde07fc86196639eeb3cbcfee7b66f5a53c32c8"
+   ],
+   "anchor": "0x2d82c2f18a78fc73534af6a6f61482ea8e7876aa",
+   "issuer": "Etihad Water & Electricity (formerly FEWA)"
+  },
+  "UPD-SRE06-03": {
+   "doc_type_id": "DT-NOC-UPD",
+   "status": "active",
+   "profile": {
+    "noc_no": "UPD-SRE06-03"
+   },
+   "sha256_list": [
+    "3466d55728e0615fd41069d58643eb95362f0396733b9bcc335477391dd81718"
+   ],
+   "anchor": "0x5469c6a6a05e7797ee8e96e09a702581baadeefa",
+   "issuer": "UAQ Urban Planning Department"
+  },
+  "CD-SRE06-03": {
+   "doc_type_id": "DT-NOC-CD",
+   "status": "active",
+   "profile": {
+    "noc_no": "CD-SRE06-03"
+   },
+   "sha256_list": [
+    "1183377e3b7c318eca3416b32c3ffeb05f98f182e5988b7c72b9134fe0d24999"
+   ],
+   "anchor": "0x1d8460e390bcdc6bb9234d1804e5604acd92a82a",
+   "issuer": "UAQ Civil Defence (Ministry of Interior)"
   }
  }
 }

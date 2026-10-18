@@ -1,0 +1,73 @@
+{
+ "case_id": "BP04-02",
+ "title": "Swimming-pool permit - applicant is not the site-plan owner -> REJECT (R04)",
+ "service_id": "BP04",
+ "tags": [
+  "TC-022"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REJECT",
+  "fail": [
+   "BP04-R04"
+  ],
+  "pass": [
+   "BP04-R02",
+   "BP04-R03"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-BP04-02",
+  "service_id": "BP04",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1990-3456789-3",
+   "name_en": "Ahmed Yousef Khan",
+   "name_ar": "أحمد يوسف خان",
+   "date_of_birth": "1990-09-21",
+   "nationality": "Pakistan",
+   "mobile": "0553456789"
+  },
+  "application_data": {
+   "building_permit_type": "addition",
+   "building_usage": "Residential",
+   "building_ratio": 5,
+   "built_up_area_m2": 50,
+   "building_permit_no": "BP-2025-001234",
+   "pool_dimensions_m": 10,
+   "pool_area_m2": 50,
+   "contractor_tl_no": "UAQ-TL-300940"
+  },
+  "attachments": [
+   {
+    "attachment_id": "BP04-02-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42455,
+    "sha256": "2e7caf2628f8a25372a78e81595163557179803160858a494b5ffc6246481546",
+    "file": "documents/BP04-02/contractor_license.pdf"
+   },
+   {
+    "attachment_id": "BP04-02-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "b8de869ce939d3541a71a3dbaca9a91257a67673bfd9a7000669b01a4eb8d088",
+    "file": "documents/BP04-02/site_plan.pdf"
+   },
+   {
+    "attachment_id": "BP04-02-A3",
+    "slot_role": "PROPOSED_SKETCH",
+    "file_name": "sketch.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 32247,
+    "sha256": "425f9ceb49b874e71e39faf7a80c3a16f6c3c98c5f08d379586f602c4f6707f0",
+    "file": "documents/BP04-02/sketch.pdf"
+   }
+  ]
+ }
+}

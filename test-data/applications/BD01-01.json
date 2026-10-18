@@ -45,7 +45,7 @@
     "file_name": "demolition_contractor.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 42679,
-    "sha256": "512a2f06a4c565ee040fa5231919673b9a11c2452b3ff17153f6f6770807bcbc",
+    "sha256": "27fd852396c08c00b549ec3aa3bd4182a8e8693dc7ac8dce8b9f0fbc722e7cbe",
     "file": "documents/BD01-01/demolition_contractor.pdf"
    },
    {
@@ -54,7 +54,7 @@
     "file_name": "noc_cd.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 37585,
-    "sha256": "bf5c90a92758f7e874b8b2d78e7417638056b8b3960bf35a7ad54ea8216cbc99",
+    "sha256": "91962fc1210fd9a49d3b3050c88b523b68eb4070b4e136729e18c4032a935466",
     "file": "documents/BD01-01/noc_cd.pdf"
    },
    {
@@ -63,7 +63,7 @@
     "file_name": "noc_etisalat.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 37080,
-    "sha256": "ca25078aa46c85b0c50b92b4d748ead79a4cb2bc1e5487188cb51502a71c25af",
+    "sha256": "8014dcc88ee6d2b6f74d1f1f8282528146b790aaa7b598051b9119fbdc5a887f",
     "file": "documents/BD01-01/noc_etisalat.pdf"
    },
    {
@@ -72,7 +72,7 @@
     "file_name": "site_plan.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 43659,
-    "sha256": "f5ccd2be750d0d212344242caf123fe1f37ef24b6460ac21e95f6ef01ad89807",
+    "sha256": "3f8352078b0040677176350bd20ceb654a14b14d9f166786c1eda143ff95a9e4",
     "file": "documents/BD01-01/site_plan.pdf"
    },
    {
@@ -81,7 +81,7 @@
     "file_name": "noc_fewa.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 38035,
-    "sha256": "eea85873c8365796aaeed3be4b0c005e58d126b14b9fb7e4f67fd14a733bcba0",
+    "sha256": "544b99d0fe887934b95a011276c3ab4099655508e3828688d36559f5683fce45",
     "file": "documents/BD01-01/noc_fewa.pdf"
    }
   ]

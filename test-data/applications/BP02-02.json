@@ -42,7 +42,7 @@
     "file_name": "architectural.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 34030,
-    "sha256": "aa7c3d0407ff625a037fed9d5c02935f94dff1dc883e557dc9c38c20265270c5",
+    "sha256": "7ec69bb66e831156642ba53f91ae562a108b30899af84f05d657db3870a0558a",
     "file": "documents/BP02-02/architectural.pdf"
    },
    {
@@ -51,7 +51,7 @@
     "file_name": "noc_cd.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 37620,
-    "sha256": "76614837da1c3b6b5fe71da5390b0dd1d71b8346df901a39cc19f2078dc60faa",
+    "sha256": "c4d2d2852506b86259c96b6d6259c21d436914a9c50e37ad68ca9649436756a8",
     "file": "documents/BP02-02/noc_cd.pdf"
    },
    {
@@ -60,7 +60,7 @@
     "file_name": "site_plan.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 43659,
-    "sha256": "f19bbb29a25d594af86ce902e2ecd78d862e289de56a09912e9c4879b3bea1e8",
+    "sha256": "c30459537caec911ad1df42dbc69915e162edabd439cca879d30039f50cd3b61",
     "file": "documents/BP02-02/site_plan.pdf"
    },
    {
@@ -69,7 +69,7 @@
     "file_name": "project_letter.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 32575,
-    "sha256": "9854fd930bcbe5b169c78469e2ee8980331fe2cbebbbb0a888207d51cb240bfc",
+    "sha256": "577ebc03b58c2cf37d0c44f6f05fae381a22750265bfb480c361c95291e36bb5",
     "file": "documents/BP02-02/project_letter.pdf"
    },
    {
@@ -78,7 +78,7 @@
     "file_name": "sketch.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 32228,
-    "sha256": "359ef89d4d742e57455777b506bef34d9f2dcd351e977f7beb4f66523b1c7e93",
+    "sha256": "a09c25a60d31d0f5c0a2feac94c54880440da164e66bfaaa969c2ae1293b236a",
     "file": "documents/BP02-02/sketch.pdf"
    },
    {
@@ -87,7 +87,7 @@
     "file_name": "calculations.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33833,
-    "sha256": "73fbd07a8048df36d93cb8935da8245318e6697a65614fd0c62704fd2452c542",
+    "sha256": "ee797262174f2a45d505aed9e2280c638abdafd5e6906e48241447716b31a797",
     "file": "documents/BP02-02/calculations.pdf"
    },
    {
@@ -96,7 +96,7 @@
     "file_name": "level_cert.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33423,
-    "sha256": "f65af585f967f1d6f4363a195d708fdd55019ff4bb79961af6ad8720053d7292",
+    "sha256": "691af028108c461d2cf0aaa81743fe18f557e7a25610c60640a2b57acbc72b4e",
     "file": "documents/BP02-02/level_cert.pdf"
    },
    {
@@ -105,7 +105,7 @@
     "file_name": "structural.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33846,
-    "sha256": "c4de039c7f33ac0f90000ba075f266162e5da31190b1acec8b184e69bca89d70",
+    "sha256": "e88f2f1b9f4b0739d384695990b8a474f5ce4f850b9607a45a5006d704cd1112",
     "file": "documents/BP02-02/structural.pdf"
    }
   ]

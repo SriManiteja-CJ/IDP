@@ -60,6 +60,9 @@ E = {
               "signatory": "khalid", "activities": "Engineering consultancy; Architectural consultancy", "legal": "Limited Liability Company"},
     "breeze": {"name": "Sea Breeze Water Supply Est.", "name_ar": "نسيم البحر لتوريد المياه", "tl": "UAQ-TL-500611", "signatory": "khalid",
                "activities": "Water transport by tankers", "legal": "Sole Establishment"},
+    "waha": {"name": "Al Waha Building Contracting LLC", "name_ar": "الواحة لمقاولات البناء ذ.م.م", "tl": "UAQ-TL-300940", "signatory": "rashed",
+             "activities": "Building contracting; Decoration works; Swimming-pool construction",
+             "legal": "Limited Liability Company"},
 }
 
 REG: dict = {"registers": {k: {} for k in ("permits", "land", "contractors", "consultants", "fines", "health_cards", "licences",
@@ -518,6 +521,161 @@ def build_ip01_tc01_bd01_srv42_srv39() -> None:
          notes="Runs after SRV02-15, which submitted the same file for a different applicant.")
 
 
+def build_batch2() -> None:
+    """Services covered by sdf/expressions/batch2.yaml: happy path and failure cases."""
+    m, w = P["mohammed"], E["waha"]
+    REG["registers"]["contractors"][w["tl"]] = {"license_no": w["tl"], "status": "active", "grade": "A"}
+    plot = [("Plot No", "87")]
+
+    # ECO-TWIMC (Full AI / STP, no documents)
+    tw = {"license_no": E["noor"]["tl"], "addressee": "Emirates NBD", "purpose": "Opening a corporate bank account",
+          "language": "English", "submitter_type": "Self"}
+    case("TWIMC-01", "To-whom-it-may-concern certificate - licence member - STP approve", "ECO-TWIMC", estab("noor"), tw, [],
+         {"decision": "APPROVE", "decision_mode": "auto", "pass": ["ECO-TWIMC-R01", "ECO-TWIMC-R02", "ECO-TWIMC-R03"]}, ["TC-031"])
+    case("TWIMC-02", "To-whom-it-may-concern certificate - requester not on the licence -> REJECT (R02)", "ECO-TWIMC", estab("sands"), tw, [],
+         {"decision": "REJECT", "fail": ["ECO-TWIMC-R02"], "pass": ["ECO-TWIMC-R01"]}, ["TC-007", "TC-022"])
+    case("TWIMC-03", "To-whom-it-may-concern certificate - licence not in the DED register -> RETURN (R01)", "ECO-TWIMC", estab("noor"),
+         {**tw, "license_no": "UAQ-TL-999999"}, [], {"decision": "RETURN", "fail": ["ECO-TWIMC-R01"]}, ["TC-007"])
+
+    # Municipality permits on BP-2025-001234 (parcel 410-22-0087, plot 87)
+    def tl(cid, est="waha"):
+        return ("TL_CONTRACTOR", "contractor_license.pdf", "application/pdf", doc_tl(d(cid) / "contractor_license.pdf", est))
+
+    def site(cid, land_use="Residential"):
+        return ("SITE_PLAN", "site_plan.pdf", "application/pdf",
+                doc_site_plan(d(cid) / "site_plan.pdf", parcel="410-22-0087", plot="87", owner=m["name_en"], land_use=land_use))
+
+    def sketch(cid, area, dims):
+        return ("PROPOSED_SKETCH", "sketch.pdf", "application/pdf",
+                doc_letter(d(cid) / "sketch.pdf", issuer=w["name"], title="Proposed Sketch", stamp=False, signature=False,
+                           fields=[("Dimensions", dims), ("Location on Plot", "Rear setback"), *plot, ("Area m2", str(area))]))
+
+    def noc_cd(cid, decision="No objection"):
+        return ("NOC_CIVIL_DEFENCE", "noc_cd.pdf", "application/pdf",
+                doc_noc(d(cid) / "noc_cd.pdf", issuer="UAQ Civil Defence (Ministry of Interior)", title="Civil Defence NOC",
+                        number=f"CD-{cid}", plot="87", decision=decision))
+
+    dp = {"building_permit_type": "new", "building_usage": "Residential villa", "building_permit_no": "BP-2025-001234",
+          "works_description": "Exterior gypsum and stone decoration of the villa facade", "contractor_tl_no": w["tl"]}
+    case("DP01-01", "Decorative permit - recommended approval (3 documents)", "DP01", indiv("mohammed"), dp,
+         [noc_cd("DP01-01"), site("DP01-01"), tl("DP01-01")],
+         {"decision": "APPROVE", "decision_mode": "recommended", "pass": ["DP01-R01", "DP01-R02", "DP01-R03", "DP01-R04"]}, ["TC-007"])
+    case("DP01-02", "Decorative permit - contractor licence without a decoration activity -> REJECT (R02)", "DP01", indiv("mohammed"),
+         {**dp, "contractor_tl_no": E["coastal"]["tl"]}, [noc_cd("DP01-02"), site("DP01-02"), tl("DP01-02", "coastal")],
+         {"decision": "REJECT", "fail": ["DP01-R02"], "pass": ["DP01-R01", "DP01-R04"]}, ["TC-007"])
+    case("DP01-03", "Decorative permit - Civil Defence NOC rejected -> REFER (R03)", "DP01", indiv("mohammed"), dp,
+         [noc_cd("DP01-03", decision="Rejected"), site("DP01-03"), tl("DP01-03")],
+         {"decision": "REFER", "fail": ["DP01-R03"], "pass": ["DP01-R01", "DP01-R02"]}, ["TC-022"])
+
+    bp3 = {"building_permit_type": "new", "building_usage": "Residential", "building_ratio": 5, "built_up_area_m2": 40,
+           "building_permit_no": "BP-2025-001234", "canopy_location": "internal", "contractor_tl_no": w["tl"]}
+
+    def bp3_files(cid, area=40):
+        lvl = make_pdf(d(cid) / "level_cert.pdf", issuer_en="UAQ Urban Planning Department", title_en="Land Levelling Certificate",
+                       fields=[*plot, ("Level Value", "+0.45 m"), ("Issue Date", D(2026, 5, 3)),
+                               ("Issuing Authority", "UAQ Urban Planning Department")], stamp=True)
+        return [tl(cid), sketch(cid, area, "8 x 5 m"), site(cid), ("LEVEL_CERT", "level_cert.pdf", "application/pdf", lvl)]
+
+    case("BP03-01", "Canopy permit (internal) - recommended approval (4 documents)", "BP03", indiv("mohammed"), bp3, bp3_files("BP03-01"),
+         {"decision": "APPROVE", "decision_mode": "recommended",
+          "pass": ["BP03-R01", "BP03-R02", "BP03-R03", "BP03-R04", "BP03-R05", "BP03-R06"]}, ["TC-007", "TC-032"])
+    case("BP03-02", "Canopy permit (external) -> REFER for officer review (R06)", "BP03", indiv("mohammed"), {**bp3, "canopy_location": "external"},
+         bp3_files("BP03-02"), {"decision": "REFER", "fail": ["BP03-R06"], "pass": ["BP03-R04"]}, ["TC-022"])
+    case("BP03-03", "Canopy permit - sketch area 55 m2 vs 40 m2 applied -> RETURN (R04)", "BP03", indiv("mohammed"), bp3,
+         bp3_files("BP03-03", area=55), {"decision": "RETURN", "fail": ["BP03-R04"], "pass": ["BP03-R06"]}, ["TC-030", "TC-033"])
+
+    bp4 = {"building_permit_type": "addition", "building_usage": "Residential", "building_ratio": 5, "built_up_area_m2": 50,
+           "building_permit_no": "BP-2025-001234", "pool_dimensions_m": 10, "pool_area_m2": 50, "contractor_tl_no": w["tl"]}
+    case("BP04-01", "Swimming-pool permit - every deterministic check passes; pool dimensions LLM-judged -> REFER", "BP04", indiv("mohammed"), bp4,
+         [tl("BP04-01"), site("BP04-01"), sketch("BP04-01", 50, "10 x 5 m")],
+         {"decision": "REFER", "pass": ["BP04-R01", "BP04-R02", "BP04-R03", "BP04-R04", "BP04-R06"], "uncertain": ["BP04-R05"]}, ["TC-007"],
+         notes="BP04-R05 stays LLM-judged (free-text sketch dimensions); with the mock LLM it is UNCERTAIN, so the case is referred.")
+    case("BP04-02", "Swimming-pool permit - applicant is not the site-plan owner -> REJECT (R04)", "BP04", indiv("ahmed"), bp4,
+         [tl("BP04-02"), site("BP04-02"), sketch("BP04-02", 50, "10 x 5 m")],
+         {"decision": "REJECT", "fail": ["BP04-R04"], "pass": ["BP04-R02", "BP04-R03"]}, ["TC-022"])
+
+    # SRE-06 molding permit (STP)
+    sre = {"building_permit_no": "BP-2025-001234", "floor_number": "First floor", "structural_element": "Slab", "night_molding_permit": "No"}
+
+    def sre_files(cid, fewa="No objection"):
+        cons = E["bayan"]["name"]
+        et = doc_noc(d(cid) / "noc_etisalat.pdf", issuer="e& (Etisalat)", title="Etisalat NOC", number=f"ET-{cid}", plot="87", dtype="DT-NOC-ETISALAT")
+        fw = doc_noc(d(cid) / "noc_fewa.pdf", issuer="Etihad Water & Electricity (formerly FEWA)", title="Electricity and Water NOC",
+                     number=f"EW-{cid}", plot="87", dtype="DT-NOC-UTIL", decision=fewa)
+        up = doc_noc(d(cid) / "noc_upd.pdf", issuer="UAQ Urban Planning Department", title="Urban Planning Department Approval",
+                     number=f"UPD-{cid}", plot="87", dtype="DT-NOC-UPD", extra=[("Reference No", f"UPD-{cid}"), ("Parcel ID", "410-22-0087")])
+        cd = doc_noc(d(cid) / "noc_cd.pdf", issuer="UAQ Civil Defence (Ministry of Interior)", title="Civil Defence NOC", number=f"CD-{cid}", plot="87")
+        arch = doc_letter(d(cid) / "layout_drawings.pdf", issuer=cons, title="Architectural Drawings",
+                          fields=[("Project Title", "Private villa"), *plot, ("Owner Name", m["name_en"]), ("Consultant Name", cons),
+                                  ("Drawing Date", D(2026, 2, 1)), ("Revision", "R2"), ("Sheets Present", "Floor plans; Elevations; Sections"),
+                                  ("Built Up Area m2", "420"), ("Area Schedule", "Ground 220 m2; First 200 m2"), ("Floors", "2"),
+                                  ("Issuing Authority", "Classified UAQ consultant")])
+        letter = doc_letter(d(cid) / "consultant_letter.pdf", issuer=cons, title="Consultant Letter", footer="رسالة / خطاب الاستشاري",
+                            fields=[("Consultant Name", cons), ("Plot Number", "87"), ("Subject", "First floor Slab inspected and ready for casting"),
+                                    ("Date", D(2026, 10, 12)), ("Permit Number", "BP-2025-001234"), ("Completion Pct", "35"),
+                                    ("Issuing Authority", "Classified UAQ consultant")])
+        no = "BP-2025-001234"  # DT-STR-INSP has no certificate number: the inspection is anchored by its permit number
+        insp = make_pdf(d(cid) / "str_check.pdf", issuer_en="UAQ Municipality", issuer_ar="بلدية أم القيوين",
+                        title_en="Structural Inspection Certificate", title_ar="شهادة / تقرير التدقيق الإنشائي",
+                        fields=[("Permit No", "BP-2025-001234"), *plot, ("Inspection Stage", "SLAB_1"), ("Inspection Date", D(2026, 9, 20)),
+                                ("Result", "Pass"), ("Inspector", "Eng. Saeed Al Ali"), ("Issuing Authority", "UAQ Municipality")],
+                        qr_payload=f"{VERIFY}/DT-STR-INSP/{no}", e_document=True, stamp=True, signature=True)
+        reg_documents(no, "DT-STR-INSP", insp, {"permit_no": "BP-2025-001234"}, issuer="UAQ Municipality")
+        return [("NOC_ETISALAT", "noc_etisalat.pdf", "application/pdf", et), ("NOC_FEWA", "noc_fewa.pdf", "application/pdf", fw),
+                ("NOC_UPD", "noc_upd.pdf", "application/pdf", up), ("NOC_CIVIL_DEFENCE", "noc_cd.pdf", "application/pdf", cd),
+                ("LAYOUT_DRAWINGS", "layout_drawings.pdf", "application/pdf", arch),
+                ("CONSULTANT_APPROVAL_LETTER", "consultant_letter.pdf", "application/pdf", letter),
+                ("LATEST_STR_CHECK", "str_check.pdf", "application/pdf", insp)]
+
+    case("SRE06-01", "Molding permit - STP approve (4 NOCs, drawings, consultant letter)", "SRE-06", indiv("mohammed"), sre, sre_files("SRE06-01"),
+         {"decision": "APPROVE", "decision_mode": "auto", "pass": ["SRE-06-R01", "SRE-06-R02", "SRE-06-R03", "SRE-06-R04", "SRE-06-R05"]},
+         ["TC-031"])
+    case("SRE06-02", "Molding permit - night moulding requested -> REFER (R05)", "SRE-06", indiv("mohammed"),
+         {**sre, "night_molding_permit": "Yes"}, sre_files("SRE06-02"), {"decision": "REFER", "fail": ["SRE-06-R05"], "pass": ["SRE-06-R03"]},
+         ["TC-022"])
+    case("SRE06-03", "Molding permit - FEWA NOC conditional -> REFER (R02)", "SRE-06", indiv("mohammed"), sre, sre_files("SRE06-03", fewa="Conditional"),
+         {"decision": "REFER", "fail": ["SRE-06-R02"], "pass": ["SRE-06-R01", "SRE-06-R03"]}, ["TC-022"])
+
+    # SR_TAD_2 entertainment show (provider lists L26 pending -> R06 / R08 LLM-judged, so the best outcome is REFER)
+    e = E["sands"]
+    start, end = D(2026, 11, 20), D(2026, 11, 22)
+    tad = {"trade_license_no": e["tl"], "event_name_en": "UAQ Comedy Nights", "event_category": "Entertainment show",
+           "venue_name": "UAQ Marina Hall", "venue_location": "UAQ Marina Hall, Corniche Road", "start_date": start, "end_date": end,
+           "daily_start_time": "19:00", "daily_end_time": "23:00", "ticketed": "yes", "show_type": "Live stand-up comedy", "performers_count": 6}
+
+    def tad_files(cid, sec_end=D(2026, 11, 23), letter_end=end):
+        loc = "UAQ Marina Hall, Corniche Road"
+        letter = doc_letter(d(cid) / "request_letter.pdf", issuer=e["name"], title="Permit Request Letter Addressed to TAD",
+                            title_ar="خطاب طلب التصريح الموجه إلى دائرة السياحة والآثار",
+                            fields=[("Addressee", "Tourism & Archaeology Department - Umm Al Quwain"), ("Establishment Name", e["name"]),
+                                    ("Permit Subject", "Permit for entertainment shows"), ("Date", D(2026, 10, 10)), ("Trade License No", e["tl"]),
+                                    ("Event Name", "UAQ Comedy Nights"), ("Venue", "UAQ Marina Hall"), ("Start Date", start), ("End Date", letter_end),
+                                    ("Signatory Name", P["omar"]["name_en"])])
+        sec = doc_letter(d(cid) / "security_contract.pdf", issuer="Shield Guard Security Services", title="Security Services Contract",
+                         fields=[("Provider Name", "Shield Guard Security Services"), ("Client Name", e["name"]), ("Location", loc),
+                                 ("Start Date", D(2026, 11, 19)), ("End Date", sec_end), ("Provider License No", "MOI-SEC-0412"), ("Guards Count", "12"),
+                                 ("Date", D(2026, 10, 5)), ("Issuing Authority", "Private security company licensed by the Ministry of Interior")])
+        cam = doc_letter(d(cid) / "cctv_contract.pdf", issuer="Future Vision Security Systems", title="CCTV Installation Contract",
+                         fields=[("Provider Name", "Future Vision Security Systems"), ("Client Name", e["name"]), ("Location", loc),
+                                 ("Start Date", D(2026, 11, 18)), ("End Date", D(2026, 11, 23)), ("Number of Cameras", "16"),
+                                 ("Issuing Authority", "Approved security systems company")])
+        return [("TRADE_LICENSE_COPY", "trade_license.pdf", "application/pdf", doc_tl(d(cid) / "trade_license.pdf", "sands")),
+                ("PERMIT_SUBJECT_LETTER", "request_letter.pdf", "application/pdf", letter),
+                ("SECURITY_CONTRACT", "security_contract.pdf", "application/pdf", sec), ("CAMERA_CONTRACT", "cctv_contract.pdf", "application/pdf", cam),
+                ("PASSPORT", "passport.pdf", "application/pdf", doc_passport(d(cid) / "passport.pdf", "omar")),
+                ("EMIRATES_ID", "emirates_id.pdf", "application/pdf", doc_eid(d(cid) / "emirates_id.pdf", "omar"))]
+
+    case("TAD2-01", "Entertainment show permit - every deterministic check passes; provider list (L26) pending -> REFER", "SR_TAD_2", estab("sands"),
+         tad, tad_files("TAD2-01"),
+         {"decision": "REFER", "pass": ["SR_TAD_2-R01", "SR_TAD_2-R02", "SR_TAD_2-R03", "SR_TAD_2-R04", "SR_TAD_2-R05", "SR_TAD_2-R07"],
+          "uncertain": ["SR_TAD_2-R06", "SR_TAD_2-R08"]}, ["TC-007", "TC-021"],
+         notes="R06 / R08 stay LLM-judged until TAD supplies the accepted provider list L26 (Q-38).")
+    case("TAD2-02", "Entertainment show permit - security contract ends before the event -> R05 fails", "SR_TAD_2", estab("sands"), tad,
+         tad_files("TAD2-02", sec_end=D(2026, 11, 21)), {"decision": "REFER", "fail": ["SR_TAD_2-R05"], "pass": ["SR_TAD_2-R07"]}, ["TC-007"])
+    case("TAD2-03", "Entertainment show permit - request letter dates differ from the application -> R03 fails", "SR_TAD_2", estab("sands"), tad,
+         tad_files("TAD2-03", letter_end=D(2026, 11, 25)), {"decision": "REFER", "fail": ["SR_TAD_2-R03"], "pass": ["SR_TAD_2-R05"]}, ["TC-030"])
+
+
 def standalone_docs() -> None:
     """Documents for the document-intelligence playground and DI tests (TC-002..TC-006)."""
     sd = OUT / "standalone"
@@ -544,6 +702,7 @@ def main() -> int:
     build_eco()
     build_tad()
     build_ip01_tc01_bd01_srv42_srv39()
+    build_batch2()
     standalone_docs()
     (OUT / "applications").mkdir(exist_ok=True)
     for c in CASES:

@@ -1,0 +1,104 @@
+{
+ "case_id": "SRE06-02",
+ "title": "Molding permit - night moulding requested -> REFER (R05)",
+ "service_id": "SRE-06",
+ "tags": [
+  "TC-022"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REFER",
+  "fail": [
+   "SRE-06-R05"
+  ],
+  "pass": [
+   "SRE-06-R03"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-SRE06-02",
+  "service_id": "SRE-06",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_no": "BP-2025-001234",
+   "floor_number": "First floor",
+   "structural_element": "Slab",
+   "night_molding_permit": "Yes"
+  },
+  "attachments": [
+   {
+    "attachment_id": "SRE06-02-A1",
+    "slot_role": "NOC_ETISALAT",
+    "file_name": "noc_etisalat.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 37114,
+    "sha256": "bf184d5cf16d694bb08bde0562338baa6f0f6efba174e45c94cd1bc27bb21852",
+    "file": "documents/SRE06-02/noc_etisalat.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A2",
+    "slot_role": "NOC_FEWA",
+    "file_name": "noc_fewa.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 38064,
+    "sha256": "b623283946023dbf137f6a27abfe8b0ad157ce77b176907fc4244fe85f347373",
+    "file": "documents/SRE06-02/noc_fewa.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A3",
+    "slot_role": "NOC_UPD",
+    "file_name": "noc_upd.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 38124,
+    "sha256": "10e784947481d8022f8a3822ed0d7e684b9564ff13553a80184a12c14a75ce8b",
+    "file": "documents/SRE06-02/noc_upd.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A4",
+    "slot_role": "NOC_CIVIL_DEFENCE",
+    "file_name": "noc_cd.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 37581,
+    "sha256": "3f16420f8dcd12e03e45dfc63c1396ffb5f560e5141e3bcaacbb43cb289d7deb",
+    "file": "documents/SRE06-02/noc_cd.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A5",
+    "slot_role": "LAYOUT_DRAWINGS",
+    "file_name": "layout_drawings.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 34032,
+    "sha256": "8a682483cffcedb555fe4f2a0e12c2375f5eaafbeb03964d639027b1cb0b024c",
+    "file": "documents/SRE06-02/layout_drawings.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A6",
+    "slot_role": "CONSULTANT_APPROVAL_LETTER",
+    "file_name": "consultant_letter.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 36070,
+    "sha256": "6022ea23c3ad77fd2090ff18157f2735b1bd9743ac80290446cd103cc0bd439f",
+    "file": "documents/SRE06-02/consultant_letter.pdf"
+   },
+   {
+    "attachment_id": "SRE06-02-A7",
+    "slot_role": "LATEST_STR_CHECK",
+    "file_name": "str_check.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43214,
+    "sha256": "f9dc472b30653003484fcbb9be75b4089b65150531213bbe694aa749656675b3",
+    "file": "documents/SRE06-02/str_check.pdf"
+   }
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "case_id": "TWIMC-01",
+ "title": "To-whom-it-may-concern certificate - licence member - STP approve",
+ "service_id": "ECO-TWIMC",
+ "tags": [
+  "TC-031"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "auto",
+  "pass": [
+   "ECO-TWIMC-R01",
+   "ECO-TWIMC-R02",
+   "ECO-TWIMC-R03"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-TWIMC-01",
+  "service_id": "ECO-TWIMC",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1978-4567890-9",
+   "name_en": "Khalid Saeed Al Ketbi",
+   "name_ar": "خالد سعيد الكتبي",
+   "trade_license_no": "UAQ-TL-100245",
+   "establishment_name": "Al Noor Transport LLC",
+   "nationality": "UAE",
+   "mobile": "0564567890"
+  },
+  "application_data": {
+   "license_no": "UAQ-TL-100245",
+   "addressee": "Emirates NBD",
+   "purpose": "Opening a corporate bank account",
+   "language": "English",
+   "submitter_type": "Self"
+  },
+  "attachments": []
+ }
+}

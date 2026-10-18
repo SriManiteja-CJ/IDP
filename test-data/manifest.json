@@ -829,6 +829,333 @@
     ]
    },
    "notes": "Runs after SRV02-15, which submitted the same file for a different applicant."
+  },
+  {
+   "case_id": "TWIMC-01",
+   "title": "To-whom-it-may-concern certificate - licence member - STP approve",
+   "service_id": "ECO-TWIMC",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "ECO-TWIMC-R01",
+     "ECO-TWIMC-R02",
+     "ECO-TWIMC-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TWIMC-02",
+   "title": "To-whom-it-may-concern certificate - requester not on the licence -> REJECT (R02)",
+   "service_id": "ECO-TWIMC",
+   "tags": [
+    "TC-007",
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "ECO-TWIMC-R02"
+    ],
+    "pass": [
+     "ECO-TWIMC-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TWIMC-03",
+   "title": "To-whom-it-may-concern certificate - licence not in the DED register -> RETURN (R01)",
+   "service_id": "ECO-TWIMC",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "ECO-TWIMC-R01"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "DP01-01",
+   "title": "Decorative permit - recommended approval (3 documents)",
+   "service_id": "DP01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "DP01-R01",
+     "DP01-R02",
+     "DP01-R03",
+     "DP01-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "DP01-02",
+   "title": "Decorative permit - contractor licence without a decoration activity -> REJECT (R02)",
+   "service_id": "DP01",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "DP01-R02"
+    ],
+    "pass": [
+     "DP01-R01",
+     "DP01-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "DP01-03",
+   "title": "Decorative permit - Civil Defence NOC rejected -> REFER (R03)",
+   "service_id": "DP01",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "DP01-R03"
+    ],
+    "pass": [
+     "DP01-R01",
+     "DP01-R02"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP03-01",
+   "title": "Canopy permit (internal) - recommended approval (4 documents)",
+   "service_id": "BP03",
+   "tags": [
+    "TC-007",
+    "TC-032"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "recommended",
+    "pass": [
+     "BP03-R01",
+     "BP03-R02",
+     "BP03-R03",
+     "BP03-R04",
+     "BP03-R05",
+     "BP03-R06"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP03-02",
+   "title": "Canopy permit (external) -> REFER for officer review (R06)",
+   "service_id": "BP03",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "BP03-R06"
+    ],
+    "pass": [
+     "BP03-R04"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP03-03",
+   "title": "Canopy permit - sketch area 55 m2 vs 40 m2 applied -> RETURN (R04)",
+   "service_id": "BP03",
+   "tags": [
+    "TC-030",
+    "TC-033"
+   ],
+   "expect": {
+    "decision": "RETURN",
+    "fail": [
+     "BP03-R04"
+    ],
+    "pass": [
+     "BP03-R06"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "BP04-01",
+   "title": "Swimming-pool permit - every deterministic check passes; pool dimensions LLM-judged -> REFER",
+   "service_id": "BP04",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "pass": [
+     "BP04-R01",
+     "BP04-R02",
+     "BP04-R03",
+     "BP04-R04",
+     "BP04-R06"
+    ],
+    "uncertain": [
+     "BP04-R05"
+    ]
+   },
+   "notes": "BP04-R05 stays LLM-judged (free-text sketch dimensions); with the mock LLM it is UNCERTAIN, so the case is referred."
+  },
+  {
+   "case_id": "BP04-02",
+   "title": "Swimming-pool permit - applicant is not the site-plan owner -> REJECT (R04)",
+   "service_id": "BP04",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REJECT",
+    "fail": [
+     "BP04-R04"
+    ],
+    "pass": [
+     "BP04-R02",
+     "BP04-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRE06-01",
+   "title": "Molding permit - STP approve (4 NOCs, drawings, consultant letter)",
+   "service_id": "SRE-06",
+   "tags": [
+    "TC-031"
+   ],
+   "expect": {
+    "decision": "APPROVE",
+    "decision_mode": "auto",
+    "pass": [
+     "SRE-06-R01",
+     "SRE-06-R02",
+     "SRE-06-R03",
+     "SRE-06-R04",
+     "SRE-06-R05"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRE06-02",
+   "title": "Molding permit - night moulding requested -> REFER (R05)",
+   "service_id": "SRE-06",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "SRE-06-R05"
+    ],
+    "pass": [
+     "SRE-06-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "SRE06-03",
+   "title": "Molding permit - FEWA NOC conditional -> REFER (R02)",
+   "service_id": "SRE-06",
+   "tags": [
+    "TC-022"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "SRE-06-R02"
+    ],
+    "pass": [
+     "SRE-06-R01",
+     "SRE-06-R03"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD2-01",
+   "title": "Entertainment show permit - every deterministic check passes; provider list (L26) pending -> REFER",
+   "service_id": "SR_TAD_2",
+   "tags": [
+    "TC-007",
+    "TC-021"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "pass": [
+     "SR_TAD_2-R01",
+     "SR_TAD_2-R02",
+     "SR_TAD_2-R03",
+     "SR_TAD_2-R04",
+     "SR_TAD_2-R05",
+     "SR_TAD_2-R07"
+    ],
+    "uncertain": [
+     "SR_TAD_2-R06",
+     "SR_TAD_2-R08"
+    ]
+   },
+   "notes": "R06 / R08 stay LLM-judged until TAD supplies the accepted provider list L26 (Q-38)."
+  },
+  {
+   "case_id": "TAD2-02",
+   "title": "Entertainment show permit - security contract ends before the event -> R05 fails",
+   "service_id": "SR_TAD_2",
+   "tags": [
+    "TC-007"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "SR_TAD_2-R05"
+    ],
+    "pass": [
+     "SR_TAD_2-R07"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "case_id": "TAD2-03",
+   "title": "Entertainment show permit - request letter dates differ from the application -> R03 fails",
+   "service_id": "SR_TAD_2",
+   "tags": [
+    "TC-030"
+   ],
+   "expect": {
+    "decision": "REFER",
+    "fail": [
+     "SR_TAD_2-R03"
+    ],
+    "pass": [
+     "SR_TAD_2-R05"
+    ]
+   },
+   "notes": ""
   }
  ]
 }

@@ -54,7 +54,7 @@
     "file_name": "emirates_id.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 39696,
-    "sha256": "f5c4eadc500b17f2bc1bb9a8241b7803480700a25f37bb765e79585c8b505feb",
+    "sha256": "f481bfd6a8531859d065eabc13babf4d6b9538e98ee1a090ec37165cc88ea392",
     "file": "documents/TAD1-01/emirates_id.pdf"
    },
    {
@@ -63,7 +63,7 @@
     "file_name": "passport.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 34245,
-    "sha256": "623c268b61717df6964effc8393f48cceca9e6583430a4639da949ef061d7244",
+    "sha256": "99ca43d8be9ef43bc14b9a009a786a213ca6f5ec59f831bf667ed7f65ca9d716",
     "file": "documents/TAD1-01/passport.pdf"
    },
    {
@@ -72,7 +72,7 @@
     "file_name": "venue_rental.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33753,
-    "sha256": "498a867808e99ec40b6938548ec270cdacb85d715197425c44d10f5334288e65",
+    "sha256": "036b6fb019f9c81709c84afcb95529bcd278b0c5d9897cf2abc2a69dda25e081",
     "file": "documents/TAD1-01/venue_rental.pdf"
    },
    {
@@ -81,7 +81,7 @@
     "file_name": "trade_license.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 43481,
-    "sha256": "b7ee61ce185e36843b52d75114710acb6806ad262c10df1c8af2111ca6795e72",
+    "sha256": "bddb8a66eea50ce0c13691029f8428599081a5a197e7f4781417d4c1b9110a5e",
     "file": "documents/TAD1-01/trade_license.pdf"
    },
    {
@@ -90,7 +90,7 @@
     "file_name": "cctv_contract.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33906,
-    "sha256": "b8fe5f03239044c9e577974d83d4edff23db6231d93f47a78f8c5686c38866b2",
+    "sha256": "ab197bd7b1b3b4b9c54cd97927458ef007b3f07b00eb535aa449f5191148e405",
     "file": "documents/TAD1-01/cctv_contract.pdf"
    },
    {
@@ -99,7 +99,7 @@
     "file_name": "insurance.pdf",
     "mime_type": "application/pdf",
     "size_bytes": 33463,
-    "sha256": "565127d990777d95772171bcd3e1228447139e95ac315bf15c3e07ddf84762c5",
+    "sha256": "0ba98e4816cf683696d8b4396374e6cde7d2e0b5d49b3e5471df8702e5e62e56",
     "file": "documents/TAD1-01/insurance.pdf"
    }
   ]

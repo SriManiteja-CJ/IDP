@@ -1,0 +1,81 @@
+{
+ "case_id": "BP03-03",
+ "title": "Canopy permit - sketch area 55 m2 vs 40 m2 applied -> RETURN (R04)",
+ "service_id": "BP03",
+ "tags": [
+  "TC-030",
+  "TC-033"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "RETURN",
+  "fail": [
+   "BP03-R04"
+  ],
+  "pass": [
+   "BP03-R06"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-BP03-03",
+  "service_id": "BP03",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_type": "new",
+   "building_usage": "Residential",
+   "building_ratio": 5,
+   "built_up_area_m2": 40,
+   "building_permit_no": "BP-2025-001234",
+   "canopy_location": "internal",
+   "contractor_tl_no": "UAQ-TL-300940"
+  },
+  "attachments": [
+   {
+    "attachment_id": "BP03-03-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42455,
+    "sha256": "6a0bb7f13f64f7c4bba9273bc2d5a2b15b7ad5346b8b4ab22d7cc7b4fdbf7cca",
+    "file": "documents/BP03-03/contractor_license.pdf"
+   },
+   {
+    "attachment_id": "BP03-03-A2",
+    "slot_role": "PROPOSED_SKETCH",
+    "file_name": "sketch.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 32246,
+    "sha256": "b3361dee8ac940b8cd3e1092f093d596049974e334790c5d9fa8524ebe5fe5b2",
+    "file": "documents/BP03-03/sketch.pdf"
+   },
+   {
+    "attachment_id": "BP03-03-A3",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "d3a61fdef564ccf8ccac0fc4020124c920c3c99b073439c0148946f4a8878998",
+    "file": "documents/BP03-03/site_plan.pdf"
+   },
+   {
+    "attachment_id": "BP03-03-A4",
+    "slot_role": "LEVEL_CERT",
+    "file_name": "level_cert.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33423,
+    "sha256": "37c821d380330ef01b523731620f8852cab6fba8153bc91c36fa838a82bee87d",
+    "file": "documents/BP03-03/level_cert.pdf"
+   }
+  ]
+ }
+}

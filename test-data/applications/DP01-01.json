@@ -1,0 +1,70 @@
+{
+ "case_id": "DP01-01",
+ "title": "Decorative permit - recommended approval (3 documents)",
+ "service_id": "DP01",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "DP01-R01",
+   "DP01-R02",
+   "DP01-R03",
+   "DP01-R04"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-DP01-01",
+  "service_id": "DP01",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_type": "new",
+   "building_usage": "Residential villa",
+   "building_permit_no": "BP-2025-001234",
+   "works_description": "Exterior gypsum and stone decoration of the villa facade",
+   "contractor_tl_no": "UAQ-TL-300940"
+  },
+  "attachments": [
+   {
+    "attachment_id": "DP01-01-A1",
+    "slot_role": "NOC_CIVIL_DEFENCE",
+    "file_name": "noc_cd.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 37729,
+    "sha256": "f74ce2f26cea1f4cf06f6e2243db7270c3920aef3718d95afbbd50b9af87f5a9",
+    "file": "documents/DP01-01/noc_cd.pdf"
+   },
+   {
+    "attachment_id": "DP01-01-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "84c10db0d302df9cf014547ac7d19a1567d333f4c0b867c35eb3e5d25ea28fdb",
+    "file": "documents/DP01-01/site_plan.pdf"
+   },
+   {
+    "attachment_id": "DP01-01-A3",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42455,
+    "sha256": "0b341568c435786b0d67286af8a8452a918b0ade41058324f8ede30bd85389b6",
+    "file": "documents/DP01-01/contractor_license.pdf"
+   }
+  ]
+ }
+}

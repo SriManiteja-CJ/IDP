@@ -1,0 +1,76 @@
+{
+ "case_id": "BP04-01",
+ "title": "Swimming-pool permit - every deterministic check passes; pool dimensions LLM-judged -> REFER",
+ "service_id": "BP04",
+ "tags": [
+  "TC-007"
+ ],
+ "notes": "BP04-R05 stays LLM-judged (free-text sketch dimensions); with the mock LLM it is UNCERTAIN, so the case is referred.",
+ "expect": {
+  "decision": "REFER",
+  "pass": [
+   "BP04-R01",
+   "BP04-R02",
+   "BP04-R03",
+   "BP04-R04",
+   "BP04-R06"
+  ],
+  "uncertain": [
+   "BP04-R05"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-BP04-01",
+  "service_id": "BP04",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_type": "addition",
+   "building_usage": "Residential",
+   "building_ratio": 5,
+   "built_up_area_m2": 50,
+   "building_permit_no": "BP-2025-001234",
+   "pool_dimensions_m": 10,
+   "pool_area_m2": 50,
+   "contractor_tl_no": "UAQ-TL-300940"
+  },
+  "attachments": [
+   {
+    "attachment_id": "BP04-01-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42455,
+    "sha256": "7f1a50fa3e53a9dc25c5b645bd06ad710d71eb8ce6ae11040cb16028f0104cea",
+    "file": "documents/BP04-01/contractor_license.pdf"
+   },
+   {
+    "attachment_id": "BP04-01-A2",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "6bc8418f648d314af25149cff8c3cf2f4cf631d98e9c677858878268ae28a288",
+    "file": "documents/BP04-01/site_plan.pdf"
+   },
+   {
+    "attachment_id": "BP04-01-A3",
+    "slot_role": "PROPOSED_SKETCH",
+    "file_name": "sketch.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 32247,
+    "sha256": "4c0b52fb6f9f11dbe04cf0a4c0fc163f61d55e36a6c3cc2d02f3ce360ee3add5",
+    "file": "documents/BP04-01/sketch.pdf"
+   }
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+# Hand-authored, executable rule expressions (BRD 10.5 language) - batch 2.
+#
+# Covers the Full-AI / STP-eligible services not in pilot.yaml, the Municipality building
+# services BCC01, BP01, BP03, BP04, CC, CR, DP01, MS01, ST01 and the TAD event permits
+# SR_TAD_2..SR_TAD_15. Same format and merge semantics as pilot.yaml: the sdf-registry
+# merges every sdf/expressions/*.yaml over the seed on first start.
+#
+# Every expression uses only the document roles / fields of sdf/seed/services.json and
+# doc_types.json and the functions of idp_common/dsl/functions.py. Rules that are left
+# out stay LLM-judged (evaluation: llm); the reason is noted next to each service.
+#
+# Conventions
+#   * "classified with UAQ Municipality" = active record in the contractors / consultants register
+#     (as in pilot.yaml); "approved building permit" = active record in the permits register.
+#   * A field check comes before signed() / stamped(), and count() / exists() on a document is
+#     guarded with "exists(doc(...)) -> ...", so a missing document makes the rule NOT_APPLICABLE
+#     and G05 / G06 report it (instead of a second FAIL / UNCERTAIN for the same defect).
+#   * Register attributes used beyond pilot.yaml: permits.expiry_date (SRE-16-R04). To be confirmed
+#     with the INT-03 register owners; until then a missing attribute evaluates UNCERTAIN (REFER).
+#
+# Status: "proposed" - to be validated with the approving departments (BRD Q-09).
+
+services:
+  # ------------------------------------------------------------------ Full-AI / STP services
+  SRE-06:
+    # LLM-judged: none.
+    # SRE-06-R05 has no night-work-permit document or register in the SDF, so the expression routes
+    # every night-moulding request to the officer (on_fail REFER) and passes day-time requests.
+    # To be replaced by a register lookup once the night work permit register is available.
+    rules:
+      SRE-06-R01: "register('permits', app.building_permit_no).status == 'active'"
+      SRE-06-R02: "doc('NOC_ETISALAT').decision IN ['no_objection', 'no objection'] AND doc('NOC_FEWA').decision IN ['no_objection', 'no objection'] AND doc('NOC_UPD').decision IN ['no_objection', 'no objection', 'approved'] AND doc('NOC_CIVIL_DEFENCE').decision IN ['no_objection', 'no objection'] AND stamped(doc('NOC_ETISALAT')) AND stamped(doc('NOC_FEWA')) AND stamped(doc('NOC_UPD')) AND stamped(doc('NOC_CIVIL_DEFENCE'))"
+      SRE-06-R03: "doc('CONSULTANT_APPROVAL_LETTER').plot_no == doc('LAYOUT_DRAWINGS').plot_no AND doc('CONSULTANT_APPROVAL_LETTER').permit_no == app.building_permit_no AND contains(doc('CONSULTANT_APPROVAL_LETTER').subject, app.floor_number) AND contains(doc('CONSULTANT_APPROVAL_LETTER').subject, app.structural_element) AND mentions(doc('CONSULTANT_APPROVAL_LETTER'), 'casting')"
+      SRE-06-R04: "latest(doc('LATEST_STR_CHECK'), 'inspection_date').result IN ['pass', 'passed']"
+      SRE-06-R05: "lower(app.night_molding_permit) NOT IN ['yes', 'true', 'نعم']"
+
+  SRE-16:
+    # LLM-judged: SRE-16-R03 (every selected truck registered to the supplier, mixer / pump type, registration
+    # valid for the whole supply period) - TRUCK_OWNERSHIP is a multi-file slot and the DSL has no per-file
+    # quantifier for date / owner comparisons (needs an all()/every() function).
+    rules:
+      SRE-16-R01: "register('permits', app.building_permit_no).status == 'active'"
+      SRE-16-R02: "contains_any(doc('TL_CONCRETE_SUPPLIER').activities, ['ready-mix concrete', 'ready mix concrete', 'readymix concrete', 'concrete supply', 'concrete manufacturing', 'خرسانة جاهزة']) AND NOT contains(doc('TL_CONCRETE_SUPPLIER').issuing_authority, 'Umm Al Quwain') AND NOT contains(doc('TL_CONCRETE_SUPPLIER').issuing_authority, 'UAQ') AND NOT contains(doc('TL_CONCRETE_SUPPLIER').issuing_authority, 'أم القيوين')"
+      SRE-16-R04: "app.supply_start_date <= app.supply_end_date AND app.supply_end_date <= register('permits', app.building_permit_no).expiry_date"
+
+  ECO-TWIMC:
+    # LLM-judged: none.
+    rules:
+      ECO-TWIMC-R01: "register_exists('licences', app.license_no)"
+      ECO-TWIMC-R02: "register_exists('licences', app.license_no) -> name_match(register('licences', app.license_no).members, app.applicant) OR (lower(coalesce(app.submitter_type, 'self')) == 'authorized person' AND exists(doc('AUTHORIZATION')) AND name_match(doc('AUTHORIZATION').authorized_person_name, app.applicant) AND (name_match(doc('AUTHORIZATION').principal_name, register('licences', app.license_no).members) OR name_match(doc('AUTHORIZATION').principal_name, register('licences', app.license_no).trade_name_en)))"
+      ECO-TWIMC-R03: "exists(app.addressee) AND exists(app.purpose)"
+
+  ECO-RENEW:
+    # LLM-judged:
+    #   R01 blocks (police / court / other parties) - no block register or field in the SDF.
+    #   R03 rental contract validity / reuse by another licence - only app.rental_contract_no; no lease document
+    #       or lease register in the SDF.
+    #   R05 security clearance per non-GCC member - licence members carry no nationality, so the members that
+    #       need a clearance cannot be derived.
+    #   R06 NOC per external entity - L22 (activity -> approving entities) is pending DED configuration.
+    #   R07 completeness of real-beneficiary details and one ID per beneficiary - app.real_beneficiaries is free text.
+    # ECO-RENEW-R08 uses the Sheikh Saud certificate issue date as the first-enrolment date (to be confirmed with DED).
+    rules:
+      ECO-RENEW-R02: "days_until(register('licences', app.license_no).expiry_date) <= P31"
+      ECO-RENEW-R04: "exists(app.real_beneficiaries)"
+      ECO-RENEW-R08: "coalesce(app.sheikh_saud, false) == true -> months_between(doc('SHEIKH_SAUD_CERT').issue_date, submission_date) <= 36"
+      ECO-RENEW-R09: "lower(coalesce(app.submitter_type, 'self')) == 'authorized person' -> exists(doc('AUTHORIZATION')) AND name_match(doc('AUTHORIZATION').authorized_person_name, app.applicant) AND (name_match(doc('AUTHORIZATION').principal_name, register('licences', app.license_no).members) OR name_match(doc('AUTHORIZATION').principal_name, register('licences', app.license_no).trade_name_en))"
+
+  # ECO-LEGAL-INQ: R01 stays LLM-judged - it checks app.legal_type against L23 (DED legal-form configuration),
+  # which is still a pending_confirmation placeholder; an expression would RETURN every inquiry until DED supplies it.
+
+  # ------------------------------------------------------------------ Municipality building services
+  BCC01:
+    # LLM-judged: none.
+    rules:
+      BCC01-R01: "register_exists('permits', app.building_permit_no) AND register('permits', app.building_permit_no).status != 'cancelled'"
+      BCC01-R02: "name_match(doc('OWNER_LETTER').owner_name, doc('BUILDING_PERMIT').owner_name) AND name_match(doc('SITE_PLAN').owner_name, doc('BUILDING_PERMIT').owner_name)"
+      BCC01-R03: "latest(doc('STR_INSPECTION'), 'inspection_date').result IN ['pass', 'passed']"
+      BCC01-R04: "lower(doc('CD_COMPLETION').decision) == 'approved'"
+      BCC01-R05: "number(doc('CONSULTANT_LETTER').completion_pct) >= 100"
+      BCC01-R06: "name_match(doc('CONSULTANT_LETTER').consultant_name, doc('BUILDING_PERMIT').consultant_name) AND name_match(doc('CONTRACTOR_LETTER').contractor_name, doc('BUILDING_PERMIT').contractor_name)"
+      BCC01-R07: "app.has_subcontract == true -> doc('BP_SUBCONTRACT').main_permit_no == app.building_permit_no"
+      BCC01-R08: "doc('INSURANCE').expiry_date >= submission_date AND doc('FIRE_DETECTION').expiry_date >= submission_date AND doc('HIMAYA').expiry_date >= submission_date AND contains(doc('INSURANCE').plot_or_project, app.plot_no) AND doc('FIRE_DETECTION').plot_no == app.plot_no AND doc('HIMAYA').plot_no == app.plot_no"
+
+  BP01:
+    # LLM-judged (reviewer checklist items that need drawing / document judgement, or data the SDF lacks):
+    #   R01 field-by-field match of ~25 application fields against every attachment (open-ended reviewer check).
+    #   R02, R21, R22 consultant / engineer / contractor classification - the application carries names only
+    #       (no TL / accreditation key for the register) and no G+n grade table is defined.
+    #   R03 accreditation category (G+n) vs floors - no grade table.
+    #   R05 contract formalities ("clear" no-objection statement and T&C) - wording judgement.
+    #   R09 soil laboratory in L19 - L19 is pending confirmation (Q-27).
+    #   R11 survey perimeter vs site-plan dimensions - both free-text dimension strings.
+    #   R12 level differences - survey levels are free text.
+    #   R13 required sheets - L18 entries are descriptive ("floor plans for every level ...").
+    #   R14, R18, R19, R20 drawing checks (title blocks, site-plan / plan / elevation review, comparison with
+    #       the previously approved drawings) - VLM / engineer judgement.
+    #   R16 areas on plans vs area schedule - drawing judgement (the total vs app.built_up_area_m2 alone
+    #       would not cover the rule).
+    # BP01-R04 compares owners with app.owner_name (the applicant is usually the consultant).
+    # BP01-R15: structural calculations carry no consultant field; they are tied to the structural drawings
+    # through the structural engineer.
+    rules:
+      BP01-R04: "name_match(doc('CONSULTANCY_CONTRACT').owner_name, doc('SITE_PLAN').owner_name) AND name_match(doc('SOIL_REPORT').owner_name, doc('SITE_PLAN').owner_name) AND name_match(doc('SURVEY_REPORT').owner_name, doc('SITE_PLAN').owner_name) AND name_match(doc('SITE_PLAN').owner_name, app.owner_name)"
+      BP01-R06: "exists(doc('CONSULTANCY_CONTRACT')) -> exists(doc('CONSULTANCY_CONTRACT').fees)"
+      BP01-R07: "exists(doc('SITE_PLAN')) -> doc('SITE_PLAN').parcel_id == app.parcel_id AND doc('SITE_PLAN').plot_no == app.plot_no AND doc('SITE_PLAN').sector_no == app.sector_no AND name_match(doc('SITE_PLAN').area_name, app.area_name) AND exists(doc('SITE_PLAN').land_use) AND exists(doc('SITE_PLAN').land_type) AND stamped(doc('SITE_PLAN')) AND (exists(doc('SITE_PLAN').expiry_date) -> doc('SITE_PLAN').expiry_date >= submission_date)"
+      BP01-R08: "compatible(doc('SITE_PLAN').land_use, app.building_usage)"
+      BP01-R10: "name_match(doc('SOIL_REPORT').owner_name, app.owner_name) AND doc('SOIL_REPORT').plot_no == app.plot_no AND name_match(doc('SOIL_REPORT').consultant_name, app.consultant_name) AND (doc('SOIL_REPORT').sector == app.sector_no OR name_match(doc('SOIL_REPORT').sector, app.sector_name)) AND (doc('SOIL_REPORT').area == app.area_no OR name_match(doc('SOIL_REPORT').area, app.area_name))"
+      BP01-R15: "name_match(doc('ARCH_DRAWINGS').consultant_name, doc('CONSULTANCY_CONTRACT').consultant_name) AND name_match(doc('STR_DRAWINGS').consultant_name, doc('CONSULTANCY_CONTRACT').consultant_name) AND name_match(doc('STR_CALCS').structural_engineer, doc('STR_DRAWINGS').structural_engineer)"
+      BP01-R17: "app.built_up_area_m2 * 100 >= doc('SITE_PLAN').total_area_m2 * P23"
+      BP01-R23: "(exists(doc('NOC_FEWA')) -> stamped(doc('NOC_FEWA'))) AND (exists(doc('NOC_ETISALAT')) -> stamped(doc('NOC_ETISALAT'))) AND (exists(doc('NOC_CIVIL_DEFENCE')) -> stamped(doc('NOC_CIVIL_DEFENCE')))"
+      BP01-R24: "(exists(doc('NOC_FEWA')) -> doc('NOC_FEWA').decision IN ['no_objection', 'no objection']) AND (exists(doc('NOC_ETISALAT')) -> doc('NOC_ETISALAT').decision IN ['no_objection', 'no objection']) AND (exists(doc('NOC_CIVIL_DEFENCE')) -> doc('NOC_CIVIL_DEFENCE').decision IN ['no_objection', 'no objection'])"
+      BP01-R25: "app.building_permit_type IN ['modification', 'annex', 'extension'] OR exists(doc('MAIN_PROJECT_PERMIT')) -> register('permits', doc('MAIN_PROJECT_PERMIT').permit_no).status == 'active' AND doc('MAIN_PROJECT_PERMIT').plot_no == app.plot_no"
+
+  BP03:
+    # LLM-judged: none.
+    # BP03-R04 refers to app.area_m2, which is not in the BP03 application schema; the canopy area is
+    # app.built_up_area_m2 (to be confirmed with the department).
+    rules:
+      BP03-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == doc('SITE_PLAN').parcel_id"
+      BP03-R02: "contains_any(doc('TL_CONTRACTOR').activities, L02)"
+      BP03-R03: "register('contractors', doc('TL_CONTRACTOR').license_no).status == 'active'"
+      BP03-R04: "within_pct(doc('PROPOSED_SKETCH').area_m2, app.built_up_area_m2, 5)"
+      BP03-R05: "name_match(doc('SITE_PLAN').owner_name, app.applicant)"
+      BP03-R06: "app.canopy_location == 'internal'"
+
+  BP04:
+    # LLM-judged: BP04-R05 (sketch pool dimensions vs app.pool_dimensions_m) - the sketch dimensions are a
+    # free-text "L x W" string and the application field is a single number; needs structured dimensions.
+    rules:
+      BP04-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == doc('SITE_PLAN').parcel_id"
+      BP04-R02: "contains_any(doc('TL_CONTRACTOR').activities, L09)"
+      BP04-R03: "register('contractors', doc('TL_CONTRACTOR').license_no).status == 'active'"
+      BP04-R04: "name_match(doc('SITE_PLAN').owner_name, app.applicant)"
+      BP04-R06: "contains(doc('SITE_PLAN').land_use, 'residential') OR contains(doc('SITE_PLAN').land_use, 'سكني')"
+
+  CC:
+    # LLM-judged: none. CC-R08 is AI-assisted (vlm_scene) and REFERs when the model is not confident.
+    rules:
+      CC-R01: "name_match(doc('PREV_CONSULTANT_WAIVER').from_party, doc('BUILDING_PERMIT').consultant_name) AND signed(doc('PREV_CONSULTANT_WAIVER')) AND stamped(doc('PREV_CONSULTANT_WAIVER'))"
+      CC-R02: "register('consultants', doc('TL_CONSULTANT').license_no).status == 'active'"
+      CC-R03: "exists(doc('NEW_CONSULTANT_LETTER')) -> exists(doc('NEW_CONSULTANT_LETTER').completion_pct)"
+      CC-R04: "exists(doc('LAST_2_STR_INSPECTIONS')) -> count(doc('LAST_2_STR_INSPECTIONS')) >= P20"
+      CC-R05: "latest(doc('LAST_2_STR_INSPECTIONS'), 'inspection_date').result IN ['pass', 'passed']"
+      CC-R06: "doc('STR_ENGINEER_CERT').expiry_date >= submission_date AND doc('STR_ENGINEER_EID').expiry_date >= submission_date AND eid_valid(doc('STR_ENGINEER_EID').id_number) AND name_match(doc('STR_ENGINEER_CERT').engineer_name, doc('STR_ENGINEER_EID'))"
+      CC-R07: "name_match(doc('ASSIGNMENT_CONTRACT').consultant_name, doc('TL_CONSULTANT').trade_name_en) AND name_match(doc('ASSIGNMENT_CONTRACT').owner_name, doc('BUILDING_PERMIT').owner_name) AND signed(doc('ASSIGNMENT_CONTRACT'))"
+      CC-R08: "days_since(doc('SITE_PHOTOS').capture_date) <= P12 AND vlm_scene(doc('SITE_PHOTOS'), 'Does the photo show a building construction site?')"
+
+  CR:
+    # LLM-judged: CR-R02 (grade covering app.remaining_contract_value) and CR-R03 (classification G+n vs floors) -
+    # no contractor grade table (grade -> contract value / floors) is defined in the SDF.
+    # CR-R05 accepts 'ar' and 'mixed' (bilingual contracts); an undetermined language REFERs.
+    rules:
+      CR-R01: "name_match(doc('PREV_CONTRACTOR_WAIVER').from_party, doc('BUILDING_PERMIT').contractor_name) AND signed(doc('PREV_CONTRACTOR_WAIVER')) AND stamped(doc('PREV_CONTRACTOR_WAIVER'))"
+      CR-R04: "name_match(doc('OWNER_ASSIGNMENT').assignee_name, doc('TL_CONTRACTOR').trade_name_en) AND name_match(doc('OWNER_ASSIGNMENT').owner_name, doc('BUILDING_PERMIT').owner_name) AND signed(doc('OWNER_ASSIGNMENT'))"
+      CR-R05: "exists(doc('CONTRACT_SPECIFICATIONS_AR')) AND exists(doc('CONTRACT_QUOTA_AR')) -> if(doc('CONTRACT_SPECIFICATIONS_AR').language == 'unknown' OR doc('CONTRACT_QUOTA_AR').language == 'unknown', null, (doc('CONTRACT_SPECIFICATIONS_AR').language == 'ar' OR doc('CONTRACT_SPECIFICATIONS_AR').language == 'mixed') AND (doc('CONTRACT_QUOTA_AR').language == 'ar' OR doc('CONTRACT_QUOTA_AR').language == 'mixed'))"
+      CR-R06: "doc('CONTRACT_SPECIFICATIONS_AR').signed_by_both == true AND doc('CONTRACT_QUOTA_AR').signed_by_both == true"
+      CR-R07: "name_match(doc('SITE_INSURANCE').insured_name, doc('TL_CONTRACTOR').trade_name_en) AND doc('SITE_INSURANCE').expiry_date >= doc('BUILDING_PERMIT').expiry_date"
+      CR-R08: "name_match(doc('CONTRACTOR_LABOUR_LIST').establishment_name_en, doc('TL_CONTRACTOR').trade_name_en) AND number(doc('CONTRACTOR_LABOUR_LIST').total_employees) >= 1"
+      CR-R09: "exists(doc('LAST_2_STR_INSPECTIONS')) -> count(doc('LAST_2_STR_INSPECTIONS')) >= P20 AND latest(doc('LAST_2_STR_INSPECTIONS'), 'inspection_date').result IN ['pass', 'passed']"
+      CR-R10: "exists(doc('CONSULTANT_LETTER')) -> exists(doc('CONSULTANT_LETTER').completion_pct) AND name_match(doc('CONSULTANT_LETTER').consultant_name, doc('BUILDING_PERMIT').consultant_name)"
+
+  DP01:
+    # LLM-judged: none.
+    rules:
+      DP01-R01: "register('permits', app.building_permit_no).status == 'active' AND register('permits', app.building_permit_no).parcel_id == doc('SITE_PLAN').parcel_id"
+      DP01-R02: "contains_any(doc('TL_CONTRACTOR').activities, L07)"
+      DP01-R03: "doc('NOC_CIVIL_DEFENCE').decision IN ['no_objection', 'no objection']"
+      DP01-R04: "register('contractors', doc('TL_CONTRACTOR').license_no).status == 'active'"
+
+  MS01:
+    # LLM-judged: MS01-R04 (maintenance scope is non-structural) - judgement on a free-text scope description.
+    rules:
+      MS01-R01: "doc('OWNER_CONTRACTOR_CONTRACT').signed_by_both == true AND ((name_match(doc('OWNER_CONTRACTOR_CONTRACT').party_a, doc('SITE_PLAN').owner_name) AND name_match(doc('OWNER_CONTRACTOR_CONTRACT').party_b, doc('TL_CONTRACTOR').trade_name_en)) OR (name_match(doc('OWNER_CONTRACTOR_CONTRACT').party_b, doc('SITE_PLAN').owner_name) AND name_match(doc('OWNER_CONTRACTOR_CONTRACT').party_a, doc('TL_CONTRACTOR').trade_name_en)))"
+      MS01-R02: "contains_any(doc('TL_CONTRACTOR').activities, L11)"
+      MS01-R03: "app.change_of_contractor == true -> (name_match(doc('PREV_CONTRACTOR_WAIVER').from_party, doc('PREV_CONTRACTOR_PERMIT').contractor_name) OR name_match(doc('PREV_CONTRACTOR_WAIVER').from_party, doc('SITE_PLAN').owner_name)) AND signed(doc('PREV_CONTRACTOR_WAIVER')) AND NOT name_match(doc('PREV_CONTRACTOR_PERMIT').contractor_name, doc('TL_CONTRACTOR').trade_name_en)"
+
+  ST01:
+    # LLM-judged:
+    #   R02 previous check is for the immediately preceding stage - with SLAB_n stages the predecessor of ROOF
+    #       depends on the permit's floor count, which ST01 does not carry.
+    #   R03 consultant on the permit - ST01 has no building-permit document and the permits register has no
+    #       consultant attribute in the SDF.
+    # ST01-R06 / R07 use mentions() / vlm_scene(): literal matches are deterministic, otherwise AI-assisted.
+    rules:
+      ST01-R01: "register('permits', app.building_permit_no).status == 'active'"
+      ST01-R04: "doc('ROAD_BASE_REPORT').result IN ['pass', 'passed']"
+      ST01-R05: "doc('TIEBEAM_LEVEL_INSPECTION').result IN ['pass', 'passed']"
+      ST01-R06: "exists(doc('SCAFFOLDING_PT_UNDERTAKING')) -> signed(doc('SCAFFOLDING_PT_UNDERTAKING')) AND mentions(doc('SCAFFOLDING_PT_UNDERTAKING'), app.plot_no) AND mentions(doc('SCAFFOLDING_PT_UNDERTAKING'), app.inspection_stage)"
+      ST01-R07: "days_since(doc('GRID_PHOTO').capture_date) <= P12 AND vlm_scene(doc('GRID_PHOTO'), 'Does the photo show the column / structural grid of a building under construction?')"
+
+  # ------------------------------------------------------------------ TAD event permits
+  # Common to SR_TAD_2..SR_TAD_15. LLM-judged:
+  #   R06 / R08 security / camera provider on the accepted list - L26 is a placeholder (Q-38).
+  #   R09 (SR_TAD_3..SR_TAD_11) event-scale criteria - L25 is pending TAD input (Q-37); international events
+  #       always go to the officer anyway.
+  # R01 uses L24 as overridden in pilot.yaml (proposed, Q-36).
+  # SR_TAD_14-R09 FAILs (on_fail REFER) when animal acts are declared, i.e. they always go to the officer.
+  # Its error code E-C7-063 ("trade licence activities ...") does not describe this rule - to be corrected in the BRD.
+  SR_TAD_2:
+    rules:
+      SR_TAD_2-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_2-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_2-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_2-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_2-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_2-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_3:
+    rules:
+      SR_TAD_3-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_3-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_3-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_3-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_3-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_3-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_4:
+    rules:
+      SR_TAD_4-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_4-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_4-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_4-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_4-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_4-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_5:
+    rules:
+      SR_TAD_5-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_5-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_5-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_5-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_5-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_5-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_6:
+    rules:
+      SR_TAD_6-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_6-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_6-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_6-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_6-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_6-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_7:
+    rules:
+      SR_TAD_7-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_7-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_7-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_7-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_7-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_7-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_8:
+    rules:
+      SR_TAD_8-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_8-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_8-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_8-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_8-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_8-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_9:
+    rules:
+      SR_TAD_9-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_9-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_9-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_9-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_9-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_9-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_10:
+    rules:
+      SR_TAD_10-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_10-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_10-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_10-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_10-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_10-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_11:
+    rules:
+      SR_TAD_11-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_11-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_11-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_11-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_11-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_11-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_12:
+    rules:
+      SR_TAD_12-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_12-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_12-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_12-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_12-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_12-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_13:
+    rules:
+      SR_TAD_13-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_13-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_13-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_13-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_13-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_13-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+
+  SR_TAD_14:
+    rules:
+      SR_TAD_14-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_14-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_14-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_14-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_14-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_14-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_14-R09: "app.animal_acts != true"
+
+  SR_TAD_15:
+    rules:
+      SR_TAD_15-R01: "contains_any(doc('TRADE_LICENSE_COPY').activities, L24)"
+      SR_TAD_15-R02: "name_match(doc('EMIRATES_ID'), doc('PASSPORT')) AND name_match(doc('EMIRATES_ID'), doc('TRADE_LICENSE_COPY').members)"
+      SR_TAD_15-R03: "(contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'tourism') OR contains(doc('PERMIT_SUBJECT_LETTER').addressee, 'السياحة')) AND name_match(doc('PERMIT_SUBJECT_LETTER').establishment_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('PERMIT_SUBJECT_LETTER').event_name, app.event_name_en) AND (name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_name) OR name_match(doc('PERMIT_SUBJECT_LETTER').venue, app.venue_location)) AND doc('PERMIT_SUBJECT_LETTER').start_date == app.start_date AND doc('PERMIT_SUBJECT_LETTER').end_date == app.end_date AND stamped(doc('PERMIT_SUBJECT_LETTER')) AND signed(doc('PERMIT_SUBJECT_LETTER'))"
+      SR_TAD_15-R04: "days_between(submission_date, app.start_date) >= P37"
+      SR_TAD_15-R05: "name_match(doc('SECURITY_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('SECURITY_CONTRACT').location, app.venue_location) AND covers(doc('SECURITY_CONTRACT').start_date, doc('SECURITY_CONTRACT').end_date, app.start_date, app.end_date)"
+      SR_TAD_15-R07: "name_match(doc('CAMERA_CONTRACT').client_name, doc('TRADE_LICENSE_COPY').trade_name_en) AND name_match(doc('CAMERA_CONTRACT').location, app.venue_location) AND covers(doc('CAMERA_CONTRACT').start_date, doc('CAMERA_CONTRACT').end_date, app.start_date, app.end_date)"

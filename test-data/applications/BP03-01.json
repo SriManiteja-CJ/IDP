@@ -1,0 +1,84 @@
+{
+ "case_id": "BP03-01",
+ "title": "Canopy permit (internal) - recommended approval (4 documents)",
+ "service_id": "BP03",
+ "tags": [
+  "TC-007",
+  "TC-032"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "APPROVE",
+  "decision_mode": "recommended",
+  "pass": [
+   "BP03-R01",
+   "BP03-R02",
+   "BP03-R03",
+   "BP03-R04",
+   "BP03-R05",
+   "BP03-R06"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-BP03-01",
+  "service_id": "BP03",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Individual",
+   "emirates_id": "784-1985-1234567-3",
+   "name_en": "Mohammed Ali Al Mansoori",
+   "name_ar": "محمد علي المنصوري",
+   "date_of_birth": "1985-04-12",
+   "nationality": "UAE",
+   "mobile": "0501234567"
+  },
+  "application_data": {
+   "building_permit_type": "new",
+   "building_usage": "Residential",
+   "building_ratio": 5,
+   "built_up_area_m2": 40,
+   "building_permit_no": "BP-2025-001234",
+   "canopy_location": "internal",
+   "contractor_tl_no": "UAQ-TL-300940"
+  },
+  "attachments": [
+   {
+    "attachment_id": "BP03-01-A1",
+    "slot_role": "TL_CONTRACTOR",
+    "file_name": "contractor_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 42455,
+    "sha256": "503d0d9fa8704edc286a7d89aa4b7b499e13d09e8e9d8db73f301c9f2652c233",
+    "file": "documents/BP03-01/contractor_license.pdf"
+   },
+   {
+    "attachment_id": "BP03-01-A2",
+    "slot_role": "PROPOSED_SKETCH",
+    "file_name": "sketch.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 32246,
+    "sha256": "de6d81d43d400a4a859ad6a322bcc3b90118ef9d5ffead498837c6be4868c422",
+    "file": "documents/BP03-01/sketch.pdf"
+   },
+   {
+    "attachment_id": "BP03-01-A3",
+    "slot_role": "SITE_PLAN",
+    "file_name": "site_plan.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43659,
+    "sha256": "fc85f62a0ffb7a9053701984076972269965a4e61e04c0c04e4cefac8b5d1cd7",
+    "file": "documents/BP03-01/site_plan.pdf"
+   },
+   {
+    "attachment_id": "BP03-01-A4",
+    "slot_role": "LEVEL_CERT",
+    "file_name": "level_cert.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33423,
+    "sha256": "f5a262bc1bc85a9a0ee5ec08c49b45977401785bf8d1f2ea3b4fd76fa6f9ad71",
+    "file": "documents/BP03-01/level_cert.pdf"
+   }
+  ]
+ }
+}

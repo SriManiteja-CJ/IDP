@@ -1,0 +1,111 @@
+{
+ "case_id": "TAD2-01",
+ "title": "Entertainment show permit - every deterministic check passes; provider list (L26) pending -> REFER",
+ "service_id": "SR_TAD_2",
+ "tags": [
+  "TC-007",
+  "TC-021"
+ ],
+ "notes": "R06 / R08 stay LLM-judged until TAD supplies the accepted provider list L26 (Q-38).",
+ "expect": {
+  "decision": "REFER",
+  "pass": [
+   "SR_TAD_2-R01",
+   "SR_TAD_2-R02",
+   "SR_TAD_2-R03",
+   "SR_TAD_2-R04",
+   "SR_TAD_2-R05",
+   "SR_TAD_2-R07"
+  ],
+  "uncertain": [
+   "SR_TAD_2-R06",
+   "SR_TAD_2-R08"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-TAD2-01",
+  "service_id": "SR_TAD_2",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1988-5678901-5",
+   "name_en": "Omar Rashid Al Nuaimi",
+   "name_ar": "عمر راشد النعيمي",
+   "trade_license_no": "UAQ-TL-200871",
+   "establishment_name": "Golden Sands Events LLC",
+   "nationality": "UAE",
+   "mobile": "0505678901"
+  },
+  "application_data": {
+   "trade_license_no": "UAQ-TL-200871",
+   "event_name_en": "UAQ Comedy Nights",
+   "event_category": "Entertainment show",
+   "venue_name": "UAQ Marina Hall",
+   "venue_location": "UAQ Marina Hall, Corniche Road",
+   "start_date": "2026-11-20",
+   "end_date": "2026-11-22",
+   "daily_start_time": "19:00",
+   "daily_end_time": "23:00",
+   "ticketed": "yes",
+   "show_type": "Live stand-up comedy",
+   "performers_count": 6
+  },
+  "attachments": [
+   {
+    "attachment_id": "TAD2-01-A1",
+    "slot_role": "TRADE_LICENSE_COPY",
+    "file_name": "trade_license.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 43481,
+    "sha256": "a547b6255d8ddf58f7cd6518139677a7c0a728b11db5e2a9b161d80d0d0eb13f",
+    "file": "documents/TAD2-01/trade_license.pdf"
+   },
+   {
+    "attachment_id": "TAD2-01-A2",
+    "slot_role": "PERMIT_SUBJECT_LETTER",
+    "file_name": "request_letter.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39203,
+    "sha256": "76fbf3a8ed1ff2c3f7b08ead11f8e0e0b6abb3c6a48cdadfeb34553eb158d39a",
+    "file": "documents/TAD2-01/request_letter.pdf"
+   },
+   {
+    "attachment_id": "TAD2-01-A3",
+    "slot_role": "SECURITY_CONTRACT",
+    "file_name": "security_contract.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33992,
+    "sha256": "834a29dc0356f09c822b3416751788b40a3d78951d8345ddd879e3b610518940",
+    "file": "documents/TAD2-01/security_contract.pdf"
+   },
+   {
+    "attachment_id": "TAD2-01-A4",
+    "slot_role": "CAMERA_CONTRACT",
+    "file_name": "cctv_contract.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 33927,
+    "sha256": "fdae7f1b0e0964652949fd7790aa877e02407515af8713f2ae3e8c4f5982d848",
+    "file": "documents/TAD2-01/cctv_contract.pdf"
+   },
+   {
+    "attachment_id": "TAD2-01-A5",
+    "slot_role": "PASSPORT",
+    "file_name": "passport.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 34245,
+    "sha256": "1ca1572feebc0872ec6f0c75afd117104ba2f17865ab37de290b77abee541f96",
+    "file": "documents/TAD2-01/passport.pdf"
+   },
+   {
+    "attachment_id": "TAD2-01-A6",
+    "slot_role": "EMIRATES_ID",
+    "file_name": "emirates_id.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 39696,
+    "sha256": "2b94669bce78312376cb0f52e34d8b9ff9659efd0bcb16049a393ba1760718ef",
+    "file": "documents/TAD2-01/emirates_id.pdf"
+   }
+  ]
+ }
+}

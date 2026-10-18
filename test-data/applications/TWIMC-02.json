@@ -1,0 +1,43 @@
+{
+ "case_id": "TWIMC-02",
+ "title": "To-whom-it-may-concern certificate - requester not on the licence -> REJECT (R02)",
+ "service_id": "ECO-TWIMC",
+ "tags": [
+  "TC-007",
+  "TC-022"
+ ],
+ "notes": "",
+ "expect": {
+  "decision": "REJECT",
+  "fail": [
+   "ECO-TWIMC-R02"
+  ],
+  "pass": [
+   "ECO-TWIMC-R01"
+  ]
+ },
+ "application": {
+  "request_id": "DUAQ-TWIMC-02",
+  "service_id": "ECO-TWIMC",
+  "submission_date": "2026-10-15T10:00:00+04:00",
+  "channel": "portal",
+  "applicant": {
+   "type": "Establishment",
+   "emirates_id": "784-1988-5678901-5",
+   "name_en": "Omar Rashid Al Nuaimi",
+   "name_ar": "عمر راشد النعيمي",
+   "trade_license_no": "UAQ-TL-200871",
+   "establishment_name": "Golden Sands Events LLC",
+   "nationality": "UAE",
+   "mobile": "0505678901"
+  },
+  "application_data": {
+   "license_no": "UAQ-TL-100245",
+   "addressee": "Emirates NBD",
+   "purpose": "Opening a corporate bank account",
+   "language": "English",
+   "submitter_type": "Self"
+  },
+  "attachments": []
+ }
+}
