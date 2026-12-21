@@ -1,0 +1,105 @@
+{
+  "service_id": "RCCM01-M",
+  "service_name": "Consultant Classification (Modify/Update)",
+  "channel": "portal",
+  "applicant": {
+    "type": "Establishment",
+    "name_en": "Mohammed Ali Al Mansoori",
+    "name_ar": "محمد علي المنصوري",
+    "emirates_id": "784-1985-1234567-3",
+    "passport_no": "N12345678",
+    "date_of_birth": "1985-04-12",
+    "nationality": "UAE",
+    "trade_license_no": "UAQ-TL-400130",
+    "establishment_name": "Al Bayan Engineering Consultants"
+  },
+  "application_data": {
+    "consultant_office_name": "Al Bayan Engineering Consultants",
+    "classification_type": "G+4",
+    "certified_engineers": "Eng. Ahmed Hassan Al Nuaimi (Civil Engineering)",
+    "email": "info@albayan-consult.ae",
+    "mobile": "0501234567",
+    "trade_license_no": "UAQ-TL-400130",
+    "classification_no": "UAQ-CC-2024-0130",
+    "modification_type": "Update Engineer & Upgrade Classification",
+    "requested_grade": "A"
+  },
+  "required_documents": [
+    {
+      "seq": 1,
+      "slot_role": "ENGINEER_EID",
+      "doc_type_id": "DT-EID",
+      "requirement": "M",
+      "label_en": "Engineer Emirates ID Copy (Front and back)"
+    },
+    {
+      "seq": 2,
+      "slot_role": "COMMERCIAL_LEASE_DED",
+      "doc_type_id": "DT-LEASE",
+      "requirement": "M",
+      "label_en": "Commercial Lease contract approved by DED",
+      "note": "contract_no must match lease_contract_no on TRADE_LICENSE and lease must not be expired"
+    },
+    {
+      "seq": 3,
+      "slot_role": "ENGINEER_DEGREE",
+      "doc_type_id": "DT-DEGREE",
+      "requirement": "M",
+      "label_en": "Engineer’s University Degree",
+      "note": "Must show attestation stamp/seal and engineering major matching applicant"
+    },
+    {
+      "seq": 4,
+      "slot_role": "ENGINEER_EXPERIENCE",
+      "doc_type_id": "DT-EXPERIENCE",
+      "requirement": "M",
+      "label_en": "Engineer Experience Certificate Attested by Ministry",
+      "note": "Must be issued within last 30 days (rule RCCM01-M-R03)"
+    },
+    {
+      "seq": 5,
+      "slot_role": "MOHRE_LABOUR_LIST",
+      "doc_type_id": "DT-LABOUR-LIST",
+      "requirement": "M",
+      "label_en": "Labour List from MOL",
+      "note": "Must list the engineer with an unexpired labour card & matching engineering job title"
+    },
+    {
+      "seq": 6,
+      "slot_role": "RESIDENTIAL_LEASE",
+      "doc_type_id": "DT-LEASE-RES",
+      "requirement": "M",
+      "label_en": "Residential rental contract"
+    },
+    {
+      "seq": 7,
+      "slot_role": "OWNERS_EIDS",
+      "doc_type_id": "DT-EID",
+      "requirement": "M",
+      "label_en": "Trade License owners Emirates ID copy"
+    },
+    {
+      "seq": 8,
+      "slot_role": "OWNERS_PASSPORTS",
+      "doc_type_id": "DT-PASSPORT",
+      "requirement": "M",
+      "label_en": "Trade License owners passport copy"
+    },
+    {
+      "seq": 9,
+      "slot_role": "TRADE_LICENSE",
+      "doc_type_id": "DT-TL",
+      "requirement": "M",
+      "label_en": "Trade Licence",
+      "note": "license_no must match UAQ-TL-400130, trade_name_en must match Al Bayan Engineering Consultants, and lease_contract_no must match COMMERCIAL_LEASE_DED"
+    },
+    {
+      "seq": 10,
+      "slot_role": "ENGINEER_ACCREDITATIONS",
+      "doc_type_id": "DT-ENG-ACCRED",
+      "requirement": "C",
+      "label_en": "Engineer Accreditation Certificate (per engineer)",
+      "note": "Conditional: required if the engineer already holds a UAQ accreditation"
+    }
+  ]
+}

@@ -122,7 +122,7 @@ class DocumentAnalysisAgent(Agent):
         slots = {d["role"]: d for d in svc["documents"]}
         params = {k: st["bundle"]["parameters"].get(k) for k in ("P01", "P02", "P13", "P14", "P15", "P16", "P17")}
         allowed = svc.get("allowed_formats") or params["P14"]
-        sem = asyncio.Semaphore(4)
+        sem = asyncio.Semaphore(1)
         atts: list[Att] = st["atts"]
 
         async def one(a: Att) -> None:
@@ -569,12 +569,12 @@ def build_graph() -> AgentGraph:
     return AgentGraph("adjudication", [
         Node("load_sdf", LoadSDFAgent()),
         Node("validate_application", ValidateApplicationAgent(), ["load_sdf"]),
-        Node("analyze_documents", DocumentAnalysisAgent(), ["load_sdf"], timeout_s=300),
+        Node("analyze_documents", DocumentAnalysisAgent(), ["load_sdf"], timeout_s=1200),
         Node("completeness", CompletenessAgent(), ["analyze_documents", "validate_application"]),
         Node("document_checks", DocumentChecksAgent(), ["completeness"]),
         Node("consistency", ConsistencyAgent(), ["completeness"]),
         Node("fines", FinesAgent(), ["load_sdf"]),
-        Node("service_rules", ServiceRulesAgent(), ["completeness"], timeout_s=240),
+        Node("service_rules", ServiceRulesAgent(), ["completeness"], timeout_s=600),
         Node("decide", DecisionAgent(), ["document_checks", "consistency", "fines", "service_rules"]),
         Node("route_hitl", HITLRouterAgent(), ["decide"]),
     ], title="Adjudication pipeline")

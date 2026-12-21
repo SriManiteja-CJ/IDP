@@ -89,7 +89,7 @@ def store() -> ObjectStore:
 
 
 def services() -> dict:
-    return {"sdf": rt.client("sdf", S.sdf_registry_url, timeout=30), "docintel": rt.client("docintel", S.docintel_url, timeout=300),
+    return {"sdf": rt.client("sdf", S.sdf_registry_url, timeout=30), "docintel": rt.client("docintel", S.docintel_url, timeout=1200),
             "integration": rt.client("integration", S.integration_url, timeout=20)}
 
 
@@ -300,7 +300,7 @@ async def process_application(app_id) -> None:
                "submission_date": row["submission_date"].isoformat(), "channel": row["channel"], "applicant": row["applicant"],
                "application_data": row["application_data"]}
     atts = [Att(a["attachment_id"], a["slot_role"], a["file_name"], a["slot_role"], None, sha256=a["sha256"]) for a in att_db]
-    llm = LLMClient(rt.client("llm", S.llm_gateway_url, timeout=120), rt.tracer) if S.llm_judge_enabled else None
+    llm = LLMClient(rt.client("llm", S.llm_gateway_url, timeout=300), rt.tracer) if S.llm_judge_enabled else None
     state = {"application_id": str(app_id), "payload": payload, "atts": atts, "att_rows": {a["attachment_id"]: a for a in att_db},
              "results": [], "db": rt.db, "llm": llm}
     ctx = AgentContext(rt.tracer, state, services())

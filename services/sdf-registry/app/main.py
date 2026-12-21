@@ -26,14 +26,23 @@ from .compiler import RuleCompilerAgent, validate_expression
 from .models import KEY_FIELD, KINDS, validate_entity
 from .store import Store
 
+def _find_repo_root() -> Path:
+    p = Path(__file__).resolve().parent
+    for parent in [p, *p.parents]:
+        if (parent / "sdf").is_dir():
+            return parent
+    return Path("/app")
+
+
+REPO_ROOT = _find_repo_root()
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseServiceSettings):
     service_name: str = "sdf-registry"
     db_schema: str = "sdf"
-    sdf_seed_dir: str = str(ROOT.parents[1] / "sdf" / "seed")
-    sdf_expressions_dir: str = str(ROOT.parents[1] / "sdf" / "expressions")
+    sdf_seed_dir: str = str(REPO_ROOT / "sdf" / "seed")
+    sdf_expressions_dir: str = str(REPO_ROOT / "sdf" / "expressions")
 
 
 @lru_cache

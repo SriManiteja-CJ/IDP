@@ -13,3 +13,6 @@ deploy/certs/*.srl
 .claude/settings.local.json
 frontend/*.tsbuildinfo
 .DS_Store
+RefDoc/
+Project Review.pdf
+services_by_department.pdf

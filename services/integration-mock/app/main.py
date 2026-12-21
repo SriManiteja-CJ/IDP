@@ -28,10 +28,19 @@ from idp_common.service import ServiceRuntime, create_app
 from idp_common.textmatch import name_similarity, norm_id
 
 
+def _find_test_data() -> str:
+    p = Path(__file__).resolve().parent
+    for parent in [p, *p.parents]:
+        f = parent / "test-data" / "registers.json"
+        if f.is_file():
+            return str(f)
+    return "/app/test-data/registers.json"
+
+
 class Settings(BaseServiceSettings):
     service_name: str = "integration-mock"
     db_schema: str = "integration"
-    registers_file: str = str(Path(__file__).resolve().parents[3] / "test-data" / "registers.json")
+    registers_file: str = _find_test_data()
     webhook_secret: str = "webhook-secret-change-me"
     unavailable_registers: str = ""  # comma list to simulate outages (R-06)
 

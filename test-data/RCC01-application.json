@@ -1,0 +1,144 @@
+{
+  "service_id": "RCC01",
+  "service_name": "Consultant Classification (New, Renew Trade License)",
+  "allowed_formats": ["PDF", "JPG", "JPEG", "DWG"],
+  "new_request": {
+    "description": "Use this when request_type = 'new' (6 documents total: 3 mandatory + 3 conditional for new)",
+    "applicant": {
+      "type": "Establishment",
+      "name_en": "Mohammed Ali Al Mansoori",
+      "name_ar": "محمد علي المنصوري",
+      "emirates_id": "784-1985-1234567-3",
+      "passport_no": "N12345678",
+      "date_of_birth": "1985-04-12",
+      "nationality": "UAE",
+      "trade_license_no": "UAQ-TL-400130",
+      "establishment_name": "Al Bayan Engineering Consultants"
+    },
+    "application_data": {
+      "consultant_office_name": "Al Bayan Engineering Consultants",
+      "classification_type": "G+4",
+      "certified_engineers": "Eng. Rashid Saeed Al Zaabi (Civil Engineering)",
+      "email": "info@albayan-consult.ae",
+      "mobile": "0501234567",
+      "request_type": "new",
+      "trade_license_no": "UAQ-TL-400130",
+      "uae_national_engineer": "Rashid Saeed Al Zaabi"
+    },
+    "documents_to_upload": [
+      {
+        "seq": 1,
+        "slot_role": "UAE_ENGINEER_DEGREE",
+        "doc_type_id": "DT-DEGREE",
+        "requirement": "C (required when request_type = new)",
+        "label_en": "Bachelor Degree Certificate of the UAE National Engineer",
+        "note": "Bachelor or higher in engineering; UAE degree with QR or foreign degree with MOHESR attestation"
+      },
+      {
+        "seq": 2,
+        "slot_role": "LABOUR_LIST",
+        "doc_type_id": "DT-LABOUR-LIST",
+        "requirement": "M",
+        "label_en": "Labor List",
+        "note": "Must belong to the establishment, be <= 30 days old, and list every named engineer (including the UAE national engineer) with an unexpired work permit"
+      },
+      {
+        "seq": 3,
+        "slot_role": "DED_INITIAL_APPROVAL",
+        "doc_type_id": "DT-DED-INITIAL",
+        "requirement": "C (required when request_type = new)",
+        "label_en": "Initial Approval Certificate from Economic Department",
+        "note": "Must not be expired, licence type = Professional, activity = engineering consultancy"
+      },
+      {
+        "seq": 4,
+        "slot_role": "COMMERCIAL_LEASE",
+        "doc_type_id": "DT-LEASE",
+        "requirement": "M",
+        "label_en": "Lease / Commercial Tenancy Contract",
+        "note": "Tenant/trade name must match Al Bayan Engineering Consultants and lease must not be expired"
+      },
+      {
+        "seq": 5,
+        "slot_role": "OWNERS_PASSPORTS",
+        "doc_type_id": "DT-PASSPORT",
+        "requirement": "C (required when request_type = new)",
+        "label_en": "Passports of the license owners",
+        "note": "One passport for every member on the initial approval"
+      },
+      {
+        "seq": 6,
+        "slot_role": "OWNERS_EIDS",
+        "doc_type_id": "DT-EID",
+        "requirement": "M",
+        "label_en": "Emirates ID for License Owners/Members",
+        "note": "One EID for every member; UAE national engineer EID must show UAE nationality (RCC01-R01)"
+      }
+    ]
+  },
+  "renew_request": {
+    "description": "Use this when request_type = 'renew' (5 documents total: 3 mandatory + 2 conditional for renew)",
+    "applicant": {
+      "type": "Establishment",
+      "name_en": "Mohammed Ali Al Mansoori",
+      "name_ar": "محمد علي المنصوري",
+      "emirates_id": "784-1985-1234567-3",
+      "passport_no": "N12345678",
+      "date_of_birth": "1985-04-12",
+      "nationality": "UAE",
+      "trade_license_no": "UAQ-TL-400130",
+      "establishment_name": "Al Bayan Engineering Consultants"
+    },
+    "application_data": {
+      "consultant_office_name": "Al Bayan Engineering Consultants",
+      "classification_type": "G+4",
+      "certified_engineers": "Eng. Rashid Saeed Al Zaabi (Civil Engineering)",
+      "email": "info@albayan-consult.ae",
+      "mobile": "0501234567",
+      "request_type": "renew",
+      "trade_license_no": "UAQ-TL-400130",
+      "uae_national_engineer": "Rashid Saeed Al Zaabi"
+    },
+    "documents_to_upload": [
+      {
+        "seq": 2,
+        "slot_role": "LABOUR_LIST",
+        "doc_type_id": "DT-LABOUR-LIST",
+        "requirement": "M",
+        "label_en": "Labor List",
+        "note": "Must belong to the establishment, be <= 30 days old, and list every named engineer with an unexpired work permit"
+      },
+      {
+        "seq": 4,
+        "slot_role": "COMMERCIAL_LEASE",
+        "doc_type_id": "DT-LEASE",
+        "requirement": "M",
+        "label_en": "Lease / Commercial Tenancy Contract",
+        "note": "contract_no must match lease_contract_no on TRADE_LICENSE and lease must not be expired"
+      },
+      {
+        "seq": 6,
+        "slot_role": "OWNERS_EIDS",
+        "doc_type_id": "DT-EID",
+        "requirement": "M",
+        "label_en": "Emirates ID for License Owners/Members"
+      },
+      {
+        "seq": 7,
+        "slot_role": "TRADE_LICENSE",
+        "doc_type_id": "DT-TL",
+        "requirement": "C (required when request_type = renew)",
+        "label_en": "Trade Licence",
+        "note": "license_no must match UAQ-TL-400130, activities must include engineering consultancy, and lease_contract_no must match COMMERCIAL_LEASE"
+      },
+      {
+        "seq": 8,
+        "slot_role": "OLD_CLASSIFICATION_CERT",
+        "doc_type_id": "DT-CLASS-CERT",
+        "requirement": "C (required when request_type = renew)",
+        "label_en": "Old Classification Certificate Attachment",
+        "note": "Must show trade_license_no = UAQ-TL-400130 and verify in Digital UAQ (G30)"
+      }
+    ]
+  }
+}

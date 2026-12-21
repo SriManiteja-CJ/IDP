@@ -7,14 +7,18 @@
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import json
+import logging
 import math
 import re
 import time
 
 import httpx
+
+log = logging.getLogger("llm_gateway.providers")
 
 
 class ProviderError(RuntimeError):
@@ -51,6 +55,8 @@ class OpenAICompatProvider(Provider):
         self.name = name
         self.on_prem = on_prem
         self._client = httpx.AsyncClient(base_url=cfg["base_url"].rstrip("/"), timeout=cfg.get("timeout_s", 120))
+        self._sem = asyncio.Semaphore(int(cfg.get("max_concurrency", 1)))
+        self._max_retries = int(cfg.get("max_retries", 4))
 
     def _headers(self) -> dict:
         h = {"content-type": "application/json"}
@@ -58,15 +64,37 @@ class OpenAICompatProvider(Provider):
             h["authorization"] = f"Bearer {self.cfg['api_key']}"
         return h
 
+    @staticmethod
+    def _retry_delay(r: httpx.Response, attempt: int) -> float:
+        ra = r.headers.get("retry-after")
+        if ra:
+            try:
+                return min(90.0, max(1.0, float(ra)) + 0.5)
+            except ValueError:
+                pass
+        m = re.search(r"try again in (\d+(?:\.\d+)?)\s*(ms|s)", r.text, re.I)
+        if m:
+            val = float(m.group(1)) / (1000.0 if m.group(2).lower() == "ms" else 1.0)
+            return min(90.0, max(1.0, val) + 0.5)
+        return min(60.0, 5.0 * (2 ** attempt))
+
     async def chat(self, body: dict) -> dict:
         payload = {k: v for k, v in body.items() if k not in ("metadata", "provider")}
         payload["model"] = self.model if not body.get("model") or self.cfg.get("force_model", True) else body["model"]
         if payload.get("response_format", {}).get("type") == "json_object" and not self.cfg.get("supports_json_mode", True):
             payload.pop("response_format")
-        r = await self._client.post("/chat/completions", json=payload, headers=self._headers())
-        if r.status_code >= 400:
-            raise ProviderError(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
-        return r.json()
+        async with self._sem:
+            for attempt in range(self._max_retries + 1):
+                r = await self._client.post("/chat/completions", json=payload, headers=self._headers())
+                if r.status_code == 429 and attempt < self._max_retries:
+                    wait_s = self._retry_delay(r, attempt)
+                    log.warning("%s HTTP 429 (attempt %d/%d); sleeping %.1fs", self.name, attempt + 1, self._max_retries + 1, wait_s)
+                    await asyncio.sleep(wait_s)
+                    continue
+                if r.status_code >= 400:
+                    raise ProviderError(f"{self.name} HTTP {r.status_code}: {r.text[:300]}")
+                return r.json()
+        raise ProviderError(f"{self.name} HTTP 429: retries exhausted")
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
         model = self.cfg.get("embed_model") or self.model

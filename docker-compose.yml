@@ -105,7 +105,7 @@ services:
       ALLOW_CLOUD: ${ALLOW_CLOUD:-false}
       LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://vllm:8000/v1}
       LOCAL_MODEL: ${LOCAL_MODEL:-Qwen/Qwen2.5-VL-32B-Instruct}
-      LOCAL_API_KEY: ${VLLM_API_KEY:-local-vllm-key}
+      LOCAL_API_KEY: ${LOCAL_API_KEY:-${VLLM_API_KEY:-local-vllm-key}}
       LOCAL_EMBED_BASE_URL: ${LOCAL_EMBED_BASE_URL:-http://embeddings:80/v1}
       CLOUD_BASE_URL: ${CLOUD_BASE_URL:-https://dashscope-intl.aliyuncs.com/compatible-mode/v1}
       CLOUD_MODEL: ${CLOUD_MODEL:-qwen-vl-max}

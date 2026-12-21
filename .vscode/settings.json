@@ -1,0 +1,21 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/libs/idp-common",
+    "${workspaceFolder}/services/auth-service",
+    "${workspaceFolder}/services/sdf-registry",
+    "${workspaceFolder}/services/document-intelligence",
+    "${workspaceFolder}/services/adjudication",
+    "${workspaceFolder}/services/llm-gateway",
+    "${workspaceFolder}/services/integration-mock"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}/libs/idp-common",
+    "${workspaceFolder}/services/auth-service",
+    "${workspaceFolder}/services/sdf-registry",
+    "${workspaceFolder}/services/document-intelligence",
+    "${workspaceFolder}/services/adjudication",
+    "${workspaceFolder}/services/llm-gateway",
+    "${workspaceFolder}/services/integration-mock"
+  ]
+}

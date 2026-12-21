@@ -74,7 +74,7 @@ def store() -> ObjectStore:
 def llm() -> LLMClient | None:
     if not S.vlm_enabled:
         return None
-    return LLMClient(rt.client("llm", S.llm_gateway_url, timeout=120), rt.tracer)
+    return LLMClient(rt.client("llm", S.llm_gateway_url, timeout=300), rt.tracer)
 
 
 async def library(force: bool = False) -> list[dict]:
@@ -97,7 +97,7 @@ def _dt_content(d: dict) -> str:
 
 async def refresh_embeddings() -> int:
     lib = await library()
-    client = llm() or LLMClient(rt.client("llm", S.llm_gateway_url, timeout=120), rt.tracer)
+    client = llm() or LLMClient(rt.client("llm", S.llm_gateway_url, timeout=300), rt.tracer)
     existing = {r["doc_type_id"]: r["content_hash"] for r in await rt.db.fetch_all("SELECT doc_type_id, content_hash FROM doc_type_embeddings")}
     todo = [(d["doc_type_id"], _dt_content(d)) for d in lib]
     todo = [(i, c) for i, c in todo if existing.get(i) != hashlib.sha256(c.encode()).hexdigest()]

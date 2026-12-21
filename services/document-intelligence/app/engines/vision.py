@@ -22,22 +22,46 @@ def detect_qr(im: Image.Image) -> list[dict]:
         return []
     img = _bgr(im)
     H, W = img.shape[:2]
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    inv_gray = cv2.bitwise_not(gray)
+    _, otsu = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    inv_otsu = cv2.bitwise_not(otsu)
+    variants = [img, gray, inv_gray, otsu, inv_otsu]
+
     out: list[dict] = []
     det = cv2.QRCodeDetector()
-    for scale in (1.0, 2.0):
-        src = img if scale == 1.0 else cv2.resize(img, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-        try:
-            ok, decoded, points, _ = det.detectAndDecodeMulti(src)
-        except Exception:  # noqa: BLE001
-            ok, decoded, points = False, [], None
-        if ok and points is not None:
-            for txt, pts in zip(decoded, points):
-                pts = pts / scale
-                xs, ys = pts[:, 0], pts[:, 1]
-                out.append({"type": "QR", "payload": txt or None, "decoded": bool(txt),
-                            "bbox": [float(xs.min() / W), float(ys.min() / H), float(xs.max() / W), float(ys.max() / H)]})
+
+    def _add(txt: str | None, pts, scale: float) -> None:
+        if pts is None:
+            return
+        pts_arr = np.asarray(pts, dtype=np.float32).reshape(-1, 2) / scale
+        if pts_arr.shape[0] < 4:
+            return
+        xs, ys = pts_arr[:, 0], pts_arr[:, 1]
+        out.append({"type": "QR", "payload": txt or None, "decoded": bool(txt),
+                    "bbox": [float(xs.min() / W), float(ys.min() / H), float(xs.max() / W), float(ys.max() / H)]})
+
+    for scale in (1.0, 2.0, 3.0):
+        for var in variants:
+            src = var if scale == 1.0 else cv2.resize(var, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+            try:
+                ok, decoded, points, _ = det.detectAndDecodeMulti(src)
+            except Exception:  # noqa: BLE001
+                ok, decoded, points = False, [], None
+            if ok and points is not None:
+                for txt, pts in zip(decoded, points):
+                    _add(txt, pts, scale)
+            if not any(o["decoded"] for o in out):
+                try:
+                    txt, pts, _ = det.detectAndDecode(src)
+                except Exception:  # noqa: BLE001
+                    txt, pts = "", None
+                if txt and pts is not None:
+                    _add(txt, pts, scale)
             if any(o["decoded"] for o in out):
                 break
+        if any(o["decoded"] for o in out):
+            break
     # dedupe
     uniq, seen = [], set()
     for o in out:

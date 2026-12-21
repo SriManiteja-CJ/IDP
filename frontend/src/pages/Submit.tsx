@@ -21,7 +21,7 @@ export default function Submit() {
   const [files, setFiles] = useState<Record<string, File | undefined>>({});
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const s = svc.data;
+  const s = svc.data?.service_id === sid ? svc.data : null;
   const services = useMemo(() => (list.data ?? []).sort((a, b) => a.service_id.localeCompare(b.service_id)), [list.data]);
   const submit = async () => {
     setBusy(true);
@@ -51,12 +51,15 @@ export default function Submit() {
       <Hero kicker="Digital UAQ integration console (INT-01) · the form is generated from the service definition" title="New application" />
       <div className="card">
         <h3>Service</h3>
-        {!list.data ? <Loading /> : (
+        <ErrorBox error={list.error} />
+        {list.loading && !list.data ? <Loading /> : list.error ? null : (
           <select value={sid} onChange={(e) => { setSid(e.target.value); setData({}); setFiles({}); }} style={{ width: "100%" }} aria-label="Service">
             <option value="">Select a service…</option>
             {services.map((x) => <option key={x.service_id} value={x.service_id}>{x.service_id} · {x.name_en} ({x.department})</option>)}
           </select>
         )}
+        {sid && svc.error ? <ErrorBox error={svc.error} /> : null}
+        {sid && !s && !svc.error ? <Loading /> : null}
         {s ? <div className="sub" style={{ marginTop: 10 }}>{s.purpose} · applicant: {s.applicant_types} · AI {s.ai_level} · STP {s.stp_eligible}</div> : null}
       </div>
       {s ? (
